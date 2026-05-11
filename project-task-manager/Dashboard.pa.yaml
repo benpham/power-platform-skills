@@ -1,0 +1,511 @@
+Screens:
+  Dashboard:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            Fill: =varTheme.background
+          Children:
+            # TOP NAV BAR — copy verbatim; replace [SCREEN_TITLE] only
+            - conSafeAreaTop:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =8
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+            - conNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - txtNavTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Dashboard"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =false
+                        Height: =32
+                        FillPortions: =0
+                  - conNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                  - conNavActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =0
+                      Children:
+                        - btnNavDarkMode:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: =If(varDarkMode, "WeatherSunny", "WeatherMoon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: |-
+                                =With({newDark: !varDarkMode}, Set(varDarkMode, newDark); Set(varTheme, If(newDark, varDarkTheme, varLightTheme)))
+                        - btnNavSettings:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            # CONTENT AREA
+            - conContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =16
+                  PaddingTop: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingBottom: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                Children:
+                  # STAT CARDS ROW
+                  - conStatRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Height: =96
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =12
+                      Children:
+                        - conStatTotal:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =4
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                            Children:
+                              - txtStatTotalValue:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountRows(colTasks))
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =varTheme.accent
+                                    AutoHeight: =false
+                                    Height: =36
+                              - txtStatTotalLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Total Tasks"
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =18
+                        - conStatToDo:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =4
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                            Children:
+                              - txtStatToDoValue:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountRows(Filter(colTasks, Status = "To Do")))
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =varTheme.accent
+                                    AutoHeight: =false
+                                    Height: =36
+                              - txtStatToDoLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="To Do"
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =18
+                        - conStatInProgress:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =4
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                            Children:
+                              - txtStatInProgressValue:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountRows(Filter(colTasks, Status = "In Progress")))
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =varTheme.accent
+                                    AutoHeight: =false
+                                    Height: =36
+                              - txtStatInProgressLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="In Progress"
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =18
+                        - conStatDone:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =4
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              DropShadow: =DropShadow.Semilight
+                            Children:
+                              - txtStatDoneValue:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(CountRows(Filter(colTasks, Status = "Done")))
+                                    Size: =28
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =varTheme.accent
+                                    AutoHeight: =false
+                                    Height: =36
+                              - txtStatDoneLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Done"
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =18
+                  # FILTER ROW
+                  - conFilterRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =12
+                      Children:
+                        - conFilterProjectWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Height: =44
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              Fill: =RGBA(0,0,0,0)
+                            Children:
+                              - cmbFilterProject:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colProjects
+                                    ItemDisplayText: =ThisItem.Title
+                                    InputTextPlaceholder: ="All Projects"
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surfaceAlt
+                                    OnChange: =Set(varFilterProject, If(IsBlank(cmbFilterProject.Selected), "All", cmbFilterProject.Selected.Title))
+                        - conFilterStatusWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Height: =44
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              Fill: =RGBA(0,0,0,0)
+                            Children:
+                              - cmbFilterStatus:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colStatuses
+                                    ItemDisplayText: =ThisItem.Value
+                                    InputTextPlaceholder: ="All Statuses"
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surfaceAlt
+                                    OnChange: =Set(varFilterStatus, If(IsBlank(cmbFilterStatus.Selected), "All", cmbFilterStatus.Selected.Value))
+                  # TASK GALLERY
+                  - galTasks:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =Filter(colTasks,
+                            (varFilterProject = "All" || ProjectTitle = varFilterProject) &&
+                            (varFilterStatus = "All" || Status = varFilterStatus)
+                          )
+                        Width: =Parent.Width
+                        FillPortions: =1
+                        TemplateSize: =72
+                        TemplatePadding: =0
+                        ShowScrollbar: =false
+                        Fill: =RGBA(0,0,0,0)
+                        Visible: =CountRows(galTasks.AllItems) > 0
+                        OnSelect: |-
+                          =Set(varSelectedTask, ThisItem);
+                          Set(varIsNewTask, false);
+                          Navigate(TaskDetail, ScreenTransition.Cover)
+                      Children:
+                        - conTaskRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              Height: =64
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              LayoutGap: =12
+                            Children:
+                              - conTaskRowText:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutGap: =4
+                                  Children:
+                                    - lblTaskTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Title
+                                          Size: =15
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =false
+                                          Height: =22
+                                    - lblTaskProject:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.ProjectTitle
+                                          Size: =12
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =false
+                                          Height: =18
+                              - bdgTaskStatus:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =ThisItem.Status
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    ThemeColor: =If(ThisItem.Status="Done", 'BadgeCanvas.ThemeColor'.Success, If(ThisItem.Status="In Progress", 'BadgeCanvas.ThemeColor'.Brand, 'BadgeCanvas.ThemeColor'.Subtle))
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    FillPortions: =0
+                              - avTaskAssignee:
+                                  Control: Avatar
+                                  Properties:
+                                    Name: =ThisItem.AssigneeName
+                                    Appearance: ='Avatar.Appearance'.Colorful
+                                    Shape: ='Avatar.Shape'.Circular
+                                    Height: =32
+                                    Width: =32
+                                    FillPortions: =0
+                        - recTaskSeparator:
+                            Control: Rectangle
+                            Properties:
+                              Fill: =varTheme.border
+                              Height: =1
+                              Width: =Parent.Width
+                              Y: =71
+                  # EMPTY STATE
+                  - conEmptyTasks:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =8
+                        Visible: =CountRows(galTasks.AllItems) = 0
+                      Children:
+                        - txtEmptyTasksIcon:
+                            Control: ModernText
+                            Properties:
+                              Text: ="No tasks found"
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - txtEmptyTasksDesc:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Try adjusting your filters or add a new task"
+                              Size: =13
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+            # CTA STRIP
+            - conCTAStrip:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  PaddingTop: =12
+                  PaddingBottom: =12
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - btnAddTask:
+                      Control: Button
+                      Properties:
+                        Text: ="Add Task"
+                        Icon: ="Add"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        FontWeight: =FontWeight.Semibold
+                        Height: =44
+                        FillPortions: =1
+                        BorderRadius: =100
+                        OnSelect: |-
+                          =Set(varSelectedTask, Blank());
+                          Set(varIsNewTask, true);
+                          Navigate(TaskDetail, ScreenTransition.Cover)
+            # BOTTOM TAB BAR — copy verbatim; change only FontColor + IconStyle for the active tab
+            - conBottomNav:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnTabDashboard:
+                      Control: Button
+                      Properties:
+                        Text: ="Dashboard"
+                        Icon: ="Home"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.accent
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.Fade)
+                  - btnTabProjects:
+                      Control: Button
+                      Properties:
+                        Text: ="Projects"
+                        Icon: ="FolderOpen"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Projects, ScreenTransition.Fade)
+                  - btnTabKanban:
+                      Control: Button
+                      Properties:
+                        Text: ="Board"
+                        Icon: ="TableSimple"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Kanban, ScreenTransition.Fade)
+                  - btnTabTeam:
+                      Control: Button
+                      Properties:
+                        Text: ="Team"
+                        Icon: ="People"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Team, ScreenTransition.Fade)

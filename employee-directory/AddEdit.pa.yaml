@@ -1,0 +1,336 @@
+Screens:
+  AddEdit:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: =Set(varEditEmployee, If(varIsEditing, varSelectedEmployee, Blank()))
+    Children:
+      - conRootAdd:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - conBackNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.Regular
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                Children:
+                  - btnBack:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        OnSelect: =Navigate(If(varIsEditing, Profile, Directory), ScreenTransition.UnCover)
+                        Width: =44
+                  - txtBackNavTitle:
+                      Control: ModernText
+                      Properties:
+                        AutoHeight: =true
+                        Color: =varTheme.textPrimary
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        Size: =20
+                        Text: =If(varIsEditing, "Edit Employee", "Add Employee")
+                  - conBackNavActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                      Children:
+                        - btnToggleThemeBack:
+                            Control: Button
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Icon: =If(varDarkMode, "WeatherSunny", "WeatherMoon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              OnSelect: |-
+                                =Set(varDarkMode, !varDarkMode);
+                                Set(varTheme, If(varDarkMode, {background:RGBA(15,23,42,1),surface:RGBA(30,41,59,1),surfaceAlt:RGBA(51,65,85,1),textPrimary:RGBA(241,245,249,1),textSecondary:RGBA(148,163,184,1),accent:RGBA(14,165,233,1),onAccent:RGBA(255,255,255,1),border:RGBA(255,255,255,0.08),success:RGBA(34,197,94,1),error:RGBA(239,68,68,1),warning:RGBA(245,158,11,1)}, {background:RGBA(248,250,252,1),surface:RGBA(255,255,255,1),surfaceAlt:RGBA(241,245,249,1),textPrimary:RGBA(15,23,42,1),textSecondary:RGBA(100,116,139,1),accent:RGBA(14,165,233,1),onAccent:RGBA(255,255,255,1),border:RGBA(0,0,0,0.08),success:RGBA(22,163,74,1),error:RGBA(220,38,38,1),warning:RGBA(217,119,6,1)}))
+                              Width: =44
+            - conFormContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =20
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =24
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =24
+                Children:
+                  - conFieldName:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblName:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Full Name"
+                        - inpName:
+                            Control: ModernTextInput
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Default: =If(varIsEditing, varEditEmployee.Name, "")
+                              Height: =44
+                              Placeholder: ="Enter full name"
+                  - conFieldDepartment:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblDepartment:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Department"
+                        - cmbFormDept:
+                            Control: ModernCombobox
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              DefaultSelectedItems: =If(varIsEditing, Filter(colDepartments, Value = varEditEmployee.Department), Filter(colDepartments, Value = ""))
+                              Height: =44
+                              InputTextPlaceholder: ="Select department"
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =colDepartments
+                  - conFieldRole:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblRole:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Role / Title"
+                        - inpRole:
+                            Control: ModernTextInput
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Default: =If(varIsEditing, varEditEmployee.Role, "")
+                              Height: =44
+                              Placeholder: ="Enter role or title"
+                  - conFieldEmail:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblEmail:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Email"
+                        - inpEmail:
+                            Control: ModernTextInput
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Default: =If(varIsEditing, varEditEmployee.Email, "")
+                              Height: =44
+                              Placeholder: ="name@company.com"
+                  - conFieldPhone:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblPhone:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Phone"
+                        - inpPhone:
+                            Control: ModernTextInput
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Default: =If(varIsEditing, varEditEmployee.Phone, "")
+                              Height: =44
+                              Placeholder: ="+1 (555) 000-0000"
+                  - conFieldLocation:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblLocation:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Location"
+                        - inpLocation:
+                            Control: ModernTextInput
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Default: =If(varIsEditing, varEditEmployee.Location, "")
+                              Height: =44
+                              Placeholder: ="City, State"
+                  - conFieldManager:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblManager:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Manager"
+                        - cmbManager:
+                            Control: ModernCombobox
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Height: =44
+                              InputTextPlaceholder: ="Select manager (optional)"
+                              ItemDisplayText: =ThisItem.Name
+                              Items: =Filter(colEmployees, ID <> If(varIsEditing, varEditEmployee.ID, -1))
+                  - conFieldBio:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblBio:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =13
+                              Text: ="Bio"
+                        - inpBio:
+                            Control: ModernTextInput
+                            Properties:
+                              BasePaletteColor: =varTheme.accent
+                              Default: =If(varIsEditing, varEditEmployee.Bio, "")
+                              Height: =120
+                              Placeholder: ="Write a short bio..."
+                              Type: =TextInputType.Multiline
+            - conSaveBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.Regular
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  Height: =72
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - btnCancel:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Outline
+                        BasePaletteColor: =varTheme.textSecondary
+                        FillPortions: =1
+                        Height: =48
+                        OnSelect: =Navigate(If(varIsEditing, Profile, Directory), ScreenTransition.UnCover)
+                        Text: ="Cancel"
+                  - btnSave:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FillPortions: =2
+                        FontColor: =varTheme.onAccent
+                        Height: =48
+                        Icon: ="Checkmark"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        OnSelect: |-
+                          =If(varIsEditing,
+                            UpdateIf(colEmployees, ID = varEditEmployee.ID,
+                              {
+                                Name: inpName.Text,
+                                Department: If(IsBlank(cmbFormDept.Selected.Value), varEditEmployee.Department, cmbFormDept.Selected.Value),
+                                Role: inpRole.Text,
+                                Email: inpEmail.Text,
+                                Phone: inpPhone.Text,
+                                Location: inpLocation.Text,
+                                Bio: inpBio.Text,
+                                ManagerID: If(IsBlank(cmbManager.Selected), 0, LookUp(colEmployees, Name = cmbManager.Selected.Name, ID))
+                              }
+                            );
+                            Set(varSelectedEmployee, LookUp(colEmployees, ID = varEditEmployee.ID));
+                            Navigate(Profile, ScreenTransition.UnCover),
+                            Collect(colEmployees,
+                              {
+                                ID: Max(colEmployees, ID) + 1,
+                                Name: inpName.Text,
+                                Department: If(IsBlank(cmbFormDept.Selected.Value), "", cmbFormDept.Selected.Value),
+                                Role: inpRole.Text,
+                                Email: inpEmail.Text,
+                                Phone: inpPhone.Text,
+                                Location: inpLocation.Text,
+                                Bio: inpBio.Text,
+                                ManagerID: If(IsBlank(cmbManager.Selected), 0, LookUp(colEmployees, Name = cmbManager.Selected.Name, ID)),
+                                PhotoURL: ""
+                              }
+                            );
+                            Navigate(Directory, ScreenTransition.UnCover)
+                          )
+                        Text: ="Save"

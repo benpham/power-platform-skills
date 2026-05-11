@@ -1,0 +1,221 @@
+Screens:
+  History:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: |-
+        =Set(varSearchText, "");
+        Set(varHistoryFilter, "All")
+    Children:
+      - conHistoryRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =varTheme.background
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            Width: =Parent.Width
+            Height: =Parent.Height
+            PaddingTop: =0
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+          Children:
+            - conHisNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =56
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                Children:
+                  - lblHisNavTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Badge History"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =true
+                  - btnHisDarkModeToggle:
+                      Control: Button
+                      Properties:
+                        Text: =""
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Icon: =If(varDarkMode, "WeatherSunny", "WeatherMoon")
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        Width: =44
+                        OnSelect: |-
+                          =Set(varDarkMode, !varDarkMode);
+                          Set(varTheme,
+                            If(varDarkMode,
+                              {background: RGBA(18,18,18,1), surface: RGBA(30,30,30,1), textPrimary: RGBA(240,240,240,1), textSecondary: RGBA(160,160,160,1), accent: RGBA(0,200,177,1)},
+                              {background: RGBA(245,245,245,1), surface: RGBA(255,255,255,1), textPrimary: RGBA(18,18,18,1), textSecondary: RGBA(100,100,100,1), accent: RGBA(0,200,177,1)}
+                            )
+                          )
+            - conSearchBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  FillPortions: =0
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =12
+                  PaddingBottom: =8
+                Children:
+                  - inpSearch:
+                      Control: ModernTextInput
+                      Properties:
+                        Type: =TextInputType.Search
+                        Placeholder: ="Search location or date..."
+                        Fill: =varTheme.surface
+                        Color: =varTheme.textPrimary
+                        BasePaletteColor: =varTheme.accent
+                        FillPortions: =1
+                        OnChange: =Set(varSearchText, Self.Text)
+            - tabHistoryFilter:
+                Control: ModernTabList
+                Properties:
+                  Items: =["All","Confirmed","Pending"]
+                  Default: '={Value: "All"}'
+                  BasePaletteColor: =varTheme.accent
+                  Color: =varTheme.textPrimary
+                  Width: =Parent.Width
+                  PaddingLeft: =16
+                  FillPortions: =0
+                  OnChange: =Set(varHistoryFilter, Self.Selected.Value)
+            - galBadgeIns:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  Items: |-
+                    =Filter(
+                      colBadgeIns,
+                      (varHistoryFilter = "All" || Status = varHistoryFilter) &&
+                      (varSearchText = "" || Location in varSearchText || Text(BadgeDate, "[$-en-US]mmm d, yyyy") in varSearchText)
+                    )
+                  Fill: =RGBA(0,0,0,0)
+                  TemplateSize: =80
+                  TemplatePadding: =0
+                  ShowScrollbar: =false
+                  FillPortions: =1
+                Children:
+                  - conRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        Height: =72
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                      Children:
+                        - conRowLeft:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              FillPortions: =1
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                            Children:
+                              - lblRowDate:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Text(ThisItem.BadgeDate, "[$-en-US]ddd, mmm d")
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =true
+                              - lblRowLocation:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Location
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                        - badgeStatus:
+                            Control: Badge
+                            Properties:
+                              Content: =ThisItem.Status
+                              Appearance: ='BadgeCanvas.Appearance'.Filled
+                              Shape: ='BadgeCanvas.Shape'.Rounded
+                              ThemeColor: =If(ThisItem.Status = "Confirmed", 'BadgeCanvas.ThemeColor'.Success, 'BadgeCanvas.ThemeColor'.Warning)
+                              FontSize: =11
+            - conHisBottomNav:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  Height: =60
+                  FillPortions: =0
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                Children:
+                  - btnHisNavHome:
+                      Control: Button
+                      Properties:
+                        Text: ="Home"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="Home"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =40
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.Fade)
+                  - btnHisNavHistory:
+                      Control: Button
+                      Properties:
+                        Text: ="History"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="History"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        FontColor: =varTheme.accent
+                        FontSize: =12
+                        Height: =40
+                        OnSelect: =Navigate(History, ScreenTransition.None)
+                  - btnHisNavBadgeIn:
+                      Control: Button
+                      Properties:
+                        Text: ="Badge In"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="CheckmarkCircle"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =40
+                        OnSelect: =Navigate(BadgeIn, ScreenTransition.Fade)

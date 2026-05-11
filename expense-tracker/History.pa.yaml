@@ -1,0 +1,408 @@
+Screens:
+  History:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: |-
+        =Set(varSearchText, "");
+        Set(varFilterStatus, "All");
+        Set(varFilterCategory, "All")
+    Children:
+      - conRootH:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+            BorderStyle: =BorderStyle.None
+            Fill: =RGBA(0,0,0,0)
+          Children:
+            - conNavBarH:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - txtNavTitleH:
+                      Control: ModernText
+                      Properties:
+                        Text: ="My Expenses"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =false
+                        Height: =32
+                        FillPortions: =1
+                        Wrap: =false
+                  - conNavActionsH:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =0
+                      Children:
+                        - btnNavDarkModeH:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: =If(varDarkMode, "WeatherSunny", "Moon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: |-
+                                =Set(varDarkMode, Not(varDarkMode));
+                                Set(varTheme, If(varDarkMode,
+                                  {background: RGBA(28,24,22,1), surface: RGBA(40,35,32,1), surfaceAlt: RGBA(50,44,40,1), textPrimary: RGBA(245,240,235,1), textSecondary: RGBA(175,165,155,1), accent: RGBA(210,100,75,1), onAccent: RGBA(255,255,255,1), border: RGBA(255,255,255,0.08), success: RGBA(52,199,89,1), error: RGBA(255,69,58,1), warning: RGBA(255,159,10,1)},
+                                  {background: RGBA(250,246,242,1), surface: RGBA(255,255,255,1), surfaceAlt: RGBA(243,238,232,1), textPrimary: RGBA(40,30,25,1), textSecondary: RGBA(140,120,108,1), accent: RGBA(210,100,75,1), onAccent: RGBA(255,255,255,1), border: RGBA(0,0,0,0.08), success: RGBA(22,163,74,1), error: RGBA(220,38,38,1), warning: RGBA(217,119,6,1)}))
+                        - btnNavSettingsH:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            - conSearchBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  PaddingBottom: =8
+                Children:
+                  - inpSearch:
+                      Control: ModernTextInput
+                      Properties:
+                        Type: =TextInputType.Search
+                        Placeholder: ="Search expenses..."
+                        FillPortions: =1
+                        Height: =44
+                        BasePaletteColor: =varTheme.accent
+                        Fill: =varTheme.surfaceAlt
+                        Color: =varTheme.textPrimary
+                        OnChange: =Set(varSearchText, inpSearch.Text)
+            - conFilterRow:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surfaceAlt
+                  FillPortions: =0
+                  Height: =60
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - conStatusWrapper:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        Height: =44
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                      Children:
+                        - cmbStatusFilter:
+                            Control: ModernCombobox
+                            Properties:
+                              Items: =colStatuses
+                              ItemDisplayText: =ThisItem.Value
+                              InputTextPlaceholder: ="Status"
+                              FillPortions: =1
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surface
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFilterStatus, If(IsBlank(cmbStatusFilter.Selected), "All", cmbStatusFilter.Selected.Value))
+                  - conCategoryWrapper:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        Height: =44
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                      Children:
+                        - cmbCategoryFilter:
+                            Control: ModernCombobox
+                            Properties:
+                              Items: =colCategories
+                              ItemDisplayText: =ThisItem.Value
+                              InputTextPlaceholder: ="Category"
+                              FillPortions: =1
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surface
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFilterCategory, If(IsBlank(cmbCategoryFilter.Selected), "All", cmbCategoryFilter.Selected.Value))
+            - conCTAStrip:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =8
+                  PaddingBottom: =8
+                Children:
+                  - btnSubmitNew:
+                      Control: Button
+                      Properties:
+                        Text: ="Submit New"
+                        Icon: ="Add"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        Height: =44
+                        Width: =160
+                        FillPortions: =0
+                        OnSelect: =Navigate(Submit, ScreenTransition.Cover)
+            - galHistory:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  BorderThickness: =0
+                  Items: |-
+                    =Filter(
+                      Search(colExpenses, varSearchText, Title),
+                      And(
+                        Or(varFilterStatus = "All", varFilterStatus = "", Status = varFilterStatus),
+                        Or(varFilterCategory = "All", varFilterCategory = "", Category = varFilterCategory)
+                      )
+                    )
+                  Width: =Parent.Width
+                  FillPortions: =1
+                  TemplateSize: =72
+                  TemplatePadding: =0
+                  ShowScrollbar: =false
+                  Fill: =RGBA(0,0,0,0)
+                  BorderStyle: =BorderStyle.None
+                  Visible: =galHistory.AllItemsCount > 0
+                  OnSelect: =Set(varSelectedExpense, ThisItem)
+                Children:
+                  - conExpenseRowH:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        Height: =64
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        LayoutGap: =12
+                      Children:
+                        - conRowTextH:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =3
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =2
+                            Children:
+                              - lblRowTitleH:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Title
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =22
+                                    Wrap: =false
+                              - lblRowMetaH:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Category & "  ·  " & Text(ThisItem.Date, "mmm d, yyyy")
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =18
+                                    Wrap: =false
+                        - conRowRightH:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =2
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.End
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =4
+                            Children:
+                              - lblRowAmountH:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="$" & Text(ThisItem.Amount, "[$-en-US]#,##0.00")
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =22
+                              - txtRowStatusH:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =Upper(ThisItem.Status)
+                                    Size: =11
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: |-
+                                      =Switch(
+                                        ThisItem.Status,
+                                        "Approved", varTheme.success,
+                                        "Submitted", varTheme.accent,
+                                        "Rejected", varTheme.error,
+                                        "Pending", varTheme.warning,
+                                        varTheme.textSecondary
+                                      )
+                                    AutoHeight: =false
+                                    Height: =16
+                  - recExpenseRowSepH:
+                      Control: Rectangle
+                      Properties:
+                        Fill: =varTheme.border
+                        Height: =1
+                        Width: =Parent.Width
+                        Y: =71
+            - conEmptyStateH:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  Visible: =galHistory.AllItemsCount = 0
+                  FillPortions: =1
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutGap: =12
+                Children:
+                  - btnEmptyIconH:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Icon: ="InboxEmpty"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        Height: =56
+                        Width: =56
+                        FillPortions: =0
+                        DisplayMode: =DisplayMode.View
+                  - lblEmptyHeadingH:
+                      Control: ModernText
+                      Properties:
+                        Text: ="No matching expenses"
+                        Size: =16
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =true
+                  - lblEmptySubtextH:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Try adjusting your search or filters"
+                        Size: =13
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+            - conBottomNavH:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnTabDashboardH:
+                      Control: Button
+                      Properties:
+                        Text: ="Home"
+                        Icon: ="Home"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.Fade)
+                  - btnTabHistoryH:
+                      Control: Button
+                      Properties:
+                        Text: ="My Expenses"
+                        Icon: ="History"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.accent
+                        FontSize: =12
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(History, ScreenTransition.Fade)
+                  - btnTabSubmitH:
+                      Control: Button
+                      Properties:
+                        Text: ="Submit"
+                        Icon: ="Add"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Submit, ScreenTransition.Cover)

@@ -1,0 +1,300 @@
+Screens:
+  OrgChart:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: =Set(varDeptFilter, "All")
+    Children:
+      - conRootOrg:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conNavBarOrg:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - txtNavTitleOrg:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Org Chart"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =false
+                        Height: =32
+                        FillPortions: =1
+                        Wrap: =false
+                  - conNavActionsOrg:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =0
+                      Children:
+                        - btnNavDarkModeOrg:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: =If(varDarkMode, "WeatherSunny", "Moon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: '=Set(varDarkMode, !varDarkMode); Set(varTheme, If(varDarkMode, {background: RGBA(28,26,34,1), surface: RGBA(40,37,48,1), surfaceAlt: RGBA(52,48,62,1), textPrimary: RGBA(240,238,245,1), textSecondary: RGBA(170,165,185,1), accent: RGBA(130,100,210,1), onAccent: RGBA(255,255,255,1), border: RGBA(255,255,255,0.08), success: RGBA(52,199,89,1), error: RGBA(255,69,58,1), warning: RGBA(255,159,10,1)}, {background: RGBA(247,245,252,1), surface: RGBA(255,255,255,1), surfaceAlt: RGBA(237,233,248,1), textPrimary: RGBA(30,22,50,1), textSecondary: RGBA(115,105,140,1), accent: RGBA(130,100,210,1), onAccent: RGBA(255,255,255,1), border: RGBA(0,0,0,0.08), success: RGBA(22,163,74,1), error: RGBA(220,38,38,1), warning: RGBA(217,119,6,1)}))'
+                        - btnNavSettingsOrg:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            - conFilterRow:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surfaceAlt
+                  FillPortions: =0
+                  Height: =60
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =8
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                Children:
+                  - conDeptFilterWrapper:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        Height: =44
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                      Children:
+                        - cmbDeptFilter:
+                            Control: ModernCombobox
+                            Properties:
+                              Items: '=Table({Value: "All"}, {Value: "Engineering"}, {Value: "Product"}, {Value: "Design"}, {Value: "People"}, {Value: "Leadership"})'
+                              ItemDisplayText: =ThisItem.Value
+                              InputTextPlaceholder: ="Filter by department…"
+                              FillPortions: =1
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surface
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varDeptFilter, If(IsBlank(cmbDeptFilter.Selected), "All", cmbDeptFilter.Selected.Value))
+            - txtSectionHeaderOrg:
+                Control: ModernText
+                Properties:
+                  Text: =Upper(If(varDeptFilter = "All", "All Employees", varDeptFilter))
+                  Size: =12
+                  FontWeight: =FontWeight.Semibold
+                  Color: =varTheme.textSecondary
+                  AutoHeight: =true
+                  Width: =Parent.Width
+                  PaddingLeft: =16
+                  PaddingTop: =16
+                  PaddingBottom: =8
+            - galOrgEmployees:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  Items: =If(varDeptFilter = "All", SortByColumns(colEmployees, "Department", SortOrder.Ascending), Filter(colEmployees, Department = varDeptFilter))
+                  Width: =Parent.Width
+                  FillPortions: =1
+                  Visible: =CountRows(galOrgEmployees.AllItems) > 0
+                  TemplateSize: =80
+                  TemplatePadding: =0
+                  ShowScrollbar: =false
+                  Fill: =RGBA(0,0,0,0)
+                  OnSelect: |-
+                    =Set(varSelectedEmployee, ThisItem);
+                    Navigate(Profile, ScreenTransition.Cover)
+                Children:
+                  - conRowOrg:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        Width: =Parent.Width
+                        Height: =72
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        LayoutGap: =12
+                      Children:
+                        - avRowPhotoOrg:
+                            Control: Avatar
+                            Properties:
+                              Name: =ThisItem.FullName
+                              Appearance: ='Avatar.Appearance'.Colorful
+                              Shape: ='Avatar.Shape'.Circular
+                              Height: =40
+                              Width: =40
+                              FillPortions: =0
+                        - conRowTextOrg:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =2
+                            Children:
+                              - lblRowPrimaryOrg:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.FullName
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =22
+                              - lblRowSecondaryOrg:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.JobTitle & " · " & ThisItem.Department
+                                    Size: =13
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =20
+                        - bdgRowDeptOrg:
+                            Control: Badge
+                            Properties:
+                              Content: =ThisItem.Department
+                              Appearance: ='BadgeCanvas.Appearance'.Tint
+                              ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                              Shape: ='BadgeCanvas.Shape'.Rounded
+                              FillPortions: =0
+                  - recRowSeparatorOrg:
+                      Control: Rectangle
+                      Properties:
+                        Fill: =varTheme.border
+                        Height: =1
+                        Width: =Parent.Width
+                        Y: =79
+            - conEmptyStateOrg:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  Visible: =CountRows(galOrgEmployees.AllItems) = 0
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutGap: =12
+                Children:
+                  - btnEmptyIconOrg:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Icon: ="PeopleSearch"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        Height: =56
+                        Width: =56
+                        FillPortions: =0
+                        DisplayMode: =DisplayMode.View
+                  - lblEmptyHeadingOrg:
+                      Control: ModernText
+                      Properties:
+                        Text: ="No employees found"
+                        Size: =16
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =true
+                  - lblEmptySubtextOrg:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Try adjusting your search or filter"
+                        Size: =13
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+            - conBottomNavOrg:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnTabDirectoryOrg:
+                      Control: Button
+                      Properties:
+                        Text: ="Directory"
+                        Icon: ="People"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Directory, ScreenTransition.Fade)
+                  - btnTabOrgChartOrg:
+                      Control: Button
+                      Properties:
+                        Text: ="Org Chart"
+                        Icon: ="Organization"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.accent
+                        FontSize: =12
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(OrgChart, ScreenTransition.Fade)
+                  - btnTabSettingsOrg:
+                      Control: Button
+                      Properties:
+                        Text: ="Settings"
+                        Icon: ="Settings"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Settings, ScreenTransition.Fade)

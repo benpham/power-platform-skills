@@ -1,0 +1,353 @@
+Screens:
+  RecipeList:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: |-
+        =Set(varSearchText, "");
+        Set(varFilterCategory, "All")
+    Children:
+      - conRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =varTheme.background
+            Width: =Parent.Width
+            Height: =Parent.Height
+            BorderStyle: =BorderStyle.None
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - txtNavTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="My Recipes"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =false
+                        Height: =32
+                        FillPortions: =0
+                  - conNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                  - conNavActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =0
+                      Children:
+                        - btnNavDarkMode:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: =If(varDarkMode, "WeatherSunny", "Moon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: |-
+                                =Set(varDarkMode, !varDarkMode);
+                                Set(varTheme, If(varDarkMode,
+                                  {background: RGBA(30,24,18,1), surface: RGBA(48,38,28,1), surfaceAlt: RGBA(62,50,38,1), textPrimary: RGBA(245,238,228,1), textSecondary: RGBA(175,160,140,1), accent: RGBA(210,120,50,1), onAccent: RGBA(255,255,255,1), border: RGBA(255,255,255,0.08), success: RGBA(52,199,89,1), error: RGBA(255,69,58,1), warning: RGBA(255,159,10,1)},
+                                  {background: RGBA(252,248,242,1), surface: RGBA(255,255,255,1), surfaceAlt: RGBA(244,238,228,1), textPrimary: RGBA(40,28,18,1), textSecondary: RGBA(130,110,90,1), accent: RGBA(210,120,50,1), onAccent: RGBA(255,255,255,1), border: RGBA(0,0,0,0.08), success: RGBA(40,167,69,1), error: RGBA(220,53,69,1), warning: RGBA(255,140,0,1)}
+                                ))
+                        - btnNavSettings:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            - conContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =0
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                Children:
+                  - conSearchBar:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                      Children:
+                        - inpSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              Type: =TextInputType.Search
+                              Placeholder: ="Search recipes..."
+                              FillPortions: =1
+                              Height: =44
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varSearchText, inpSearch.Text)
+                  - conFilterRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surfaceAlt
+                        FillPortions: =0
+                        Height: =60
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =8
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                      Children:
+                        - conCategoryWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              Height: =44
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                            Children:
+                              - cmbCategory:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colCategories
+                                    ItemDisplayText: =ThisItem.Value
+                                    InputTextPlaceholder: ="All categories"
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surface
+                                    Color: =varTheme.textPrimary
+                                    OnChange: =Set(varFilterCategory, If(IsBlank(cmbCategory.Selected), "All", cmbCategory.Selected.Value))
+                  - galRecipes:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =Filter(colRecipes, (varSearchText = "" || varSearchText in Name || varSearchText in Description) && (varFilterCategory = "All" || Category = varFilterCategory))
+                        Width: =Parent.Width
+                        FillPortions: =1
+                        Visible: =CountRows(galRecipes.AllItems) > 0
+                        TemplateSize: =100
+                        TemplatePadding: =0
+                        ShowScrollbar: =false
+                        Fill: =RGBA(0,0,0,0)
+                        OnSelect: |-
+                          =Set(varSelectedRecipe, ThisItem);
+                          Navigate(RecipeDetail, ScreenTransition.Cover)
+                      Children:
+                        - conRecipeRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              Height: =92
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              LayoutGap: =12
+                              BorderStyle: =BorderStyle.None
+                            Children:
+                              - imgRowThumb:
+                                  Control: Image
+                                  Properties:
+                                    Image: =ThisItem.PhotoURL
+                                    Width: =64
+                                    Height: =64
+                                    ImagePosition: =ImagePosition.Fill
+                                    Fill: =varTheme.surfaceAlt
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    FillPortions: =0
+                                    BorderStyle: =BorderStyle.None
+                              - conRowText:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                    LayoutGap: =4
+                                    BorderStyle: =BorderStyle.None
+                                  Children:
+                                    - lblRowName:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Name
+                                          Size: =15
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =false
+                                          Height: =22
+                                    - lblRowDesc:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Description
+                                          Size: =13
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =false
+                                          Height: =18
+                                          Wrap: =false
+                                    - conRowMeta:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(0,0,0,0)
+                                          FillPortions: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutGap: =8
+                                          BorderStyle: =BorderStyle.None
+                                        Children:
+                                          - bdgRowCategory:
+                                              Control: Badge
+                                              Properties:
+                                                Content: =ThisItem.Category
+                                                Appearance: ='BadgeCanvas.Appearance'.Tint
+                                                ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                                                Shape: ='BadgeCanvas.Shape'.Rounded
+                                                BasePaletteColor: =varTheme.accent
+                                                FillPortions: =0
+                                          - lblRowTime:
+                                              Control: ModernText
+                                              Properties:
+                                                Text: =Text(ThisItem.PrepTime + ThisItem.CookTime) & " min"
+                                                Size: =12
+                                                Color: =varTheme.textSecondary
+                                                AutoHeight: =false
+                                                Height: =16
+                              - btnRowChevron:
+                                  Control: Button
+                                  Properties:
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    Icon: ="ChevronRight"
+                                    IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontColor: =varTheme.textSecondary
+                                    Height: =44
+                                    Width: =32
+                                    FillPortions: =0
+                        - recRowSeparator:
+                            Control: Rectangle
+                            Properties:
+                              Fill: =varTheme.border
+                              Height: =1
+                              Width: =Parent.Width
+                              Y: =99
+                  - conEmptyState:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        Visible: =CountRows(galRecipes.AllItems) = 0
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =12
+                      Children:
+                        - btnEmptyIcon:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="InboxEmpty"
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =56
+                              Width: =56
+                              FillPortions: =0
+                              DisplayMode: =DisplayMode.View
+                        - lblEmptyHeading:
+                            Control: ModernText
+                            Properties:
+                              Text: ="No recipes yet"
+                              Size: =16
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =true
+                        - lblEmptySubtext:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Tap Add Recipe to get started"
+                              Size: =13
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+            - conCTAStrip:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =12
+                  PaddingBottom: =12
+                Children:
+                  - btnPrimaryCTA:
+                      Control: Button
+                      Properties:
+                        Text: ="Add Recipe"
+                        Icon: ="Add"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        FontSize: =16
+                        FontWeight: =FontWeight.Semibold
+                        Height: =52
+                        OnSelect: |-
+                          =Set(varEditMode, false);
+                          Set(varSelectedRecipe, Blank());
+                          Navigate(RecipeForm, ScreenTransition.Cover)

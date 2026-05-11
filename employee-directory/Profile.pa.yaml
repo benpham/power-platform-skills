@@ -1,0 +1,294 @@
+Screens:
+  Profile:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conRootProf:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - conBackNavBarProf:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.Regular
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  Height: =56
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                Children:
+                  - btnBackNavProf:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        OnSelect: =Navigate(Directory, ScreenTransition.UnCover)
+                        Text: ="Back"
+                  - conBackNavTitleProf:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtBackNavTitleProf:
+                            Control: ModernText
+                            Properties:
+                              Color: =varTheme.textPrimary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =18
+                              Text: ="Profile"
+                  - conBackNavSpacerProf:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        Width: =52
+            - conProfileScroll:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                Children:
+                  - conHero:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        PaddingBottom: =24
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =32
+                      Children:
+                        - avProfile:
+                            Control: Avatar
+                            Properties:
+                              Appearance: ='Avatar.Appearance'.Colorful
+                              Height: =80
+                              Name: =varSelectedEmployee.Name
+                              Shape: ='Avatar.Shape'.Circular
+                              Width: =80
+                        - txtProfileName:
+                            Control: ModernText
+                            Properties:
+                              Align: =Align.Center
+                              AutoHeight: =true
+                              Color: =varTheme.textPrimary
+                              FontWeight: =FontWeight.Bold
+                              Size: =24
+                              Text: =varSelectedEmployee.Name
+                        - txtProfileTitle:
+                            Control: ModernText
+                            Properties:
+                              Align: =Align.Center
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              Text: =varSelectedEmployee.Title
+                        - bdgDept:
+                            Control: Badge
+                            Properties:
+                              Appearance: ='BadgeCanvas.Appearance'.Tint
+                              Content: =varSelectedEmployee.Department
+                              Shape: ='BadgeCanvas.Shape'.Rounded
+                              ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                  - conContactBtns:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        PaddingBottom: =8
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                      Children:
+                        - btnCall:
+                            Control: Button
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Primary
+                              BasePaletteColor: =varTheme.accent
+                              FillPortions: =1
+                              FontColor: =varTheme.onAccent
+                              Height: =48
+                              Icon: ="Call"
+                              Layout: ='ButtonCanvas.Layout'.IconBefore
+                              OnSelect: =Launch("tel:" & varSelectedEmployee.Phone)
+                              Text: ="Call"
+                        - btnEmail:
+                            Control: Button
+                            Properties:
+                              Appearance: ='ButtonCanvas.Appearance'.Outline
+                              BasePaletteColor: =varTheme.accent
+                              FillPortions: =1
+                              Height: =48
+                              Icon: ="Mail"
+                              Layout: ='ButtonCanvas.Layout'.IconBefore
+                              OnSelect: =Launch("mailto:" & varSelectedEmployee.Email)
+                              Text: ="Email"
+                  - conManagerSection:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =8
+                        Visible: =varSelectedEmployee.ManagerID <> 0
+                      Children:
+                        - txtSectionManagerProf:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =12
+                              Text: ="Reports To"
+                        - conManagerRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.Semilight
+                              Fill: =varTheme.surface
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              PaddingLeft: =16
+                              PaddingRight: =8
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - avManagerProf:
+                                  Control: Avatar
+                                  Properties:
+                                    Appearance: ='Avatar.Appearance'.Colorful
+                                    Height: =40
+                                    Name: =varSelectedEmployee.ManagerName
+                                    Shape: ='Avatar.Shape'.Circular
+                                    Width: =40
+                              - conManagerTextProf:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                  Children:
+                                    - lblManagerNameProf:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =varTheme.textPrimary
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          Text: =varSelectedEmployee.ManagerName
+                                    - lblManagerTitleProf:
+                                        Control: ModernText
+                                        Properties:
+                                          Color: =varTheme.textSecondary
+                                          Height: =20
+                                          Size: =13
+                                          Text: =LookUp(colEmployees, ID = varSelectedEmployee.ManagerID, Title)
+                              - btnViewManager:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontColor: =varTheme.textSecondary
+                                    Height: =44
+                                    Icon: ="ChevronRight"
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    OnSelect: |-
+                                      =Set(varSelectedEmployee, LookUp(colEmployees, ID = varSelectedEmployee.ManagerID));
+                                      Navigate(Profile, ScreenTransition.None)
+                                    Width: =32
+                  - conBioSection:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =8
+                      Children:
+                        - txtSectionBio:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textSecondary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =12
+                              Text: ="About"
+                        - txtBio:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =true
+                              Color: =varTheme.textPrimary
+                              Size: =14
+                              Text: =varSelectedEmployee.Bio
+                  - conDetailBadges:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        PaddingBottom: =32
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                      Children:
+                        - bdgLocation:
+                            Control: Badge
+                            Properties:
+                              Appearance: ='BadgeCanvas.Appearance'.Outline
+                              Content: =varSelectedEmployee.Location
+                              Shape: ='BadgeCanvas.Shape'.Rounded
+                              ThemeColor: ='BadgeCanvas.ThemeColor'.Subtle
+                        - bdgDeptDetail:
+                            Control: Badge
+                            Properties:
+                              Appearance: ='BadgeCanvas.Appearance'.Outline
+                              Content: =varSelectedEmployee.Department
+                              Shape: ='BadgeCanvas.Shape'.Rounded
+                              ThemeColor: ='BadgeCanvas.ThemeColor'.Informative

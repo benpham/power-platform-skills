@@ -1,0 +1,197 @@
+Screens:
+  Settings:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conRootS:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            Fill: =RGBA(0,0,0,0)
+          Children:
+            - conSafeAreaTopS:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =8
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+            - conBackNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnBackNav:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.UnCover)
+                  - conBackNavTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtBackNavTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Settings"
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conBackNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        LayoutDirection: =LayoutDirection.Horizontal
+            - conContentS:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =16
+                  PaddingTop: =24
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingBottom: =24
+                Children:
+                  - txtSettingsSection:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Appearance"
+                        Size: =12
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+                        FillPortions: =0
+                  - conToggleRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - conToggleLabel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                            Children:
+                              - txtToggleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Dark Mode"
+                                    Size: =16
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =true
+                              - txtToggleDesc:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Switch between light and dark themes"
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                        - togDarkMode:
+                            Control: Toggle
+                            Properties:
+                              Checked: =varDarkMode
+                              BasePaletteColor: =varTheme.accent
+                              Label: =""
+                              FillPortions: =0
+                              OnCheck: =Set(varDarkMode, true); Set(varTheme, varDarkTheme)
+                              OnUncheck: =Set(varDarkMode, false); Set(varTheme, varLightTheme)
+                  - txtAboutSection:
+                      Control: ModernText
+                      Properties:
+                        Text: ="About"
+                        Size: =12
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+                        FillPortions: =0
+                  - conInfoCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =4
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - txtAppName:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Project Task Manager"
+                              Size: =16
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =true
+                        - txtAppVersion:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Version 1.0 · Built with Power Apps"
+                              Size: =13
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true

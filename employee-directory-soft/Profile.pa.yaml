@@ -1,0 +1,418 @@
+Screens:
+  Profile:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conRootProf:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conBackNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnBackNav:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =Navigate(Directory, ScreenTransition.UnCover)
+                  - conBackNavTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtBackNavTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Employee Profile"
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conBackNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+            - conScrollContentProf:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  LayoutGap: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                Children:
+                  - conHero:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =8
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        PaddingBottom: =24
+                      Children:
+                        - avProfilePhoto:
+                            Control: Avatar
+                            Properties:
+                              Name: =varSelectedEmployee.FullName
+                              Appearance: ='Avatar.Appearance'.Colorful
+                              Shape: ='Avatar.Shape'.Circular
+                              Height: =80
+                              Width: =80
+                        - txtProfileName:
+                            Control: ModernText
+                            Properties:
+                              Text: =varSelectedEmployee.FullName
+                              Size: =24
+                              FontWeight: =FontWeight.Bold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =true
+                              Align: =Align.Center
+                        - txtProfileTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: =varSelectedEmployee.JobTitle
+                              Size: =16
+                              FontWeight: =FontWeight.Normal
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                              Align: =Align.Center
+                  - txtContactHeader:
+                      Control: ModernText
+                      Properties:
+                        Text: =Upper("Contact")
+                        Size: =12
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+                        PaddingLeft: =16
+                        PaddingTop: =16
+                        PaddingBottom: =8
+                  - conContactCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =12
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - conEmailRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                            Children:
+                              - btnEmailIcon:
+                                  Control: Button
+                                  Properties:
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    Icon: ="Person"
+                                    IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontColor: =varTheme.textSecondary
+                                    Height: =32
+                                    Width: =32
+                                    FillPortions: =0
+                                    DisplayMode: =DisplayMode.View
+                              - conEmailText:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    BorderStyle: =BorderStyle.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                  Children:
+                                    - lblEmailLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Email"
+                                          Size: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =true
+                                    - lblEmailValue:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =varSelectedEmployee.Email
+                                          Size: =15
+                                          FontWeight: =FontWeight.Normal
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =true
+                        - conPhoneRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                            Children:
+                              - btnPhoneIcon:
+                                  Control: Button
+                                  Properties:
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    Icon: ="Calendar"
+                                    IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontColor: =varTheme.textSecondary
+                                    Height: =32
+                                    Width: =32
+                                    FillPortions: =0
+                                    DisplayMode: =DisplayMode.View
+                              - conPhoneText:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    BorderStyle: =BorderStyle.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                  Children:
+                                    - lblPhoneLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Phone"
+                                          Size: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =true
+                                    - lblPhoneValue:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =varSelectedEmployee.Phone
+                                          Size: =15
+                                          FontWeight: =FontWeight.Normal
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =true
+                        - conLocationRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                            Children:
+                              - btnLocationIcon:
+                                  Control: Button
+                                  Properties:
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    Icon: ="Home"
+                                    IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontColor: =varTheme.textSecondary
+                                    Height: =32
+                                    Width: =32
+                                    FillPortions: =0
+                                    DisplayMode: =DisplayMode.View
+                              - conLocationText:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    BorderStyle: =BorderStyle.None
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                  Children:
+                                    - lblLocationLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="Office"
+                                          Size: =12
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =true
+                                    - lblLocationValue:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =varSelectedEmployee.OfficeLocation
+                                          Size: =15
+                                          FontWeight: =FontWeight.Normal
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =true
+                  - txtDetailsHeader:
+                      Control: ModernText
+                      Properties:
+                        Text: =Upper("Details")
+                        Size: =12
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+                        PaddingLeft: =16
+                        PaddingTop: =16
+                        PaddingBottom: =8
+                  - conDetailsCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =12
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - conDeptRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                            Children:
+                              - lblDeptLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Department"
+                                    Size: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                                    FillPortions: =1
+                              - bdgDept:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =varSelectedEmployee.Department
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    FillPortions: =0
+                        - conManagerRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                              Visible: =varSelectedEmployee.ManagerId > 0
+                            Children:
+                              - lblMgrLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Reports To"
+                                    Size: =12
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =false
+                                    Height: =20
+                                    Width: =80
+                                    FillPortions: =0
+                              - avMgrPhoto:
+                                  Control: Avatar
+                                  Properties:
+                                    Name: =varSelectedEmployee.ManagerName
+                                    Appearance: ='Avatar.Appearance'.Colorful
+                                    Shape: ='Avatar.Shape'.Circular
+                                    Height: =32
+                                    Width: =32
+                                    FillPortions: =0
+                              - lblMgrName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =varSelectedEmployee.ManagerName
+                                    Size: =15
+                                    FontWeight: =FontWeight.Normal
+                                    Color: =varTheme.accent
+                                    AutoHeight: =true
+                                    FillPortions: =1
+                              - btnViewMgr:
+                                  Control: Button
+                                  Properties:
+                                    Text: ="View"
+                                    Appearance: ='ButtonCanvas.Appearance'.Secondary
+                                    Layout: ='ButtonCanvas.Layout'.TextOnly
+                                    Height: =32
+                                    Width: =64
+                                    FillPortions: =0
+                                    OnSelect: |-
+                                      =Set(varSelectedEmployee, LookUp(colEmployees, Id = varSelectedEmployee.ManagerId));
+                                      Navigate(Profile, ScreenTransition.Cover)

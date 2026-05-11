@@ -1,0 +1,468 @@
+Screens:
+  RecipeForm:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: |-
+        =Set(varFormName, If(varEditMode, varSelectedRecipe.Name, ""));
+        Set(varFormDescription, If(varEditMode, varSelectedRecipe.Description, ""));
+        Set(varFormCategory, If(varEditMode, varSelectedRecipe.Category, ""));
+        Set(varFormPrepTime, If(varEditMode, varSelectedRecipe.PrepTime, 0));
+        Set(varFormCookTime, If(varEditMode, varSelectedRecipe.CookTime, 0));
+        Set(varFormServings, If(varEditMode, varSelectedRecipe.Servings, 1));
+        Set(varFormIngredients, If(varEditMode, varSelectedRecipe.Ingredients, ""));
+        Set(varFormInstructions, If(varEditMode, varSelectedRecipe.Instructions, ""));
+        Set(varFormPhotoURL, If(varEditMode, varSelectedRecipe.PhotoURL, ""))
+    Children:
+      - conFormRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =varTheme.background
+            Width: =Parent.Width
+            Height: =Parent.Height
+            BorderStyle: =BorderStyle.None
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conFormBackNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnFormBackNav:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =If(varEditMode, Navigate(RecipeDetail, ScreenTransition.UnCover), Navigate(RecipeList, ScreenTransition.UnCover))
+                  - conFormBackNavTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtFormBackNavTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: =If(varEditMode, "Edit Recipe", "Add Recipe")
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conFormBackNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+            - conFormScroll:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  LayoutGap: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                Children:
+                  - conNameField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblNameLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Recipe Name"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - inpName:
+                            Control: ModernTextInput
+                            Properties:
+                              Placeholder: ="Enter recipe name"
+                              Default: =varFormName
+                              Height: =44
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFormName, inpName.Text)
+                  - conDescriptionField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblDescriptionLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Description"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - lblDescriptionHint:
+                            Control: ModernText
+                            Properties:
+                              Text: ="A short summary of the recipe"
+                              Size: =12
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - inpDescription:
+                            Control: ModernTextInput
+                            Properties:
+                              Type: =TextInputType.Multiline
+                              Placeholder: ="Describe your recipe..."
+                              Default: =varFormDescription
+                              Height: =80
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFormDescription, inpDescription.Text)
+                  - conCategoryField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblCategoryLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Category"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - conCategoryComboWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =0
+                              Height: =44
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                            Children:
+                              - cmbFormCategory:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colCategories
+                                    ItemDisplayText: =ThisItem.Value
+                                    InputTextPlaceholder: ="Select a category"
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    OnChange: =Set(varFormCategory, If(IsBlank(cmbFormCategory.Selected), "", cmbFormCategory.Selected.Value))
+                  - conTimingRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Start
+                        LayoutGap: =12
+                      Children:
+                        - conPrepTimeField:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6
+                            Children:
+                              - lblPrepTimeLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Prep Time (min)"
+                                    Size: =13
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                              - inpPrepTime:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    Placeholder: ="0"
+                                    Default: =Text(varFormPrepTime)
+                                    Height: =44
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    OnChange: =Set(varFormPrepTime, Value(inpPrepTime.Text))
+                        - conCookTimeField:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6
+                            Children:
+                              - lblCookTimeLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Cook Time (min)"
+                                    Size: =13
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                              - inpCookTime:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    Placeholder: ="0"
+                                    Default: =Text(varFormCookTime)
+                                    Height: =44
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    OnChange: =Set(varFormCookTime, Value(inpCookTime.Text))
+                  - conServingsField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblServingsLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Servings"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - inpServings:
+                            Control: ModernTextInput
+                            Properties:
+                              Placeholder: ="1"
+                              Default: =Text(varFormServings)
+                              Height: =44
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFormServings, Value(inpServings.Text))
+                  - conIngredientsField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblIngredientsLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Ingredients"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - lblIngredientsHint:
+                            Control: ModernText
+                            Properties:
+                              Text: '="Separate each ingredient with a pipe character (|). Example: 2 cups flour|1 tsp salt|3 eggs"'
+                              Size: =12
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                              Wrap: =true
+                        - inpIngredients:
+                            Control: ModernTextInput
+                            Properties:
+                              Type: =TextInputType.Multiline
+                              Placeholder: ="2 cups flour|1 tsp salt|3 eggs"
+                              Default: =varFormIngredients
+                              Height: =120
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFormIngredients, inpIngredients.Text)
+                  - conInstructionsField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblInstructionsLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Instructions"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - lblInstructionsHint:
+                            Control: ModernText
+                            Properties:
+                              Text: '="Separate each step with a pipe character (|). Example: Preheat oven to 350F.|Mix dry ingredients.|Bake for 30 minutes."'
+                              Size: =12
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                              Wrap: =true
+                        - inpInstructions:
+                            Control: ModernTextInput
+                            Properties:
+                              Type: =TextInputType.Multiline
+                              Placeholder: ="Step 1 description|Step 2 description|Step 3 description"
+                              Default: =varFormInstructions
+                              Height: =180
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFormInstructions, inpInstructions.Text)
+                  - conPhotoURLField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblPhotoURLLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Photo URL (optional)"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - inpPhotoURL:
+                            Control: ModernTextInput
+                            Properties:
+                              Placeholder: ="https://example.com/photo.jpg"
+                              Default: =varFormPhotoURL
+                              Height: =44
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varFormPhotoURL, inpPhotoURL.Text)
+            - conFormActions:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =12
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =12
+                  PaddingBottom: =12
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnCancelForm:
+                      Control: Button
+                      Properties:
+                        Text: ="Cancel"
+                        Layout: ='ButtonCanvas.Layout'.TextOnly
+                        Appearance: ='ButtonCanvas.Appearance'.Outline
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =15
+                        FontWeight: =FontWeight.Semibold
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =If(varEditMode, Navigate(RecipeDetail, ScreenTransition.UnCover), Navigate(RecipeList, ScreenTransition.UnCover))
+                  - btnSaveForm:
+                      Control: Button
+                      Properties:
+                        Text: ="Save Recipe"
+                        Icon: ="CheckmarkCircle"
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        FontSize: =15
+                        FontWeight: =FontWeight.Semibold
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: |-
+                          =If(varEditMode,
+                            Patch(colRecipes, varSelectedRecipe,
+                              {Name: varFormName, Description: varFormDescription,
+                               Category: varFormCategory,
+                               PrepTime: Value(inpPrepTime.Text),
+                               CookTime: Value(inpCookTime.Text),
+                               Servings: Value(inpServings.Text),
+                               Ingredients: varFormIngredients,
+                               Instructions: varFormInstructions,
+                               PhotoURL: varFormPhotoURL});
+                            Set(varSelectedRecipe, LookUp(colRecipes, RecipeID = varSelectedRecipe.RecipeID));
+                            Navigate(RecipeDetail, ScreenTransition.UnCover),
+                            Collect(colRecipes,
+                              {RecipeID: CountRows(colRecipes) + 1,
+                               Name: varFormName,
+                               Description: varFormDescription,
+                               Category: varFormCategory,
+                               PrepTime: Value(inpPrepTime.Text),
+                               CookTime: Value(inpCookTime.Text),
+                               Servings: Value(inpServings.Text),
+                               Ingredients: varFormIngredients,
+                               Instructions: varFormInstructions,
+                               PhotoURL: varFormPhotoURL,
+                               DateAdded: Today()});
+                            Navigate(RecipeList, ScreenTransition.UnCover)
+                          )

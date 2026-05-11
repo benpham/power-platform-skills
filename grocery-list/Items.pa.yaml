@@ -1,0 +1,327 @@
+Screens:
+  Items:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: =Set(varNewItemName, "")
+    Children:
+      - conItemsRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conItemsBackNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnItemsBackNav:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =Navigate(Lists, ScreenTransition.UnCover)
+                  - conItemsBackNavTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtItemsBackNavTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: =varSelectedList.Name
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conItemsBackNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        LayoutDirection: =LayoutDirection.Horizontal
+                      Children:
+                        - btnItemsSettings:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            - conStatsRow:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surfaceAlt
+                  Height: =96
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                Children:
+                  - conStatChecked:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        PaddingLeft: =16
+                        PaddingTop: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - txtCheckedVal:
+                            Control: ModernText
+                            Properties:
+                              Text: =Text(varSelectedList.CheckedCount)
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Color: =varTheme.accent
+                              AutoHeight: =false
+                              Height: =36
+                        - txtCheckedLbl:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Checked"
+                              Size: =12
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                  - conStatTotal:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        PaddingLeft: =16
+                        PaddingTop: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - txtTotalVal:
+                            Control: ModernText
+                            Properties:
+                              Text: =Text(varSelectedList.ItemCount)
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Color: =varTheme.accent
+                              AutoHeight: =false
+                              Height: =36
+                        - txtTotalLbl:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Total items"
+                              Size: =12
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+            - conItemsContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                Children:
+                  - galItems:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =Filter(colItems, ListID = varSelectedList.ID)
+                        Width: =Parent.Width
+                        FillPortions: =1
+                        Visible: =CountRows(galItems.AllItems) > 0
+                        TemplateSize: =64
+                        TemplatePadding: =0
+                        ShowScrollbar: =false
+                        Fill: =RGBA(0,0,0,0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                      Children:
+                        - conItemRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =If(ThisItem.IsChecked, varTheme.surfaceAlt, varTheme.surface)
+                              Width: =Parent.Width
+                              Height: =56
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                            Children:
+                              - btnCheckmark:
+                                  Control: Button
+                                  Properties:
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    Icon: =If(ThisItem.IsChecked, "CheckmarkCircle", "Add")
+                                    IconStyle: =If(ThisItem.IsChecked, 'ButtonCanvas.IconStyle'.Filled, 'ButtonCanvas.IconStyle'.Outline)
+                                    FontColor: =If(ThisItem.IsChecked, varTheme.accent, varTheme.textSecondary)
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Height: =44
+                                    Width: =44
+                                    FillPortions: =0
+                                    OnSelect: |-
+                                      =Patch(colItems, ThisItem, {IsChecked: !ThisItem.IsChecked});
+                                      Patch(colLists, varSelectedList, {CheckedCount: CountRows(Filter(colItems, ListID=varSelectedList.ID, IsChecked=true))});
+                                      Set(varSelectedList, LookUp(colLists, ID=varSelectedList.ID))
+                              - lblItemName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Name
+                                    Size: =16
+                                    Color: =If(ThisItem.IsChecked, varTheme.textSecondary, varTheme.textPrimary)
+                                    AutoHeight: =false
+                                    Height: =24
+                                    FillPortions: =1
+                                    Strikethrough: =ThisItem.IsChecked
+                              - recItemSeparator:
+                                  Control: Rectangle
+                                  Properties:
+                                    Fill: =varTheme.border
+                                    Height: =1
+                                    Width: =Parent.Width
+                                    Y: =63
+                                    BorderThickness: =0
+                  - conItemsEmptyState:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        Visible: =CountRows(galItems.AllItems) = 0
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =12
+                      Children:
+                        - btnItemsEmptyIcon:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="InboxEmpty"
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =56
+                              Width: =56
+                              FillPortions: =0
+                              DisplayMode: =DisplayMode.View
+                        - lblItemsEmptyHeading:
+                            Control: ModernText
+                            Properties:
+                              Text: ="No items yet"
+                              Size: =16
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =true
+                        - lblItemsEmptySubtext:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Add your first item below"
+                              Size: =13
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+            - conAddItemBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =8
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - inpNewItem:
+                      Control: ModernTextInput
+                      Properties:
+                        Placeholder: ="Add an item..."
+                        Default: =varNewItemName
+                        FillPortions: =1
+                        Height: =44
+                        BasePaletteColor: =varTheme.accent
+                        Fill: =varTheme.surfaceAlt
+                        Color: =varTheme.textPrimary
+                        OnChange: =Set(varNewItemName, inpNewItem.Text)
+                  - btnAddItem:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconOnly
+                        Icon: ="Add"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        Height: =44
+                        Width: =44
+                        FillPortions: =0
+                        DisplayMode: =If(Trim(varNewItemName) = "", DisplayMode.Disabled, DisplayMode.Edit)
+                        OnSelect: |-
+                          =Collect(colItems, {ID: varNextItemID, ListID: varSelectedList.ID, Name: Trim(varNewItemName), IsChecked: false});
+                          Patch(colLists, varSelectedList, {ItemCount: varSelectedList.ItemCount + 1});
+                          Set(varSelectedList, LookUp(colLists, ID=varSelectedList.ID));
+                          Set(varNextItemID, varNextItemID + 1);
+                          Set(varNewItemName, "")

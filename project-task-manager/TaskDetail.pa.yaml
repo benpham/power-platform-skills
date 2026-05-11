@@ -1,0 +1,436 @@
+Screens:
+  TaskDetail:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conRootTD:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            Fill: =RGBA(0,0,0,0)
+          Children:
+            # BACK NAV BAR — copied verbatim; substitutions applied below
+            - conSafeAreaTopTD:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =8
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+            - conBackNavBarTD:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnBackNavTD:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =Navigate(Kanban, ScreenTransition.UnCover)
+                  - conBackNavTitleTD:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtBackNavTitleTD:
+                            Control: ModernText
+                            Properties:
+                              Text: =If(varIsNewTask, "New Task", "Edit Task")
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conBackNavSpacerTD:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        LayoutDirection: =LayoutDirection.Horizontal
+            # SCROLLABLE CONTENT AREA
+            - conContentTD:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingTop: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingBottom: =24
+                  LayoutGap: =16
+                Children:
+                  # Task Title field
+                  - conTitleField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblTitleLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Task Title"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - inpTaskTitle:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =If(varIsNewTask, "", varSelectedTask.Title)
+                              Placeholder: ="Enter task title"
+                              Type: =TextInputType.SingleLine
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              FontWeight: =FontWeight.Semibold
+                              Size: =16
+                              Height: =44
+                              FillPortions: =0
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              BasePaletteColor: =varTheme.accent
+                  # Description field
+                  - conDescField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblDescLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Description"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - inpTaskDesc:
+                            Control: ModernTextInput
+                            Properties:
+                              Default: =If(varIsNewTask, "", varSelectedTask.Description)
+                              Placeholder: ="Enter description (optional)"
+                              Type: =TextInputType.Multiline
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              Size: =15
+                              Height: =88
+                              FillPortions: =0
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              BasePaletteColor: =varTheme.accent
+                  # Project (read-only)
+                  - conProjectField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblProjectLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Project"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - conProjectValue:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surfaceAlt
+                              FillPortions: =0
+                              Height: =44
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                            Children:
+                              - txtProjectValue:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =If(varIsNewTask, If(IsBlank(varSelectedProject.Title), "No project selected", varSelectedProject.Title), varSelectedTask.ProjectTitle)
+                                    Size: =15
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =22
+                  # Status combobox
+                  - conStatusField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblStatusLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Status"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - conStatusComboWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Height: =44
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              Fill: =RGBA(0,0,0,0)
+                            Children:
+                              - cmbStatus:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colStatuses
+                                    ItemDisplayText: =ThisItem.Value
+                                    DefaultSelectedItems: =If(varIsNewTask, Table(), Filter(colStatuses, Value = varSelectedTask.Status))
+                                    InputTextPlaceholder: ="Select status"
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                  # Priority combobox
+                  - conPriorityField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblPriorityLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Priority"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - conPriorityComboWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Height: =44
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              Fill: =RGBA(0,0,0,0)
+                            Children:
+                              - cmbPriority:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colPriorities
+                                    ItemDisplayText: =ThisItem.Value
+                                    DefaultSelectedItems: =If(varIsNewTask, Table(), Filter(colPriorities, Value = varSelectedTask.Priority))
+                                    InputTextPlaceholder: ="Select priority"
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                  # Assignee combobox
+                  - conAssigneeField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblAssigneeLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Assignee"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - conAssigneeComboWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Height: =44
+                              FillPortions: =0
+                              LayoutDirection: =LayoutDirection.Vertical
+                              Fill: =RGBA(0,0,0,0)
+                            Children:
+                              - cmbAssignee:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =colTeamMembers
+                                    ItemDisplayText: =ThisItem.Name
+                                    DefaultSelectedItems: =If(varIsNewTask, Table(), Filter(colTeamMembers, Name = varSelectedTask.AssigneeName))
+                                    InputTextPlaceholder: ="Select assignee"
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                  # Due Date picker
+                  - conDueDateField:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                      Children:
+                        - lblDueDateLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Due Date"
+                              Size: =12
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =false
+                              Height: =18
+                        - dtpDueDate:
+                            Control: ModernDatePicker
+                            Properties:
+                              DefaultDate: =If(varIsNewTask, Today(), varSelectedTask.DueDate)
+                              Placeholder: ="Select due date"
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              Height: =44
+                              FillPortions: =0
+                              BasePaletteColor: =varTheme.accent
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+            # ACTION STRIP
+            - conActionStrip:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =12
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =12
+                  PaddingBottom: =24
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnSaveTask:
+                      Control: Button
+                      Properties:
+                        Text: ="Save Task"
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        FontWeight: =FontWeight.Semibold
+                        Height: =44
+                        FillPortions: =1
+                        BorderRadius: =100
+                        OnSelect: |-
+                          =If(varIsNewTask,
+                            Collect(colTasks, {
+                              ID: CountRows(colTasks) + 1,
+                              Title: inpTaskTitle.Text,
+                              ProjectID: varSelectedProject.ID,
+                              ProjectTitle: varSelectedProject.Title,
+                              Status: cmbStatus.Selected.Value,
+                              Priority: cmbPriority.Selected.Value,
+                              AssigneeName: cmbAssignee.Selected.Name,
+                              DueDate: dtpDueDate.SelectedDate,
+                              Description: inpTaskDesc.Text
+                            }),
+                            UpdateIf(colTasks, ID = varSelectedTask.ID, {
+                              Title: inpTaskTitle.Text,
+                              Status: cmbStatus.Selected.Value,
+                              Priority: cmbPriority.Selected.Value,
+                              AssigneeName: cmbAssignee.Selected.Name,
+                              DueDate: dtpDueDate.SelectedDate,
+                              Description: inpTaskDesc.Text
+                            })
+                          );
+                          Navigate(Kanban, ScreenTransition.UnCover)
+                  - btnDeleteTask:
+                      Control: Button
+                      Properties:
+                        Text: ="Delete"
+                        Appearance: ='ButtonCanvas.Appearance'.Outline
+                        BasePaletteColor: =varTheme.error
+                        FontColor: =varTheme.error
+                        FontWeight: =FontWeight.Semibold
+                        Height: =44
+                        FillPortions: =0
+                        BorderRadius: =100
+                        Visible: =!varIsNewTask
+                        OnSelect: |-
+                          =RemoveIf(colTasks, ID = varSelectedTask.ID);
+                          Navigate(Kanban, ScreenTransition.UnCover)

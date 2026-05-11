@@ -1,0 +1,244 @@
+Screens:
+  Lists:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conListsRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - txtListsNavTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="My Grocery Lists"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =false
+                        Height: =32
+                        FillPortions: =0
+                  - conNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                  - conNavActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =0
+                      Children:
+                        - btnNavNewList:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconBefore
+                              Icon: ="Add"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                              Appearance: ='ButtonCanvas.Appearance'.Primary
+                              Text: ="New List"
+                              BasePaletteColor: =varTheme.accent
+                              FontColor: =varTheme.onAccent
+                              Height: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(AddList, ScreenTransition.Cover)
+                        - btnNavDarkMode:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: =If(varDarkMode, "WeatherSunny", "Moon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: |-
+                                =Set(varDarkMode, !varDarkMode);
+                                Set(varTheme, If(varDarkMode, darkTheme, lightTheme))
+                        - btnNavSettings:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            - conListsContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  Width: =Parent.Width
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =0
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                Children:
+                  - galLists:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =colLists
+                        Width: =Parent.Width
+                        FillPortions: =1
+                        Visible: =CountRows(galLists.AllItems) > 0
+                        TemplateSize: =80
+                        TemplatePadding: =0
+                        ShowScrollbar: =false
+                        Fill: =RGBA(0,0,0,0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =0
+                        ShowNavigation: =false
+                      Children:
+                        - conListRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =varTheme.surface
+                              Height: =72
+                              Width: =Parent.Width
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =12
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              BorderStyle: =BorderStyle.None
+                            Children:
+                              - conListRowText:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =RGBA(0,0,0,0)
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutGap: =2
+                                    BorderStyle: =BorderStyle.None
+                                  Children:
+                                    - lblListName:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Name
+                                          Size: =18
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =false
+                                          Height: =24
+                                    - lblListProgress:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.CheckedCount & " of " & ThisItem.ItemCount & " items"
+                                          Size: =13
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =false
+                                          Height: =18
+                              - bdgListCount:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =Text(ThisItem.ItemCount)
+                                    Appearance: ='BadgeCanvas.Appearance'.Filled
+                                    BasePaletteColor: =varTheme.accent
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    FillPortions: =0
+                              - btnListRowChevron:
+                                  Control: Button
+                                  Properties:
+                                    Layout: ='ButtonCanvas.Layout'.IconOnly
+                                    Icon: ="ChevronRight"
+                                    IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FontColor: =varTheme.textSecondary
+                                    Height: =44
+                                    Width: =32
+                                    FillPortions: =0
+                        - recListSeparator:
+                            Control: Rectangle
+                            Properties:
+                              Fill: =varTheme.border
+                              Height: =1
+                              Width: =Parent.Width
+                              Y: =79
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =0
+                        - btnListRowSelect:
+                            Control: Button
+                            Properties:
+                              Text: =""
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              BorderThickness: =0
+                              Height: =72
+                              Width: =Parent.Width
+                              FillPortions: =0
+                              OnSelect: |-
+                                =Set(varSelectedList, ThisItem);
+                                Navigate(Items, ScreenTransition.Cover)
+                  - conListsEmptyState:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        Visible: =CountRows(galLists.AllItems) = 0
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutGap: =12
+                      Children:
+                        - btnListsEmptyIcon:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="InboxEmpty"
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =56
+                              Width: =56
+                              FillPortions: =0
+                              DisplayMode: =DisplayMode.View
+                        - lblListsEmptyHeading:
+                            Control: ModernText
+                            Properties:
+                              Text: ="No lists yet"
+                              Size: =16
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =true
+                        - lblListsEmptySubtext:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Tap New List to create your first grocery list"
+                              Size: =13
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true

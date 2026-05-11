@@ -1,0 +1,52 @@
+App:
+  Properties:
+    StartScreen: =Directory
+    OnStart: |-
+      =Set(varDarkMode, false);
+      Set(varTheme,
+        If(varDarkMode,
+          {
+            background:    RGBA(28, 26, 34, 1),
+            surface:       RGBA(40, 37, 48, 1),
+            surfaceAlt:    RGBA(52, 48, 62, 1),
+            textPrimary:   RGBA(240, 238, 245, 1),
+            textSecondary: RGBA(170, 165, 185, 1),
+            accent:        RGBA(130, 100, 210, 1),
+            onAccent:      RGBA(255, 255, 255, 1),
+            border:        RGBA(255, 255, 255, 0.08),
+            success:       RGBA(52, 199, 89, 1),
+            error:         RGBA(255, 69, 58, 1),
+            warning:       RGBA(255, 159, 10, 1)
+          },
+          {
+            background:    RGBA(247, 245, 252, 1),
+            surface:       RGBA(255, 255, 255, 1),
+            surfaceAlt:    RGBA(237, 233, 248, 1),
+            textPrimary:   RGBA(30, 22, 50, 1),
+            textSecondary: RGBA(115, 105, 140, 1),
+            accent:        RGBA(130, 100, 210, 1),
+            onAccent:      RGBA(255, 255, 255, 1),
+            border:        RGBA(0, 0, 0, 0.08),
+            success:       RGBA(22, 163, 74, 1),
+            error:         RGBA(220, 38, 38, 1),
+            warning:       RGBA(217, 119, 6, 1)
+          }
+        )
+      );
+      ClearCollect(colEmployees,
+        {Id: 1, FullName: "Aisha Patel", JobTitle: "Product Manager", Department: "Product", Email: "aisha.patel@contoso.com", Phone: "+1 (206) 555-0101", OfficeLocation: "Seattle, WA", ManagerName: "David Kim", ManagerId: 5},
+        {Id: 2, FullName: "Ben Nguyen", JobTitle: "Software Engineer", Department: "Engineering", Email: "ben.nguyen@contoso.com", Phone: "+1 (206) 555-0102", OfficeLocation: "Seattle, WA", ManagerName: "Sofia Torres", ManagerId: 6},
+        {Id: 3, FullName: "Clara Schmidt", JobTitle: "UX Designer", Department: "Design", Email: "clara.schmidt@contoso.com", Phone: "+1 (206) 555-0103", OfficeLocation: "Berlin, DE", ManagerName: "Marcus Webb", ManagerId: 7},
+        {Id: 4, FullName: "Daniel Okafor", JobTitle: "Data Analyst", Department: "Engineering", Email: "daniel.okafor@contoso.com", Phone: "+1 (206) 555-0104", OfficeLocation: "Lagos, NG", ManagerName: "Sofia Torres", ManagerId: 6},
+        {Id: 5, FullName: "David Kim", JobTitle: "VP of Product", Department: "Product", Email: "david.kim@contoso.com", Phone: "+1 (206) 555-0105", OfficeLocation: "Seattle, WA", ManagerName: "Elena Vasquez", ManagerId: 9},
+        {Id: 6, FullName: "Sofia Torres", JobTitle: "Engineering Manager", Department: "Engineering", Email: "sofia.torres@contoso.com", Phone: "+1 (206) 555-0106", OfficeLocation: "Austin, TX", ManagerName: "Elena Vasquez", ManagerId: 9},
+        {Id: 7, FullName: "Marcus Webb", JobTitle: "Design Lead", Department: "Design", Email: "marcus.webb@contoso.com", Phone: "+1 (206) 555-0107", OfficeLocation: "London, UK", ManagerName: "Elena Vasquez", ManagerId: 9},
+        {Id: 8, FullName: "Nadia Kowalski", JobTitle: "HR Business Partner", Department: "People", Email: "nadia.kowalski@contoso.com", Phone: "+1 (206) 555-0108", OfficeLocation: "Warsaw, PL", ManagerName: "Elena Vasquez", ManagerId: 9},
+        {Id: 9, FullName: "Elena Vasquez", JobTitle: "Chief Operating Officer", Department: "Leadership", Email: "elena.vasquez@contoso.com", Phone: "+1 (206) 555-0109", OfficeLocation: "Seattle, WA", ManagerName: "", ManagerId: 0},
+        {Id: 10, FullName: "James Thornton", JobTitle: "Frontend Engineer", Department: "Engineering", Email: "james.thornton@contoso.com", Phone: "+1 (206) 555-0110", OfficeLocation: "Seattle, WA", ManagerName: "Sofia Torres", ManagerId: 6},
+        {Id: 11, FullName: "Priya Sharma", JobTitle: "Product Designer", Department: "Design", Email: "priya.sharma@contoso.com", Phone: "+1 (206) 555-0111", OfficeLocation: "Mumbai, IN", ManagerName: "Marcus Webb", ManagerId: 7},
+        {Id: 12, FullName: "Tom Eriksson", JobTitle: "People Operations", Department: "People", Email: "tom.eriksson@contoso.com", Phone: "+1 (206) 555-0112", OfficeLocation: "Stockholm, SE", ManagerName: "Nadia Kowalski", ManagerId: 8}
+      );
+      Set(varSelectedEmployee, First(colEmployees));
+      Set(varSearchText, "");
+      Set(varDeptFilter, "All")

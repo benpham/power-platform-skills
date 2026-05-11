@@ -1,0 +1,80 @@
+App:
+  Properties:
+    StartScreen: =Lists
+    Formulas: |-
+      =darkTheme = {
+        background:    RGBA(12,12,14,1),
+        surface:       RGBA(24,24,28,1),
+        surfaceAlt:    RGBA(36,36,42,1),
+        textPrimary:   RGBA(250,250,250,1),
+        textSecondary: RGBA(160,160,168,1),
+        accent:        RGBA(180,255,80,1),
+        onAccent:      RGBA(10,30,0,1),
+        border:        RGBA(255,255,255,0.08),
+        success:       RGBA(52,199,89,1),
+        error:         RGBA(255,69,58,1),
+        warning:       RGBA(255,159,10,1)
+      };
+      lightTheme = {
+        background:    RGBA(245,245,247,1),
+        surface:       RGBA(255,255,255,1),
+        surfaceAlt:    RGBA(235,235,240,1),
+        textPrimary:   RGBA(12,12,14,1),
+        textSecondary: RGBA(100,100,110,1),
+        accent:        RGBA(100,200,0,1),
+        onAccent:      RGBA(255,255,255,1),
+        border:        RGBA(0,0,0,0.08),
+        success:       RGBA(22,163,74,1),
+        error:         RGBA(220,38,38,1),
+        warning:       RGBA(217,119,6,1)
+      };
+    OnStart: |-
+      =Set(varDarkMode, false);
+      Set(varTheme, lightTheme);
+      ClearCollect(colLists,
+        {ID: 1, Name: "Weekly Groceries", ItemCount: 8, CheckedCount: 3},
+        {ID: 2, Name: "Party Supplies", ItemCount: 12, CheckedCount: 12},
+        {ID: 3, Name: "Healthy Snacks", ItemCount: 5, CheckedCount: 1},
+        {ID: 4, Name: "BBQ Weekend", ItemCount: 9, CheckedCount: 0}
+      );
+      ClearCollect(colItems,
+        {ID: 1, ListID: 1, Name: "Milk", IsChecked: true},
+        {ID: 2, ListID: 1, Name: "Bread", IsChecked: false},
+        {ID: 3, ListID: 1, Name: "Eggs", IsChecked: true},
+        {ID: 4, ListID: 1, Name: "Butter", IsChecked: false},
+        {ID: 5, ListID: 1, Name: "Cheese", IsChecked: true},
+        {ID: 6, ListID: 1, Name: "Apples", IsChecked: false},
+        {ID: 7, ListID: 1, Name: "Chicken Breast", IsChecked: false},
+        {ID: 8, ListID: 1, Name: "Rice", IsChecked: false},
+        {ID: 9, ListID: 2, Name: "Paper Plates", IsChecked: true},
+        {ID: 10, ListID: 2, Name: "Napkins", IsChecked: true},
+        {ID: 11, ListID: 2, Name: "Solo Cups", IsChecked: true},
+        {ID: 12, ListID: 2, Name: "Balloons", IsChecked: true},
+        {ID: 13, ListID: 2, Name: "Streamers", IsChecked: true},
+        {ID: 14, ListID: 2, Name: "Ice", IsChecked: true},
+        {ID: 15, ListID: 2, Name: "Soft Drinks", IsChecked: true},
+        {ID: 16, ListID: 2, Name: "Beer", IsChecked: true},
+        {ID: 17, ListID: 2, Name: "Wine", IsChecked: true},
+        {ID: 18, ListID: 2, Name: "Chips", IsChecked: true},
+        {ID: 19, ListID: 2, Name: "Dip", IsChecked: true},
+        {ID: 20, ListID: 2, Name: "Candles", IsChecked: true},
+        {ID: 21, ListID: 3, Name: "Almonds", IsChecked: true},
+        {ID: 22, ListID: 3, Name: "Greek Yogurt", IsChecked: false},
+        {ID: 23, ListID: 3, Name: "Granola Bars", IsChecked: false},
+        {ID: 24, ListID: 3, Name: "Hummus", IsChecked: false},
+        {ID: 25, ListID: 3, Name: "Baby Carrots", IsChecked: false},
+        {ID: 26, ListID: 4, Name: "Burgers", IsChecked: false},
+        {ID: 27, ListID: 4, Name: "Hot Dogs", IsChecked: false},
+        {ID: 28, ListID: 4, Name: "Buns", IsChecked: false},
+        {ID: 29, ListID: 4, Name: "Ketchup", IsChecked: false},
+        {ID: 30, ListID: 4, Name: "Mustard", IsChecked: false},
+        {ID: 31, ListID: 4, Name: "Corn", IsChecked: false},
+        {ID: 32, ListID: 4, Name: "Charcoal", IsChecked: false},
+        {ID: 33, ListID: 4, Name: "Lighter Fluid", IsChecked: false},
+        {ID: 34, ListID: 4, Name: "BBQ Sauce", IsChecked: false}
+      );
+      Set(varSelectedList, First(colLists));
+      Set(varNextItemID, 35);
+      Set(varNextListID, 5);
+      Set(varNewItemName, "");
+      Set(varNewListName, "")

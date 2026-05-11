@@ -1,0 +1,72 @@
+App:
+  Properties:
+    StartScreen: =Dashboard
+    OnStart: |-
+      =Set(varDarkMode, false);
+      Set(varTheme,
+        If(varDarkMode,
+          {
+            background:    RGBA(28,24,22,1),
+            surface:       RGBA(40,35,32,1),
+            surfaceAlt:    RGBA(50,44,40,1),
+            textPrimary:   RGBA(245,240,235,1),
+            textSecondary: RGBA(175,165,155,1),
+            accent:        RGBA(210,100,75,1),
+            onAccent:      RGBA(255,255,255,1),
+            border:        RGBA(255,255,255,0.08),
+            success:       RGBA(52,199,89,1),
+            error:         RGBA(255,69,58,1),
+            warning:       RGBA(255,159,10,1)
+          },
+          {
+            background:    RGBA(250,246,242,1),
+            surface:       RGBA(255,255,255,1),
+            surfaceAlt:    RGBA(243,238,232,1),
+            textPrimary:   RGBA(40,30,25,1),
+            textSecondary: RGBA(140,120,108,1),
+            accent:        RGBA(210,100,75,1),
+            onAccent:      RGBA(255,255,255,1),
+            border:        RGBA(0,0,0,0.08),
+            success:       RGBA(22,163,74,1),
+            error:         RGBA(220,38,38,1),
+            warning:       RGBA(217,119,6,1)
+          }
+        )
+      );
+      ClearCollect(colExpenses,
+        {ID: 1, Title: "Team lunch - Q1 planning", Amount: 142.50, Category: "Meals", Date: DateValue("2026-04-15"), Status: "Approved",  Notes: "Q1 planning kickoff"},
+        {ID: 2, Title: "Flight to NYC conference",   Amount: 387.00, Category: "Travel",  Date: DateValue("2026-04-18"), Status: "Approved",  Notes: "Tech Summit 2026"},
+        {ID: 3, Title: "Office supplies - printer cartridges", Amount: 58.99, Category: "Supplies", Date: DateValue("2026-04-20"), Status: "Approved",  Notes: ""},
+        {ID: 4, Title: "Hotel - NYC 2 nights",       Amount: 419.00, Category: "Travel",  Date: DateValue("2026-04-19"), Status: "Approved",  Notes: "Tech Summit 2026"},
+        {ID: 5, Title: "Client dinner",              Amount: 215.00, Category: "Meals",   Date: DateValue("2026-04-22"), Status: "Submitted", Notes: "Prospect meeting"},
+        {ID: 6, Title: "Software license renewal",   Amount: 99.00,  Category: "Software", Date: DateValue("2026-04-25"), Status: "Submitted", Notes: "Annual renewal"},
+        {ID: 7, Title: "Taxi to airport",            Amount: 34.50,  Category: "Travel",  Date: DateValue("2026-04-28"), Status: "Pending",   Notes: ""},
+        {ID: 8, Title: "Training course - Power Apps", Amount: 299.00, Category: "Training", Date: DateValue("2026-04-30"), Status: "Pending",   Notes: ""},
+        {ID: 9, Title: "Whiteboard markers and pens",  Amount: 22.95,  Category: "Supplies", Date: DateValue("2026-05-02"), Status: "Rejected",  Notes: "Over budget"},
+        {ID: 10, Title: "Coffee meeting with vendor", Amount: 18.40,  Category: "Meals",   Date: DateValue("2026-05-04"), Status: "Submitted", Notes: ""}
+      );
+      ClearCollect(colCategories,
+        {Value: "All"},
+        {Value: "Meals"},
+        {Value: "Travel"},
+        {Value: "Supplies"},
+        {Value: "Software"},
+        {Value: "Training"},
+        {Value: "Other"}
+      );
+      ClearCollect(colStatuses,
+        {Value: "All"},
+        {Value: "Approved"},
+        {Value: "Submitted"},
+        {Value: "Pending"},
+        {Value: "Rejected"}
+      );
+      Set(varFilterCategory, "All");
+      Set(varFilterStatus, "All");
+      Set(varSearchText, "");
+      Set(varSelectedExpense, Blank());
+      Set(varNewTitle, "");
+      Set(varNewAmount, 0);
+      Set(varNewCategory, "");
+      Set(varNewDate, Today());
+      Set(varNewNotes, "")

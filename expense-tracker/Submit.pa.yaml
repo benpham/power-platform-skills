@@ -1,0 +1,320 @@
+Screens:
+  Submit:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: |-
+        =Set(varNewTitle, "");
+        Set(varNewAmount, 0);
+        Set(varNewCategory, "");
+        Set(varNewDate, Today());
+        Set(varNewNotes, "")
+    Children:
+      - conRootSub:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+            BorderStyle: =BorderStyle.None
+            Fill: =RGBA(0,0,0,0)
+          Children:
+            - conBackNavBarSub:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnBackNavSub:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =Navigate(History, ScreenTransition.UnCover)
+                  - conNavTitleWrapper:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtNavTitleSub:
+                            Control: ModernText
+                            Properties:
+                              Text: ="New Expense"
+                              Size: =17
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+            - conScrollContentSub:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  Width: =Parent.Width
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                Children:
+                  - conFieldTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =6
+                      Children:
+                        - lblTitleLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Title"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - inpTitle:
+                            Control: ModernTextInput
+                            Properties:
+                              Placeholder: ="Enter expense title"
+                              Default: =varNewTitle
+                              Height: =44
+                              Width: =Parent.Width
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varNewTitle, inpTitle.Text)
+                  - conFieldAmount:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =6
+                      Children:
+                        - lblAmountLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Amount"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - numinAmount:
+                            Control: ModernNumberInput
+                            Properties:
+                              Min: =0
+                              Precision: =DecimalPrecision.'2'
+                              Default: =varNewAmount
+                              Height: =44
+                              Width: =Parent.Width
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              HintText: ="0.00"
+                              OnChange: =Set(varNewAmount, numinAmount.Value)
+                  - conFieldCategory:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =6
+                      Children:
+                        - lblCategoryLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Category"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - conCategoryComboWrapper:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =0
+                              Height: =44
+                              Width: =Parent.Width
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                            Children:
+                              - cmbCategory:
+                                  Control: ModernCombobox
+                                  Properties:
+                                    Items: =Filter(colCategories, Value <> "All")
+                                    ItemDisplayText: =ThisItem.Value
+                                    InputTextPlaceholder: ="Select a category"
+                                    FillPortions: =1
+                                    BasePaletteColor: =varTheme.accent
+                                    Fill: =varTheme.surfaceAlt
+                                    Color: =varTheme.textPrimary
+                                    OnChange: =Set(varNewCategory, If(IsBlank(cmbCategory.Selected), "", cmbCategory.Selected.Value))
+                  - conFieldDate:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =6
+                      Children:
+                        - lblDateLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Date"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - dtpDate:
+                            Control: ModernDatePicker
+                            Properties:
+                              DefaultDate: =varNewDate
+                              Format: =DatePickerFormat.Short
+                              Height: =44
+                              Width: =Parent.Width
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varNewDate, dtpDate.SelectedDate)
+                  - conFieldNotes:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =Parent.Width
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =6
+                      Children:
+                        - lblNotesLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Notes"
+                              Size: =13
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                        - inpNotes:
+                            Control: ModernTextInput
+                            Properties:
+                              Type: =TextInputType.Multiline
+                              Placeholder: ="Optional notes"
+                              Default: =varNewNotes
+                              Height: =120
+                              Width: =Parent.Width
+                              BasePaletteColor: =varTheme.accent
+                              Fill: =varTheme.surfaceAlt
+                              Color: =varTheme.textPrimary
+                              OnChange: =Set(varNewNotes, inpNotes.Text)
+            - conFooter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =80
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =12
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  DropShadow: =DropShadow.Regular
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                Children:
+                  - btnCancel:
+                      Control: Button
+                      Properties:
+                        Text: ="Cancel"
+                        Appearance: ='ButtonCanvas.Appearance'.Secondary
+                        FontColor: =varTheme.textSecondary
+                        Height: =44
+                        Width: =120
+                        FillPortions: =0
+                        OnSelect: =Navigate(History, ScreenTransition.UnCover)
+                  - btnSubmit:
+                      Control: Button
+                      Properties:
+                        Text: ="Submit Expense"
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =varTheme.onAccent
+                        Height: =44
+                        Width: =160
+                        FillPortions: =0
+                        DisplayMode: |-
+                          =If(
+                            Trim(inpTitle.Text) = "" || numinAmount.Value <= 0 || varNewCategory = "",
+                            DisplayMode.Disabled,
+                            DisplayMode.Edit
+                          )
+                        OnSelect: |-
+                          =Collect(colExpenses, {
+                            ID: CountRows(colExpenses) + 1,
+                            Title: Trim(inpTitle.Text),
+                            Amount: numinAmount.Value,
+                            Category: varNewCategory,
+                            Date: dtpDate.SelectedDate,
+                            Status: "Submitted",
+                            Notes: Trim(inpNotes.Text)
+                          });
+                          Navigate(History, ScreenTransition.UnCover)

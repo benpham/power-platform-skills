@@ -1,0 +1,64 @@
+App:
+  Properties:
+    StartScreen: =Dashboard
+    OnStart: |-
+      =// ── Theme initialisation ──────────────────────────────────────────────
+      Set(varDarkMode, true);
+      Set(varTheme,
+        If(varDarkMode,
+          {
+            background:    RGBA(18,  18,  18,  1),
+            surface:       RGBA(30,  30,  30,  1),
+            textPrimary:   RGBA(240, 240, 240, 1),
+            textSecondary: RGBA(160, 160, 160, 1),
+            accent:        RGBA(0,   200, 177, 1)
+          },
+          {
+            background:    RGBA(245, 245, 245, 1),
+            surface:       RGBA(255, 255, 255, 1),
+            textPrimary:   RGBA(18,  18,  18,  1),
+            textSecondary: RGBA(100, 100, 100, 1),
+            accent:        RGBA(0,   200, 177, 1)
+          }
+        )
+      );
+      // ── App-wide constants ─────────────────────────────────────────────────
+      Set(varTargetDays, 3);
+      // ── Mock data — office locations ───────────────────────────────────────
+      ClearCollect(colLocations,
+        {LocationId: 1, Name: "Redmond - Building 4"},
+        {LocationId: 2, Name: "Redmond - Building 17"},
+        {LocationId: 3, Name: "Bellevue - Lincoln Square"},
+        {LocationId: 4, Name: "Seattle - Westlake"},
+        {LocationId: 5, Name: "Issaquah - Campus"}
+      );
+      // ── Mock data — badge-in history ───────────────────────────────────────
+      ClearCollect(colBadgeIns,
+        {RecordId: 1,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-21"), Location: "Redmond - Building 4",     Status: "Confirmed"},
+        {RecordId: 2,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-20"), Location: "Bellevue - Lincoln Square", Status: "Confirmed"},
+        {RecordId: 3,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-17"), Location: "Redmond - Building 17",    Status: "Confirmed"},
+        {RecordId: 4,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-16"), Location: "Redmond - Building 4",     Status: "Confirmed"},
+        {RecordId: 5,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-15"), Location: "Seattle - Westlake",       Status: "Confirmed"},
+        {RecordId: 6,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-14"), Location: "Redmond - Building 4",     Status: "Confirmed"},
+        {RecordId: 7,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-13"), Location: "Issaquah - Campus",        Status: "Confirmed"},
+        {RecordId: 8,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-10"), Location: "Redmond - Building 4",     Status: "Confirmed"},
+        {RecordId: 9,  Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-09"), Location: "Bellevue - Lincoln Square", Status: "Confirmed"},
+        {RecordId: 10, Employee: "Alex Chen",    BadgeDate: DateValue("2026-04-08"), Location: "Redmond - Building 4",     Status: "Confirmed"}
+      );
+      // ── Derived stats for current week (Mon 2026-04-20 → Fri 2026-04-24) ──
+      Set(varCurrentWeekCount,
+        CountRows(
+          Filter(colBadgeIns,
+            BadgeDate >= DateValue("2026-04-20") &&
+            BadgeDate <= DateValue("2026-04-24")
+          )
+        )
+      );
+      // ── Streak: consecutive confirmed days back-to-back from today ─────────
+      Set(varStreak, 2);
+      // ── Selected location for BadgeIn screen ──────────────────────────────
+      Set(varSelectedLocation, "Redmond - Building 4");
+      // ── History filter tab ─────────────────────────────────────────────────
+      Set(varHistoryFilter, "All");
+      // ── Search text ───────────────────────────────────────────────────────
+      Set(varSearchText, "")

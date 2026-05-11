@@ -1,0 +1,553 @@
+Screens:
+  Kanban:
+    Properties:
+      Fill: =varTheme.background
+      OnVisible: =Set(varFilterProject, If(IsBlank(varSelectedProject), "All", varSelectedProject.Title))
+    Children:
+      - conRootK:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            Fill: =RGBA(0,0,0,0)
+          Children:
+            # TOP NAV BAR — copy verbatim; replace [SCREEN_TITLE] only
+            - conSafeAreaTopK:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =8
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+            - conNavBarK:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - txtNavTitleK:
+                      Control: ModernText
+                      Properties:
+                        Text: =If(varFilterProject = "All", "All Tasks", varFilterProject)
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =false
+                        Height: =32
+                        FillPortions: =0
+                  - conNavSpacerK:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                  - conNavActionsK:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =0
+                      Children:
+                        - btnNavDarkModeK:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: =If(varDarkMode, "WeatherSunny", "WeatherMoon")
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: |-
+                                =With({newDark: !varDarkMode}, Set(varDarkMode, newDark); Set(varTheme, If(newDark, varDarkTheme, varLightTheme)))
+                        - btnNavSettingsK:
+                            Control: Button
+                            Properties:
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              FillPortions: =0
+                              OnSelect: =Navigate(Settings, ScreenTransition.Cover)
+            # BOARD AREA — horizontal scrollable three-column layout
+            - conBoardArea:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutOverflowX: =LayoutOverflow.Scroll
+                  LayoutGap: =12
+                  PaddingLeft: =12
+                  PaddingRight: =12
+                  PaddingTop: =12
+                  PaddingBottom: =12
+                Children:
+                  # TO DO COLUMN
+                  - conColToDo:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surfaceAlt
+                        Width: =320
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =8
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - conColHeaderToDo:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =0
+                              Height: =48
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                            Children:
+                              - txtColTitleToDo:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="To Do"
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =24
+                                    FillPortions: =0
+                              - bdgColCountToDo:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =Text(CountRows(galColToDo.AllItems))
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                                    Shape: ='BadgeCanvas.Shape'.Circular
+                                    FillPortions: =0
+                        - galColToDo:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              Items: =Filter(colTasks, Status = "To Do" && (varFilterProject = "All" || ProjectTitle = varFilterProject))
+                              Width: =Parent.Width
+                              FillPortions: =1
+                              TemplateSize: =112
+                              TemplatePadding: =0
+                              ShowScrollbar: =false
+                              Fill: =RGBA(0,0,0,0)
+                              OnSelect: |-
+                                =Set(varSelectedTask, ThisItem);
+                                Set(varIsNewTask, false);
+                                Navigate(TaskDetail, ScreenTransition.Cover)
+                            Children:
+                              - conKanbanCardToDo:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =varTheme.surface
+                                    FillPortions: =0
+                                    Height: =104
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    PaddingTop: =12
+                                    PaddingBottom: =12
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                  Children:
+                                    - lblCardTitleToDo:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Title
+                                          Size: =14
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =false
+                                          Height: =20
+                                          Wrap: =true
+                                    - conCardMetaToDo:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(0,0,0,0)
+                                          FillPortions: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                        Children:
+                                          - bdgPriorityToDo:
+                                              Control: Badge
+                                              Properties:
+                                                Content: =ThisItem.Priority
+                                                Appearance: ='BadgeCanvas.Appearance'.Tint
+                                                ThemeColor: =If(ThisItem.Priority="High", 'BadgeCanvas.ThemeColor'.Danger, If(ThisItem.Priority="Medium", 'BadgeCanvas.ThemeColor'.Warning, 'BadgeCanvas.ThemeColor'.Subtle))
+                                                Shape: ='BadgeCanvas.Shape'.Rounded
+                                                FillPortions: =0
+                                          - avCardAssigneeToDo:
+                                              Control: Avatar
+                                              Properties:
+                                                Name: =ThisItem.AssigneeName
+                                                Appearance: ='Avatar.Appearance'.Colorful
+                                                Shape: ='Avatar.Shape'.Circular
+                                                Height: =28
+                                                Width: =28
+                                                FillPortions: =0
+                                    - lblCardDueToDo:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =If(IsBlank(ThisItem.DueDate), "No due date", "Due " & Text(ThisItem.DueDate, "mmm d"))
+                                          Size: =12
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =false
+                                          Height: =18
+                  # IN PROGRESS COLUMN
+                  - conColInProgress:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surfaceAlt
+                        Width: =320
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =8
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - conColHeaderInProgress:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =0
+                              Height: =48
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                            Children:
+                              - txtColTitleInProgress:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="In Progress"
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =24
+                                    FillPortions: =0
+                              - bdgColCountInProgress:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =Text(CountRows(galColInProgress.AllItems))
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                                    Shape: ='BadgeCanvas.Shape'.Circular
+                                    FillPortions: =0
+                        - galColInProgress:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              Items: =Filter(colTasks, Status = "In Progress" && (varFilterProject = "All" || ProjectTitle = varFilterProject))
+                              Width: =Parent.Width
+                              FillPortions: =1
+                              TemplateSize: =112
+                              TemplatePadding: =0
+                              ShowScrollbar: =false
+                              Fill: =RGBA(0,0,0,0)
+                              OnSelect: |-
+                                =Set(varSelectedTask, ThisItem);
+                                Set(varIsNewTask, false);
+                                Navigate(TaskDetail, ScreenTransition.Cover)
+                            Children:
+                              - conKanbanCardInProgress:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =varTheme.surface
+                                    FillPortions: =0
+                                    Height: =104
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    PaddingTop: =12
+                                    PaddingBottom: =12
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                  Children:
+                                    - lblCardTitleInProgress:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Title
+                                          Size: =14
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =false
+                                          Height: =20
+                                          Wrap: =true
+                                    - conCardMetaInProgress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(0,0,0,0)
+                                          FillPortions: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                        Children:
+                                          - bdgPriorityInProgress:
+                                              Control: Badge
+                                              Properties:
+                                                Content: =ThisItem.Priority
+                                                Appearance: ='BadgeCanvas.Appearance'.Tint
+                                                ThemeColor: =If(ThisItem.Priority="High", 'BadgeCanvas.ThemeColor'.Danger, If(ThisItem.Priority="Medium", 'BadgeCanvas.ThemeColor'.Warning, 'BadgeCanvas.ThemeColor'.Subtle))
+                                                Shape: ='BadgeCanvas.Shape'.Rounded
+                                                FillPortions: =0
+                                          - avCardAssigneeInProgress:
+                                              Control: Avatar
+                                              Properties:
+                                                Name: =ThisItem.AssigneeName
+                                                Appearance: ='Avatar.Appearance'.Colorful
+                                                Shape: ='Avatar.Shape'.Circular
+                                                Height: =28
+                                                Width: =28
+                                                FillPortions: =0
+                                    - lblCardDueInProgress:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =If(IsBlank(ThisItem.DueDate), "No due date", "Due " & Text(ThisItem.DueDate, "mmm d"))
+                                          Size: =12
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =false
+                                          Height: =18
+                  # DONE COLUMN
+                  - conColDone:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surfaceAlt
+                        Width: =320
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =8
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - conColHeaderDone:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =0
+                              Height: =48
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                            Children:
+                              - txtColTitleDone:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Done"
+                                    Size: =15
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =false
+                                    Height: =24
+                                    FillPortions: =0
+                              - bdgColCountDone:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =Text(CountRows(galColDone.AllItems))
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                                    Shape: ='BadgeCanvas.Shape'.Circular
+                                    FillPortions: =0
+                        - galColDone:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              Items: =Filter(colTasks, Status = "Done" && (varFilterProject = "All" || ProjectTitle = varFilterProject))
+                              Width: =Parent.Width
+                              FillPortions: =1
+                              TemplateSize: =112
+                              TemplatePadding: =0
+                              ShowScrollbar: =false
+                              Fill: =RGBA(0,0,0,0)
+                              OnSelect: |-
+                                =Set(varSelectedTask, ThisItem);
+                                Set(varIsNewTask, false);
+                                Navigate(TaskDetail, ScreenTransition.Cover)
+                            Children:
+                              - conKanbanCardDone:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =varTheme.surface
+                                    FillPortions: =0
+                                    Height: =104
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =8
+                                    PaddingTop: =12
+                                    PaddingBottom: =12
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    DropShadow: =DropShadow.Semilight
+                                  Children:
+                                    - lblCardTitleDone:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =ThisItem.Title
+                                          Size: =14
+                                          FontWeight: =FontWeight.Semibold
+                                          Color: =varTheme.textPrimary
+                                          AutoHeight: =false
+                                          Height: =20
+                                          Wrap: =true
+                                    - conCardMetaDone:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =RGBA(0,0,0,0)
+                                          FillPortions: =0
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                                        Children:
+                                          - bdgPriorityDone:
+                                              Control: Badge
+                                              Properties:
+                                                Content: =ThisItem.Priority
+                                                Appearance: ='BadgeCanvas.Appearance'.Tint
+                                                ThemeColor: =If(ThisItem.Priority="High", 'BadgeCanvas.ThemeColor'.Danger, If(ThisItem.Priority="Medium", 'BadgeCanvas.ThemeColor'.Warning, 'BadgeCanvas.ThemeColor'.Subtle))
+                                                Shape: ='BadgeCanvas.Shape'.Rounded
+                                                FillPortions: =0
+                                          - avCardAssigneeDone:
+                                              Control: Avatar
+                                              Properties:
+                                                Name: =ThisItem.AssigneeName
+                                                Appearance: ='Avatar.Appearance'.Colorful
+                                                Shape: ='Avatar.Shape'.Circular
+                                                Height: =28
+                                                Width: =28
+                                                FillPortions: =0
+                                    - lblCardDueDone:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =If(IsBlank(ThisItem.DueDate), "No due date", "Due " & Text(ThisItem.DueDate, "mmm d"))
+                                          Size: =12
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =false
+                                          Height: =18
+            # BOTTOM TAB BAR — copy verbatim; change only FontColor + IconStyle for the active tab
+            - conBottomNavK:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnTabDashboardK:
+                      Control: Button
+                      Properties:
+                        Text: ="Dashboard"
+                        Icon: ="Home"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.Fade)
+                  - btnTabProjectsK:
+                      Control: Button
+                      Properties:
+                        Text: ="Projects"
+                        Icon: ="FolderOpen"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Projects, ScreenTransition.Fade)
+                  - btnTabKanbanK:
+                      Control: Button
+                      Properties:
+                        Text: ="Board"
+                        Icon: ="TableSimple"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.accent
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Kanban, ScreenTransition.Fade)
+                  - btnTabTeamK:
+                      Control: Button
+                      Properties:
+                        Text: ="Team"
+                        Icon: ="People"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =11
+                        Height: =52
+                        FillPortions: =1
+                        OnSelect: =Navigate(Team, ScreenTransition.Fade)

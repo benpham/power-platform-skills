@@ -1,0 +1,395 @@
+Screens:
+  Dashboard:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conDashboardRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =0
+            PaddingTop: =0
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            Fill: =varTheme.background
+          Children:
+            - conNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =56
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =16
+                  PaddingRight: =8
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  Fill: =varTheme.surface
+                Children:
+                  - txtNavTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="RTO Badge Tracker"
+                        Size: =18
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textPrimary
+                        AutoHeight: =true
+                  - conNavRight:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        Fill: =RGBA(0,0,0,0)
+                      Children:
+                        - tglDarkModeNav:
+                            Control: Toggle
+                            Properties:
+                              Checked: =varDarkMode
+                              BasePaletteColor: =varTheme.accent
+                              Label: =""
+                              ToggleSize: =20
+                              OnCheck: |-
+                                =Set(varDarkMode, true);
+                                Set(varTheme,
+                                  {background: RGBA(18,18,18,1), surface: RGBA(30,30,30,1), textPrimary: RGBA(240,240,240,1), textSecondary: RGBA(160,160,160,1), accent: RGBA(0,200,177,1)}
+                                )
+                              OnUncheck: |-
+                                =Set(varDarkMode, false);
+                                Set(varTheme,
+                                  {background: RGBA(245,245,245,1), surface: RGBA(255,255,255,1), textPrimary: RGBA(18,18,18,1), textSecondary: RGBA(100,100,100,1), accent: RGBA(0,200,177,1)}
+                                )
+                        - btnSettingsNav:
+                            Control: Button
+                            Properties:
+                              Text: ="Settings"
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              Layout: ='ButtonCanvas.Layout'.IconOnly
+                              Icon: ="Settings"
+                              IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                              FontColor: =varTheme.textSecondary
+                              Height: =44
+                              Width: =44
+                              OnSelect: =Navigate(Settings)
+
+            - conHero:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =12
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =20
+                  PaddingRight: =20
+                  Fill: =varTheme.surface
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  DropShadow: =DropShadow.Semilight
+                Children:
+                  - conHeroTop:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        Fill: =RGBA(0,0,0,0)
+                      Children:
+                        - conHeroLeft:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =1
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                              Fill: =RGBA(0,0,0,0)
+                            Children:
+                              - txtWeekLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="This Week"
+                                    Size: =12
+                                    FontWeight: =FontWeight.Normal
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                              - conHeroCount:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutAlignItems: =LayoutAlignItems.End
+                                    LayoutGap: =6
+                                    Fill: =RGBA(0,0,0,0)
+                                  Children:
+                                    - txtDaysCount:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: =Text(varCurrentWeekCount)
+                                          Size: =48
+                                          FontWeight: =FontWeight.Bold
+                                          Color: =varTheme.accent
+                                          AutoHeight: =true
+                                    - txtDaysLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          Text: ="/ " & Text(varTargetDays) & " days"
+                                          Size: =18
+                                          FontWeight: =FontWeight.Normal
+                                          Color: =varTheme.textSecondary
+                                          AutoHeight: =true
+                        - avatarUser:
+                            Control: Avatar
+                            Properties:
+                              Name: ="Alex Chen"
+                              Appearance: ='Avatar.Appearance'.Brand
+                              Shape: ='Avatar.Shape'.Circular
+                              BasePaletteColor: =varTheme.accent
+                              Height: =56
+                              Width: =56
+
+                  - conProgressRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        Fill: =RGBA(0,0,0,0)
+                      Children:
+                        - progWeekly:
+                            Control: Progress
+                            Properties:
+                              Value: =varCurrentWeekCount
+                              Max: =varTargetDays
+                              BasePaletteColor: =varTheme.accent
+                              Shape: ='Progress.Shape'.Rounded
+                              Thickness: ='Progress.Thickness'.Large
+                              Width: =Parent.Width - 40
+                              Height: =8
+                        - txtProgressLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: =If(varCurrentWeekCount >= varTargetDays, "Target met!", Text(varTargetDays - varCurrentWeekCount) & " more to reach your weekly target")
+                              Size: =12
+                              FontWeight: =FontWeight.Normal
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+
+            - conStatsRow:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutGap: =12
+                  PaddingTop: =16
+                  PaddingBottom: =0
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Fill: =RGBA(0,0,0,0)
+                Children:
+                  - conStatStreak:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTheme.surface
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - txtStreakValue:
+                            Control: ModernText
+                            Properties:
+                              Text: =Text(varStreak)
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Color: =varTheme.accent
+                              AutoHeight: =true
+                        - txtStreakLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Day streak"
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+
+                  - conStatTotal:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTheme.surface
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - txtTotalValue:
+                            Control: ModernText
+                            Properties:
+                              Text: =Text(CountRows(colBadgeIns))
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Color: =varTheme.accent
+                              AutoHeight: =true
+                        - txtTotalLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Total check-ins"
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+
+                  - conStatTarget:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =1
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =4
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        Fill: =varTheme.surface
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        DropShadow: =DropShadow.Semilight
+                      Children:
+                        - txtTargetValue:
+                            Control: ModernText
+                            Properties:
+                              Text: =Text(varTargetDays) & "/wk"
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Color: =varTheme.accent
+                              AutoHeight: =true
+                        - txtTargetLabel:
+                            Control: ModernText
+                            Properties:
+                              Text: ="RTO target"
+                              Size: =11
+                              FontWeight: =FontWeight.Normal
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+
+            - conCTA:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  Fill: =RGBA(0,0,0,0)
+                Children:
+                  - btnBadgeInToday:
+                      Control: Button
+                      Properties:
+                        Text: ="Badge In Today"
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="CheckmarkCircle"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        BasePaletteColor: =varTheme.accent
+                        FontColor: =RGBA(18,18,18,1)
+                        FontWeight: =FontWeight.Semibold
+                        FontSize: =16
+                        Width: =Parent.Width - 32
+                        Height: =56
+                        OnSelect: =Navigate(BadgeIn)
+
+            - conBottomNav:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Width: =Parent.Width
+                  Height: =64
+                  FillPortions: =0
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  Fill: =varTheme.surface
+                Children:
+                  - btnNavHome:
+                      Control: Button
+                      Properties:
+                        Text: ="Home"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="Home"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        FontColor: =varTheme.accent
+                        FontSize: =12
+                        Height: =48
+                        OnSelect: =Navigate(Dashboard)
+                  - btnNavBadgeIn:
+                      Control: Button
+                      Properties:
+                        Text: ="Badge In"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="CheckmarkCircle"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =48
+                        OnSelect: =Navigate(BadgeIn)
+                  - btnNavHistory:
+                      Control: Button
+                      Properties:
+                        Text: ="History"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="History"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                        FontColor: =varTheme.textSecondary
+                        FontSize: =12
+                        Height: =48
+                        OnSelect: =Navigate(History)

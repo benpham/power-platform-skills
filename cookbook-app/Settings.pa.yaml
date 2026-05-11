@@ -1,0 +1,229 @@
+Screens:
+  Settings:
+    Properties:
+      Fill: =varTheme.background
+    Children:
+      - conSettingsRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =varTheme.background
+            Width: =Parent.Width
+            Height: =Parent.Height
+            BorderStyle: =BorderStyle.None
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =0
+          Children:
+            - conSettingsBackNavBar:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.surface
+                  Height: =64
+                  Width: =Parent.Width
+                  FillPortions: =0
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  PaddingLeft: =4
+                  PaddingRight: =8
+                  DropShadow: =DropShadow.Regular
+                Children:
+                  - btnSettingsBackNav:
+                      Control: Button
+                      Properties:
+                        Layout: ='ButtonCanvas.Layout'.IconBefore
+                        Icon: ="ChevronLeft"
+                        IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        Text: ="Back"
+                        FontColor: =varTheme.accent
+                        Height: =44
+                        FillPortions: =0
+                        OnSelect: =Navigate(RecipeList, ScreenTransition.UnCover)
+                  - conSettingsBackNavTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                      Children:
+                        - txtSettingsBackNavTitle:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Settings"
+                              Size: =18
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =false
+                              Height: =32
+                  - conSettingsBackNavSpacer:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =0
+                        Width: =52
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+            - conSettingsScroll:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =varTheme.background
+                  FillPortions: =1
+                  BorderStyle: =BorderStyle.None
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  LayoutGap: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                Children:
+                  - txtAppearanceHeader:
+                      Control: ModernText
+                      Properties:
+                        Text: ="APPEARANCE"
+                        Size: =12
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+                  - conToggleRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - conToggleLabel:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =4
+                            Children:
+                              - txtToggleLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Dark Mode"
+                                    Size: =16
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =varTheme.textPrimary
+                                    AutoHeight: =true
+                              - txtToggleDesc:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: ="Switch between light and dark theme"
+                                    Size: =12
+                                    Color: =varTheme.textSecondary
+                                    AutoHeight: =true
+                        - togDarkMode:
+                            Control: Toggle
+                            Properties:
+                              Checked: =varDarkMode
+                              BasePaletteColor: =varTheme.accent
+                              Label: =""
+                              FillPortions: =0
+                              OnCheck: |-
+                                =Set(varDarkMode, !varDarkMode);
+                                Set(varTheme, If(varDarkMode,
+                                  {background: RGBA(30,24,18,1), surface: RGBA(48,38,28,1), surfaceAlt: RGBA(62,50,38,1), textPrimary: RGBA(245,238,228,1), textSecondary: RGBA(175,160,140,1), accent: RGBA(210,120,50,1), onAccent: RGBA(255,255,255,1), border: RGBA(255,255,255,0.08), success: RGBA(52,199,89,1), error: RGBA(255,69,58,1), warning: RGBA(255,159,10,1)},
+                                  {background: RGBA(252,248,242,1), surface: RGBA(255,255,255,1), surfaceAlt: RGBA(244,238,228,1), textPrimary: RGBA(40,28,18,1), textSecondary: RGBA(130,110,90,1), accent: RGBA(210,120,50,1), onAccent: RGBA(255,255,255,1), border: RGBA(0,0,0,0.08), success: RGBA(40,167,69,1), error: RGBA(220,53,69,1), warning: RGBA(255,140,0,1)}
+                                ))
+                              OnUncheck: |-
+                                =Set(varDarkMode, !varDarkMode);
+                                Set(varTheme, If(varDarkMode,
+                                  {background: RGBA(30,24,18,1), surface: RGBA(48,38,28,1), surfaceAlt: RGBA(62,50,38,1), textPrimary: RGBA(245,238,228,1), textSecondary: RGBA(175,160,140,1), accent: RGBA(210,120,50,1), onAccent: RGBA(255,255,255,1), border: RGBA(255,255,255,0.08), success: RGBA(52,199,89,1), error: RGBA(255,69,58,1), warning: RGBA(255,159,10,1)},
+                                  {background: RGBA(252,248,242,1), surface: RGBA(255,255,255,1), surfaceAlt: RGBA(244,238,228,1), textPrimary: RGBA(40,28,18,1), textSecondary: RGBA(130,110,90,1), accent: RGBA(210,120,50,1), onAccent: RGBA(255,255,255,1), border: RGBA(0,0,0,0.08), success: RGBA(40,167,69,1), error: RGBA(220,53,69,1), warning: RGBA(255,140,0,1)}
+                                ))
+                  - txtAboutHeader:
+                      Control: ModernText
+                      Properties:
+                        Text: ="ABOUT"
+                        Size: =12
+                        FontWeight: =FontWeight.Semibold
+                        Color: =varTheme.textSecondary
+                        AutoHeight: =true
+                  - conInfoCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =varTheme.surface
+                        FillPortions: =0
+                        BorderStyle: =BorderStyle.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutGap: =8
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - txtAppName:
+                            Control: ModernText
+                            Properties:
+                              Text: ="My Cookbook"
+                              Size: =20
+                              FontWeight: =FontWeight.Semibold
+                              Color: =varTheme.textPrimary
+                              AutoHeight: =true
+                        - conAppMeta:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =0
+                              BorderStyle: =BorderStyle.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutGap: =8
+                            Children:
+                              - bdgVersion:
+                                  Control: Badge
+                                  Properties:
+                                    Content: ="v1.0"
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    ThemeColor: ='BadgeCanvas.ThemeColor'.Brand
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    BasePaletteColor: =varTheme.accent
+                                    FillPortions: =0
+                        - rectInfoDivider:
+                            Control: Rectangle
+                            Properties:
+                              Fill: =varTheme.border
+                              Height: =1
+                              Width: =Parent.Width
+                        - txtAppDescription:
+                            Control: ModernText
+                            Properties:
+                              Text: ="A personal recipe manager to store, browse, and organize your favorite recipes. Add photos, ingredients, and step-by-step instructions."
+                              Size: =14
+                              Color: =varTheme.textSecondary
+                              AutoHeight: =true
+                              Wrap: =true

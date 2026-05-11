@@ -1,0 +1,133 @@
+App:
+  Properties:
+    OnStart: |-
+      =Set(varDarkMode, false);
+      Set(varTheme,
+        If(varDarkMode,
+          {
+            background:    RGBA(15, 23, 42, 1),
+            surface:       RGBA(30, 41, 59, 1),
+            surfaceAlt:    RGBA(51, 65, 85, 1),
+            textPrimary:   RGBA(241, 245, 249, 1),
+            textSecondary: RGBA(148, 163, 184, 1),
+            accent:        RGBA(14, 165, 233, 1),
+            onAccent:      RGBA(255, 255, 255, 1),
+            border:        RGBA(255, 255, 255, 0.08),
+            success:       RGBA(34, 197, 94, 1),
+            error:         RGBA(239, 68, 68, 1),
+            warning:       RGBA(245, 158, 11, 1)
+          },
+          {
+            background:    RGBA(248, 250, 252, 1),
+            surface:       RGBA(255, 255, 255, 1),
+            surfaceAlt:    RGBA(241, 245, 249, 1),
+            textPrimary:   RGBA(15, 23, 42, 1),
+            textSecondary: RGBA(100, 116, 139, 1),
+            accent:        RGBA(14, 165, 233, 1),
+            onAccent:      RGBA(255, 255, 255, 1),
+            border:        RGBA(0, 0, 0, 0.08),
+            success:       RGBA(22, 163, 74, 1),
+            error:         RGBA(220, 38, 38, 1),
+            warning:       RGBA(217, 119, 6, 1)
+          }
+        )
+      );
+      Set(varSelectedEmployee, Blank());
+      Set(varIsEditing, false);
+      Set(varEditEmployee, Blank());
+      Set(varSearchText, "");
+      Set(varFilterDept, "All");
+      Set(varFilterLocation, "All");
+      ClearCollect(colEmployees,
+        {
+          ID: 1, Name: "Aria Chen", Title: "VP of Engineering", Department: "Engineering",
+          Location: "Seattle", Phone: "+1 206 555 0101", Email: "aria.chen@contoso.com",
+          ManagerName: "CEO", ManagerID: 0,
+          Bio: "Aria leads Contoso's engineering organization with 15 years of experience in distributed systems and platform architecture."
+        },
+        {
+          ID: 2, Name: "Marcus Rivera", Title: "Senior Software Engineer", Department: "Engineering",
+          Location: "Seattle", Phone: "+1 206 555 0102", Email: "marcus.rivera@contoso.com",
+          ManagerName: "Aria Chen", ManagerID: 1,
+          Bio: "Marcus specializes in frontend architecture and design systems, contributing to Contoso's core platform for 6 years."
+        },
+        {
+          ID: 3, Name: "Priya Nair", Title: "Software Engineer", Department: "Engineering",
+          Location: "Bellevue", Phone: "+1 206 555 0103", Email: "priya.nair@contoso.com",
+          ManagerName: "Marcus Rivera", ManagerID: 2,
+          Bio: "Priya builds scalable backend services and APIs. She joined Contoso after completing her MS in Computer Science at UW."
+        },
+        {
+          ID: 4, Name: "Jordan Kim", Title: "Chief Product Officer", Department: "Product",
+          Location: "Seattle", Phone: "+1 206 555 0104", Email: "jordan.kim@contoso.com",
+          ManagerName: "CEO", ManagerID: 0,
+          Bio: "Jordan defines Contoso's product vision and roadmap, ensuring every product decision starts with the customer."
+        },
+        {
+          ID: 5, Name: "Fatima Al-Hassan", Title: "Product Manager", Department: "Product",
+          Location: "Seattle", Phone: "+1 206 555 0105", Email: "fatima.alhassan@contoso.com",
+          ManagerName: "Jordan Kim", ManagerID: 4,
+          Bio: "Fatima owns the core product roadmap for Contoso's enterprise features, collaborating closely with engineering and design."
+        },
+        {
+          ID: 6, Name: "Luca Moretti", Title: "Head of Design", Department: "Design",
+          Location: "San Francisco", Phone: "+1 415 555 0106", Email: "luca.moretti@contoso.com",
+          ManagerName: "CEO", ManagerID: 0,
+          Bio: "Luca leads Contoso's design practice, overseeing brand, UX, and product design with a passion for accessible interfaces."
+        },
+        {
+          ID: 7, Name: "Sophie Andersson", Title: "UX Designer", Department: "Design",
+          Location: "San Francisco", Phone: "+1 415 555 0107", Email: "sophie.andersson@contoso.com",
+          ManagerName: "Luca Moretti", ManagerID: 6,
+          Bio: "Sophie creates user journeys and interaction designs that delight Contoso customers."
+        },
+        {
+          ID: 8, Name: "David Okafor", Title: "VP of Sales", Department: "Sales",
+          Location: "New York", Phone: "+1 212 555 0108", Email: "david.okafor@contoso.com",
+          ManagerName: "CEO", ManagerID: 0,
+          Bio: "David drives Contoso's enterprise sales strategy with a track record of growing revenue across North America and EMEA."
+        },
+        {
+          ID: 9, Name: "Mei-Ling Wong", Title: "Account Executive", Department: "Sales",
+          Location: "New York", Phone: "+1 212 555 0109", Email: "meiling.wong@contoso.com",
+          ManagerName: "David Okafor", ManagerID: 8,
+          Bio: "Mei-Ling manages strategic enterprise accounts, building long-term partnerships with Contoso's largest customers."
+        },
+        {
+          ID: 10, Name: "Raj Patel", Title: "Chief People Officer", Department: "HR",
+          Location: "Seattle", Phone: "+1 206 555 0110", Email: "raj.patel@contoso.com",
+          ManagerName: "CEO", ManagerID: 0,
+          Bio: "Raj champions Contoso's people strategy, from recruiting and onboarding to learning and culture."
+        },
+        {
+          ID: 11, Name: "Aisha Thompson", Title: "HR Business Partner", Department: "HR",
+          Location: "Seattle", Phone: "+1 206 555 0111", Email: "aisha.thompson@contoso.com",
+          ManagerName: "Raj Patel", ManagerID: 10,
+          Bio: "Aisha partners with Engineering and Product teams to support talent acquisition, development, and employee experience."
+        },
+        {
+          ID: 12, Name: "Oliver Nguyen", Title: "CFO", Department: "Finance",
+          Location: "Seattle", Phone: "+1 206 555 0112", Email: "oliver.nguyen@contoso.com",
+          ManagerName: "CEO", ManagerID: 0,
+          Bio: "Oliver oversees Contoso's financial operations, planning, and investor relations with a background in technology finance."
+        }
+      );
+      ClearCollect(colDepartments,
+        {Value: "All"},
+        {Value: "Engineering"},
+        {Value: "Product"},
+        {Value: "Design"},
+        {Value: "Sales"},
+        {Value: "HR"},
+        {Value: "Finance"}
+      );
+      ClearCollect(colLocations,
+        {Value: "All"},
+        {Value: "Seattle"},
+        {Value: "Bellevue"},
+        {Value: "San Francisco"},
+        {Value: "New York"},
+        {Value: "Remote"}
+      )
+    StartScreen: =Directory
+    Theme: =PowerAppsTheme

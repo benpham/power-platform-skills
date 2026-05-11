@@ -1,0 +1,76 @@
+App:
+  Properties:
+    StartScreen: =Dashboard
+    OnStart: |-
+      =Set(varDarkMode, false);
+      Set(varLightTheme,
+        {
+          background:    RGBA(245, 242, 255, 1),
+          surface:       RGBA(255, 255, 255, 1),
+          surfaceAlt:    RGBA(237, 232, 250, 1),
+          textPrimary:   RGBA(28, 20, 50, 1),
+          textSecondary: RGBA(110, 95, 140, 1),
+          accent:        RGBA(103, 58, 183, 1),
+          onAccent:      RGBA(255, 255, 255, 1),
+          border:        RGBA(0, 0, 0, 0.08),
+          success:       RGBA(40, 167, 69, 1),
+          error:         RGBA(220, 53, 69, 1),
+          warning:       RGBA(255, 140, 0, 1)
+        }
+      );
+      Set(varDarkTheme,
+        {
+          background:    RGBA(28, 24, 36, 1),
+          surface:       RGBA(42, 38, 52, 1),
+          surfaceAlt:    RGBA(56, 50, 68, 1),
+          textPrimary:   RGBA(248, 245, 255, 1),
+          textSecondary: RGBA(170, 160, 190, 1),
+          accent:        RGBA(126, 87, 194, 1),
+          onAccent:      RGBA(255, 255, 255, 1),
+          border:        RGBA(255, 255, 255, 0.08),
+          success:       RGBA(52, 199, 89, 1),
+          error:         RGBA(255, 69, 58, 1),
+          warning:       RGBA(255, 159, 10, 1)
+        }
+      );
+      Set(varTheme, varLightTheme);
+      ClearCollect(colProjects,
+        { ID: 1, Title: "Website Redesign",     Status: "In Progress", OwnerName: "Alex Morgan",  TaskCount: 8,  Color: RGBA(103, 58, 183, 1) },
+        { ID: 2, Title: "Mobile App Launch",    Status: "In Progress", OwnerName: "Jordan Lee",   TaskCount: 12, Color: RGBA(0, 150, 136, 1)  },
+        { ID: 3, Title: "Q3 Marketing Push",    Status: "To Do",       OwnerName: "Sam Rivera",   TaskCount: 5,  Color: RGBA(255, 140, 0, 1)  },
+        { ID: 4, Title: "Infrastructure Audit", Status: "Done",        OwnerName: "Taylor Kim",   TaskCount: 6,  Color: RGBA(40, 167, 69, 1)  },
+        { ID: 5, Title: "Data Migration",       Status: "To Do",       OwnerName: "Chris Patel",  TaskCount: 4,  Color: RGBA(220, 53, 69, 1)  }
+      );
+      ClearCollect(colTasks,
+        { ID: 1,  Title: "Redesign homepage hero",      ProjectID: 1, ProjectTitle: "Website Redesign",     Status: "In Progress", Priority: "High",   AssigneeName: "Alex Morgan", DueDate: DateAdd(Today(), 3,  TimeUnit.Days), Description: "Update the hero section with new brand direction." },
+        { ID: 2,  Title: "Write copy for About page",   ProjectID: 1, ProjectTitle: "Website Redesign",     Status: "To Do",       Priority: "Medium", AssigneeName: "Sam Rivera",  DueDate: DateAdd(Today(), 7,  TimeUnit.Days), Description: "Draft and review About page content." },
+        { ID: 3,  Title: "Set up CI/CD pipeline",       ProjectID: 2, ProjectTitle: "Mobile App Launch",    Status: "Done",        Priority: "High",   AssigneeName: "Taylor Kim",  DueDate: DateAdd(Today(), -2, TimeUnit.Days), Description: "Configure automated build and deploy workflow." },
+        { ID: 4,  Title: "Design onboarding screens",   ProjectID: 2, ProjectTitle: "Mobile App Launch",    Status: "In Progress", Priority: "High",   AssigneeName: "Jordan Lee",  DueDate: DateAdd(Today(), 5,  TimeUnit.Days), Description: "Create wireframes and final designs for onboarding." },
+        { ID: 5,  Title: "Define launch KPIs",          ProjectID: 2, ProjectTitle: "Mobile App Launch",    Status: "To Do",       Priority: "Low",    AssigneeName: "Chris Patel", DueDate: DateAdd(Today(), 14, TimeUnit.Days), Description: "Agree on success metrics for launch week." },
+        { ID: 6,  Title: "Plan social media calendar",  ProjectID: 3, ProjectTitle: "Q3 Marketing Push",    Status: "To Do",       Priority: "Medium", AssigneeName: "Sam Rivera",  DueDate: DateAdd(Today(), 10, TimeUnit.Days), Description: "Map out posts for all channels through Q3." },
+        { ID: 7,  Title: "Create ad creatives",         ProjectID: 3, ProjectTitle: "Q3 Marketing Push",    Status: "To Do",       Priority: "High",   AssigneeName: "Alex Morgan", DueDate: DateAdd(Today(), 8,  TimeUnit.Days), Description: "Design banner and social ad assets." },
+        { ID: 8,  Title: "Inventory server hardware",   ProjectID: 4, ProjectTitle: "Infrastructure Audit", Status: "Done",        Priority: "Medium", AssigneeName: "Taylor Kim",  DueDate: DateAdd(Today(), -5, TimeUnit.Days), Description: "Complete physical inventory of all server hardware." },
+        { ID: 9,  Title: "Document network topology",   ProjectID: 4, ProjectTitle: "Infrastructure Audit", Status: "Done",        Priority: "High",   AssigneeName: "Jordan Lee",  DueDate: DateAdd(Today(), -3, TimeUnit.Days), Description: "Create up-to-date network diagram." },
+        { ID: 10, Title: "Map legacy DB schemas",       ProjectID: 5, ProjectTitle: "Data Migration",       Status: "To Do",       Priority: "High",   AssigneeName: "Chris Patel", DueDate: DateAdd(Today(), 12, TimeUnit.Days), Description: "Document all existing database schemas before migration." }
+      );
+      ClearCollect(colTeamMembers,
+        { ID: 1, Name: "Alex Morgan",  Role: "Designer",           Department: "Product",     Email: "alex@company.com",   ProjectCount: 2 },
+        { ID: 2, Name: "Jordan Lee",   Role: "Product Manager",    Department: "Product",     Email: "jordan@company.com", ProjectCount: 2 },
+        { ID: 3, Name: "Sam Rivera",   Role: "Content Strategist", Department: "Marketing",   Email: "sam@company.com",    ProjectCount: 2 },
+        { ID: 4, Name: "Taylor Kim",   Role: "DevOps Engineer",    Department: "Engineering", Email: "taylor@company.com", ProjectCount: 2 },
+        { ID: 5, Name: "Chris Patel",  Role: "Backend Developer",  Department: "Engineering", Email: "chris@company.com",  ProjectCount: 2 }
+      );
+      ClearCollect(colStatuses,
+        { Value: "To Do"       },
+        { Value: "In Progress" },
+        { Value: "Done"        }
+      );
+      ClearCollect(colPriorities,
+        { Value: "Low"    },
+        { Value: "Medium" },
+        { Value: "High"   }
+      );
+      Set(varSelectedTask,    Blank());
+      Set(varSelectedProject, Blank());
+      Set(varFilterProject,   "All");
+      Set(varFilterStatus,    "All")
