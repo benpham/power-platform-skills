@@ -65,6 +65,17 @@ the real user experience.
 - **Scale Variation**: Mix large and small controls. A massive header with tiny supporting text creates drama.
 - **Card UI — use `ModernCard` as the starting point**: For anything that functions as a card, `ModernCard` is the right primitive. `GroupContainer` cannot be clicked and requires workarounds to match what `ModernCard` provides natively — see the Technical Guide for details.
 
+### Cross-Screen Consistency
+
+Structural elements must be **identical** across every screen — not just similar. Inconsistency here destroys the feeling of a coherent app.
+
+- **Nav bars**: Same `Height`, same `PaddingLeft`/`PaddingRight`, same child structure on every screen. Define the nav bar spec once in the plan and copy it exactly.
+- **Bottom bars**: Same `Height`, same padding, same button order on every screen. The active item changes; the structure does not.
+- **Active nav state**: The bottom nav button for the current screen always uses `varTheme.accent`; all others use `varTheme.textSecondary`. This makes it obvious to the user where they are. Never omit this.
+- **Screen transitions**: Use `Fade` for top-level section changes, `Cover`/`UnCover` for forward/back navigation, `None` when tapping the already-active nav item. Pick one pattern and apply it everywhere — mixing transitions randomly makes the app feel broken.
+- **Button sizing**: Buttons that appear in the same role (e.g. primary CTA) must have the same `Height` and `FontSize` across screens.
+- **Padding rhythm**: Use the spacing scale (4, 8, 16, 24, 32px). Don't mix arbitrary values like 6, 10, 14, 18, 20 — pick from the scale and stay consistent.
+
 ### Interactive States & Behavior
 
 - **State-Driven Design**: Use `Set()` variables to create dynamic interfaces that respond to user actions.
@@ -72,14 +83,157 @@ the real user experience.
 - **Visibility Choreography**: Use `Visible` property with state variables to reveal/hide elements.
 - **Button States**: Make buttons feel alive with `BasePaletteColor` changes based on state.
 - **Conditional Styling**: Every property can be a formula. Use `If()` statements to change `Fill`, `FontColor`, `Size`.
+- **Empty States**: Every gallery or list must have a designed empty state — not blank space. Show an icon, a short message, and ideally a call-to-action. Empty states are a first-run experience and should feel intentional, not forgotten. See TechnicalGuide for the YAML pattern.
+- **Text on accent backgrounds**: When a control has an accent-colored `Fill` (selected row, primary button), the text on top must use `varTheme.onAccent`, not `varTheme.textPrimary`. These are different values and mixing them up kills contrast in either light or dark mode.
 
 ### Visual Details & Polish
 
-- **DropShadow**: Use `DropShadow.Semilight`, `DropShadow.Regular`, `DropShadow.Heavy` for elevation and depth.
-- **Border Radius**: Use `RadiusTopLeft`, `RadiusTopRight`, `RadiusBottomLeft`, `RadiusBottomRight` intentionally.
+- **DropShadow — use a hierarchy**: Not everything should cast the same shadow. Cards on a background → `Semilight`. Nav bars and sticky headers → `Regular`. Nothing nested inside a card needs a shadow at all. Flat siblings don't need elevation over each other.
+- **Border Radius — use a scale**: Small (4–6px) for chips, badges, and tags. Medium (8–12px) for cards and inputs. Large (16–24px) for bottom sheets and modals. Pill (100px) for rounded buttons and avatar containers. Don't mix radii randomly.
 - **Transparency**: Use RGBA with alpha < 1 for overlays, subtle backgrounds, and layering.
-- **Touch Targets**: Make interactive elements at least 44-48px for mobile.
+- **Touch Targets**: Make interactive elements at least 44–48px for mobile. This applies to buttons, gallery rows, and any tappable container.
+- **Icons**: Use Fluent icons on buttons and nav items to improve scannability. Every navigation button and primary action button should have an icon. Icon-only buttons must have explicit `Height` and `Width` (minimum 44px). See TechnicalGuide for available icon names and YAML patterns.
 - **Data Visualization**: Use appropriate controls with thoughtful `TemplateSize` and spacing.
+
+## Design System Foundation
+
+Web frameworks (React, Angular, Vue) give Power Pages a design system for free — consistent spacing, elevation, color tokens, and component patterns baked into the framework. Canvas Apps has none of that. You must define it explicitly in the plan and apply it everywhere.
+
+### Spacing Scale
+
+Always use multiples of 4px. Never use arbitrary values like 6, 10, 14, 18, 20.
+
+| Token | Value | Typical use |
+|-------|-------|-------------|
+| xs | 4px | Icon gaps, tight label-to-value spacing |
+| sm | 8px | Between closely related elements |
+| md | 16px | Standard section padding, card internal padding |
+| lg | 24px | Between sections |
+| xl | 32–48px | Hero spacing, large visual breaks |
+
+### Elevation Scale
+
+Match shadow weight to visual layer. Don't use the same shadow on everything.
+
+| Level | Value | Use |
+|-------|-------|-----|
+| 0 | No shadow | Flat elements on the same surface (rows, labels) |
+| 1 | `DropShadow.Semilight` | Cards resting on a background |
+| 2 | `DropShadow.Regular` | Nav bars, bottom bars, sticky headers |
+| 3 | `DropShadow.Heavy` | Modals, bottom sheets, critical overlays |
+
+### Semantic Color Tokens
+
+The minimum `varTheme` record (background, surface, text, accent) is not enough. Every app must define the full token set to handle states, borders, and contrast correctly. Tokens required beyond the minimum:
+
+- `surfaceAlt` — nested cards, alternate gallery rows
+- `onAccent` — text and icons placed ON accent-colored backgrounds
+- `border` — subtle dividers and card outlines (`RGBA(0,0,0,0.08)` light / `RGBA(255,255,255,0.08)` dark)
+- `success`, `error`, `warning` — status badges, validation, alerts
+
+See TechnicalGuide for the full expanded `varTheme` YAML.
+
+### Border Radius Scale
+
+Pick from this scale and apply it consistently. Don't mix radii without reason.
+
+| Scale | Value | Use |
+|-------|-------|-----|
+| sm | 4–6px | Chips, badges, tags |
+| md | 8–12px | Cards, inputs, gallery rows |
+| lg | 16–24px | Modal panels, hero cards, bottom sheets |
+| pill | 100px | Fully rounded buttons, avatar containers |
+
+## Professional Polish Patterns
+
+These patterns are the difference between an app that works and an app that looks designed. Each addresses a specific quality gap visible when comparing generated apps to professional reference designs.
+
+### 1. Typography Hierarchy — Three Distinct Sizes
+
+Use exactly three text size levels on any screen, each with a clear purpose:
+
+| Level | Size | Weight | Use |
+|-------|------|--------|-----|
+| Stat / hero value | 28–32 | Bold | Large metrics, totals, counts |
+| Body / primary | 14–16 | Semibold (label) or Normal (value) | Row titles, card content, form labels |
+| Secondary / micro | 11–13 | Normal or Semibold | Subtitles, timestamps, section headers |
+
+Avoid all-14px screens with no size variation — the hierarchy disappears. Section header labels always use `Size: =12` + `Upper()` + `FontWeight.Semibold`.
+
+### 2. Color Restraint — Accent on Three Things Only
+
+The accent color appears on at most three categories per screen:
+
+1. The active nav item (bottom tab bar)
+2. Primary action buttons (`Appearance.Primary`)
+3. Stat values in dashboard cards (`Color: =varTheme.accent`)
+
+Everything else uses `textPrimary` or `textSecondary`. Quick action strip icons, secondary buttons, and info labels use `textSecondary` — not accent. Overuse destroys the accent's signal that "this is tappable and important."
+
+### 3. Status as Colored Uppercase Text
+
+For status fields (Approved, Rejected, Pending, Submitted), use a small `ModernText` with `Upper()` and conditional color — not a `Badge` component. This produces cleaner, denser rows:
+
+```yaml
+- txtRowStatus:
+    Control: ModernText
+    Properties:
+      Text: =Upper(ThisItem.Status)
+      Size: =11
+      FontWeight: =FontWeight.Semibold
+      Color: |-
+        =Switch(
+          ThisItem.Status,
+          "Approved", varTheme.success,
+          "Submitted", varTheme.accent,
+          "Rejected", varTheme.error,
+          "Pending", varTheme.warning,
+          varTheme.textSecondary
+        )
+      AutoHeight: =false
+      Height: =16
+      FillPortions: =0
+```
+
+### 4. Multi-Column Row Proportioning
+
+Data rows (expense reports, invoices, tasks) should proportion columns with `FillPortions`, not equal widths. A typical 3-column ratio: primary info 3 parts, secondary info 2 parts, status 1 part (50/33/17%). See ComponentLibrary for the Gallery Row — Multi-Column pattern.
+
+### 5. Per-Row Action Button
+
+For rows that need a "View" or "Open" action, use a small fixed-width secondary button on the right side — not a full-row `OnSelect`:
+
+- `Width: =88` — never wider, never `FillPortions: =1`
+- `Appearance: Secondary` — does not compete with row content
+- `Height: =32` — smaller than standard, fits inside a 56px row
+
+### 6. Quick Actions Strip
+
+A horizontal strip of 3–4 icon+label shortcut buttons inside a card surface. Each button uses `Layout.IconAbove` and `Appearance.Transparent`, distributed with `LayoutJustifyContent: SpaceEvenly`. Use on dashboard screens for primary shortcuts (New, Submit, Review, Export). See ComponentLibrary for the component YAML.
+
+### 7. Card Padding Consistency
+
+Every card uses exactly `16px` padding on all four sides. Never mix padding values (8px top, 16px side, etc.) — inconsistent padding is immediately visible and makes the layout look unfinished. The `LayoutGap` inside the card handles spacing between the value and label.
+
+### 8. Section Headers Organizing Content
+
+Every content group (stat cards, list section, form group) is preceded by a section header:
+
+```yaml
+- txtSectionHeader:
+    Control: ModernText
+    Properties:
+      Text: =Upper("Section Title")
+      Size: =12
+      FontWeight: =FontWeight.Semibold
+      Color: =varTheme.textSecondary
+      AutoHeight: =true
+      PaddingLeft: =16
+      PaddingTop: =16
+      PaddingBottom: =8
+```
+
+The uppercase + semibold + textSecondary combination creates clear visual anchors without competing with content. Full-size text for section headers competes with body text and destroys the hierarchy.
 
 ## NEVER Use Generic Canvas App Aesthetics
 
@@ -121,6 +275,29 @@ Avoid these antipatterns:
 - ❌ Not using `DropShadow` or radius properties for visual depth
 - ❌ Forgetting to use `RGBA()` for transparency effects
 - ❌ Uniform sizes across all controls
+- ❌ Buttons without explicit `Height` — they render at default size which clips text or icons
+- ❌ Nav bars with different padding or structure across screens — elements shift position as users navigate
+- ❌ Content sections without `FillPortions: =1` in a mobile shell layout — content piles up at the top with empty space before the footer
+- ❌ Galleries with no empty state — blank space looks broken, not intentional
+- ❌ No active state on bottom nav — users can't tell what screen they're on
+- ❌ Navigation buttons without icons — text-only nav bars look unfinished
+- ❌ Using `varTheme.textPrimary` for text on accent-colored backgrounds — use `varTheme.onAccent`
+- ❌ Inconsistent screen transitions — mixing Fade, Cover, and None randomly feels glitchy
+- ❌ Arbitrary spacing values (6, 10, 14, 18px) — use the 4px spacing scale
+- ❌ Same `DropShadow` level on everything — flat siblings and nested elements don't need elevation over each other
+- ❌ A minimal `varTheme` without `onAccent`, `border`, and semantic state colors — these come up constantly and hardcoding them instead leads to inconsistency
+- ❌ Missing `BorderStyle: =BorderStyle.None` on nav bars and containers — GroupContainers have a visible border by default; always explicitly set None on any container that should be borderless
+- ❌ Hardcoded colors (`Color.White`, `RGBA(255,255,255,1)`, etc.) on any control — all colors must use `varTheme` tokens so dark mode works correctly
+- ❌ Invalid icon names (e.g. `Dashboard`, `Board`, `WeatherMoon`) — these render as placeholder circles; only use confirmed icon names from the TechnicalGuide icon list
+- ❌ `LayoutAlignItems: Stretch` on a horizontal filter/toolbar row — child wrappers ignore their explicit Height and expand; use `LayoutAlignItems: Center` and an explicit Height on the row instead
+- ❌ `Badge` components for simple status text in gallery rows — use a `ModernText` with `Upper()` and a `Switch()` color formula; it reads cleaner and fits tighter rows
+- ❌ Accent color on decorative or non-interactive elements (icons in quick-action strips, info labels, dividers) — accent signals "tap here"; spreading it to decorative elements destroys that signal
+- ❌ Gallery rows where all columns have equal visual weight — use `FillPortions` proportioning (e.g. 3:2:1) so the primary info column gets more horizontal space than secondary columns
+- ❌ Per-row action buttons with `FillPortions: =1` or wider than 100px — they compete with the row content; use fixed `Width: =88` and `Appearance.Secondary`
+- ❌ Section header text in mixed case or at body font size — always use `=Upper("...")` formula + `Size: =12` + `FontWeight.Semibold` + `Color: varTheme.textSecondary`
+- ❌ Welcome/greeting section with `FillPortions: =1` — this is a fatal layout bug: the hero section expands to fill the entire screen and pushes all stat cards, galleries, and content below the visible area; use `FillPortions: =0` + `Height: =112`
+- ❌ `Overflow: =Overflow.Hidden` on content text — this property is only valid on nav title labels where truncation is intentional; on any other text it silently clips the label with "..."; use `AutoHeight: =true` on body and greeting text
+- ❌ `DropShadow` on content sections (welcome areas, stat rows, inner card rows) — shadows belong only on floating sticky elements (nav bars, footer bars, popup cards); multiple DropShadow layers in the same view create overlapping lines that make the layout look broken
 
 ## Creative Interpretation
 

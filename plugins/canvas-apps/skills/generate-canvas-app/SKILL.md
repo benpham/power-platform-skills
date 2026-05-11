@@ -145,6 +145,21 @@ Wait for all screen-builder tasks to complete before proceeding.
 
 ---
 
+## Phase 3.5 — Structural Fixup
+
+Before compiling, run the structural fixup script on the working directory. This
+deterministically patches properties that LLMs frequently miss — `BorderStyle: =BorderStyle.None`
+on every `GroupContainer`, and `Width`, `ShowScrollbar`, `BorderStyle`, `BorderThickness` on
+every `Gallery`. It is idempotent and safe to run on already-correct files.
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/scripts/fix-canvas-yaml.py <working-directory>
+```
+
+Print the script output so the user can see how many fixes were applied per file.
+
+---
+
 ## Phase 4 — Validate and Fix
 
 After all screen-builders have finished writing their files, call `compile_canvas` on the
@@ -167,9 +182,6 @@ Track how many `compile_canvas` passes were needed.
 ---
 
 ## Phase 5 — Summary
-
-Delete `canvas-app-plan.md` from the working directory using `Bash`:
-`rm <working-directory>/canvas-app-plan.md`
 
 Present a final summary:
 

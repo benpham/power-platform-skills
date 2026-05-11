@@ -178,6 +178,16 @@ Wait for all screen-editor tasks to complete before proceeding.
 
 ---
 
+## Phase 4.5 — Structural Fixup (Complex path only)
+
+Before compiling, run the structural fixup script on the working directory:
+
+```bash
+python3 ${CLAUDE_PLUGIN_ROOT}/scripts/fix-canvas-yaml.py <working-directory>
+```
+
+---
+
 ## Phase 5 — Validate and Fix (Complex path only)
 
 After all screen-editors have finished, call `compile_canvas` on the working directory.

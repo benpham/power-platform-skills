@@ -40,12 +40,13 @@ You will be invoked by the `generate-canvas-app` skill with a prompt that includ
 
 ## Step 1 — Read Reference Documents
 
-Read both reference documents before doing anything else:
+Read all three reference documents before doing anything else:
 
 - `${CLAUDE_PLUGIN_ROOT}/references/TechnicalGuide.md`
 - `${CLAUDE_PLUGIN_ROOT}/references/DesignGuide.md`
+- `${CLAUDE_PLUGIN_ROOT}/references/ComponentLibrary.md`
 
-Internalize both. These govern every YAML syntax and design decision.
+Internalize all three. The TechnicalGuide and DesignGuide govern YAML syntax and design decisions. The ComponentLibrary contains pre-validated YAML patterns — always select from it for any component it covers rather than writing that YAML from scratch. Writing nav bars, gallery rows, empty states, form fields, or filter bars from scratch when the library has a matching pattern is not allowed — it produces inconsistent results that the library was built to prevent.
 
 ## Step 2 — Discover Available Resources
 
@@ -95,12 +96,58 @@ Enter plan mode (`EnterPlanMode`) and present the following to the user:
 | Screen | File | Purpose | Key Controls |
 |--------|------|---------|--------------|
 | [Name] | [Name].pa.yaml | [one-line description] | [2-3 controls] |
+| Settings | Settings.pa.yaml | App preferences (dark/light mode toggle) | Toggle, ModernText, GroupContainer |
 
 ### Data Strategy
 [How data will be loaded — data sources used, or "collections/mock data"]
 
+### Theme & Dark Mode
+- A `varTheme` record variable is set in `App.OnStart` using the FULL token set below. All tokens are required — components reference all of them.
+  ```
+  Set(varDarkMode, false);
+  Set(varTheme, If(varDarkMode,
+    {
+      background:    RGBA([dark bg R],[dark bg G],[dark bg B],1),
+      surface:       RGBA([dark surface R],[dark surface G],[dark surface B],1),
+      surfaceAlt:    RGBA([dark surfaceAlt R],[dark surfaceAlt G],[dark surfaceAlt B],1),
+      textPrimary:   RGBA([dark text R],[dark text G],[dark text B],1),
+      textSecondary: RGBA([dark text2 R],[dark text2 G],[dark text2 B],1),
+      accent:        RGBA([accent R],[accent G],[accent B],1),
+      onAccent:      RGBA([onAccent R],[onAccent G],[onAccent B],1),
+      border:        RGBA(255,255,255,0.08),
+      success:       RGBA(52,199,89,1),
+      error:         RGBA(255,69,58,1),
+      warning:       RGBA(255,159,10,1)
+    },
+    {
+      background:    RGBA([light bg R],[light bg G],[light bg B],1),
+      surface:       RGBA([light surface R],[light surface G],[light surface B],1),
+      surfaceAlt:    RGBA([light surfaceAlt R],[light surfaceAlt G],[light surfaceAlt B],1),
+      textPrimary:   RGBA([light text R],[light text G],[light text B],1),
+      textSecondary: RGBA([light text2 R],[light text2 G],[light text2 B],1),
+      accent:        RGBA([accent R],[accent G],[accent B],1),
+      onAccent:      RGBA(255,255,255,1),
+      border:        RGBA(0,0,0,0.08),
+      success:       RGBA(22,163,74,1),
+      error:         RGBA(220,38,38,1),
+      warning:       RGBA(217,119,6,1)
+    }
+  ))
+  ```
+- Token usage — every component uses these exact field names (do NOT use `text`, use `textPrimary`):
+  - Screen `Fill` → `=varTheme.background`
+  - Container/card fill → `=varTheme.surface`
+  - Alternate row / filter bar fill → `=varTheme.surfaceAlt`
+  - Primary text `Color` → `=varTheme.textPrimary`
+  - Secondary/caption text `Color` → `=varTheme.textSecondary`
+  - Text ON accent-colored backgrounds → `=varTheme.onAccent`
+  - Accent buttons, badges, highlights → `=varTheme.accent`
+  - Dividers, subtle borders → `=varTheme.border`
+- Define a `ToggleTheme()` named formula in `App.Formulas` that calls `Set(varDarkMode, !varDarkMode); Set(varTheme, ...)`. All dark mode buttons call `=ToggleTheme()` — never inline the full `Set()` chain.
+
 ### Aesthetic Direction
-[e.g., "Bold & editorial — high-contrast dark background, accent RGBA(255,90,60,1), card-based layout, strong typographic hierarchy"]
+**Dark palette** (default): [e.g., "Bold & editorial — deep near-black background RGBA(18,18,18,1), surface RGBA(30,30,30,1), primary text RGBA(240,240,240,1), accent RGBA(255,90,60,1)"]
+**Light palette**: [e.g., "Clean & professional — off-white background RGBA(245,245,245,1), white card surface RGBA(255,255,255,1), near-black text RGBA(18,18,18,1), same accent RGBA(255,90,60,1)"]
 ```
 
 Then call `ExitPlanMode` to request user approval.
@@ -171,16 +218,67 @@ Use this structure:
 
 ## Aesthetic Direction
 - Palette: [description]
-- Primary background: RGBA([...])
-- Accent color: RGBA([...])
-- Text primary: RGBA([...])
-- Text secondary: RGBA([...])
+- **Dark palette** (default): background RGBA([...]), surface RGBA([...]), text RGBA([...]), text secondary RGBA([...]), accent RGBA([...])
+- **Light palette**: background RGBA([...]), surface RGBA([...]), text RGBA([...]), text secondary RGBA([...]), accent RGBA([...])
+- Accent color: RGBA([...]) *(same in both palettes)*
 - Layout strategy: [VerticalAutoLayout / ManualLayout + rationale]
 - Typography scale: [header size/weight, body size/weight, caption size]
 
 ## Named Variables and Shared State
 [App-level variables, named formulas, collection names — so each builder uses consistent names]
-[Example: selectedItem (Record), isLoading (Boolean), appTheme (Record with color fields)]
+
+### Theme Variables (required in every app)
+
+All apps include a dark/light mode system. The following variables are initialised in `App.OnStart`. Use the FULL token set — all 11 fields are required.
+
+```
+Set(varDarkMode, false);
+Set(varTheme,
+  If(varDarkMode,
+    {
+      background:    RGBA([dark bg R],[dark bg G],[dark bg B],1),
+      surface:       RGBA([dark surface R],[dark surface G],[dark surface B],1),
+      surfaceAlt:    RGBA([dark surfaceAlt R],[dark surfaceAlt G],[dark surfaceAlt B],1),
+      textPrimary:   RGBA([dark text R],[dark text G],[dark text B],1),
+      textSecondary: RGBA([dark text2 R],[dark text2 G],[dark text2 B],1),
+      accent:        RGBA([accent R],[accent G],[accent B],1),
+      onAccent:      RGBA([onAccent R],[onAccent G],[onAccent B],1),
+      border:        RGBA(255,255,255,0.08),
+      success:       RGBA(52,199,89,1),
+      error:         RGBA(255,69,58,1),
+      warning:       RGBA(255,159,10,1)
+    },
+    {
+      background:    RGBA([light bg R],[light bg G],[light bg B],1),
+      surface:       RGBA([light surface R],[light surface G],[light surface B],1),
+      surfaceAlt:    RGBA([light surfaceAlt R],[light surfaceAlt G],[light surfaceAlt B],1),
+      textPrimary:   RGBA([light text R],[light text G],[light text B],1),
+      textSecondary: RGBA([light text2 R],[light text2 G],[light text2 B],1),
+      accent:        RGBA([accent R],[accent G],[accent B],1),
+      onAccent:      RGBA(255,255,255,1),
+      border:        RGBA(0,0,0,0.08),
+      success:       RGBA(22,163,74,1),
+      error:         RGBA(220,38,38,1),
+      warning:       RGBA(217,119,6,1)
+    }
+  )
+);
+```
+
+Define `ToggleTheme()` in `App.Formulas` (same body as above). All dark-mode buttons call `=ToggleTheme()`.
+
+Token reference (use EXACT field names — `textPrimary` not `text`):
+- Screen `Fill` → `=varTheme.background`
+- Container/card fill → `=varTheme.surface`
+- Filter bar / alternate row fill → `=varTheme.surfaceAlt`
+- Primary text `Color` → `=varTheme.textPrimary`
+- Secondary/caption text `Color` → `=varTheme.textSecondary`
+- Text ON accent backgrounds → `=varTheme.onAccent`
+- Accent buttons, badges → `=varTheme.accent`
+- Dividers, borders → `=varTheme.border`
+
+### Other Shared State
+[Example: selectedItem (Record), isLoading (Boolean), currentUser (Text)]
 
 ## Control Definitions
 [For each control type used in the design, embed the FULL output of describe_control]
@@ -192,6 +290,129 @@ Use this structure:
 ### [ControlTypeName]
 [Full describe_control output]
 
+## Shared Component YAML
+
+Any component that appears on more than one screen must be defined **once** here as exact YAML, then copied verbatim by each screen builder. Prose descriptions are not enough — parallel builders given a description will independently produce different heights, padding, and orderings.
+
+At minimum, define the following if the app uses them:
+
+### Top Nav Bar
+
+Copy from ComponentLibrary's Top Nav Bar pattern exactly. Height must be 64px. Use an invisible spacer (FillPortions=1) between title and actions — do NOT use SpaceBetween. Include BorderStyle: None and Width: =Parent.Width.
+
+```yaml
+# TOP NAV BAR — copy verbatim to every screen; replace [SCREEN_TITLE] only
+- conNavBar:
+    Control: GroupContainer
+    Variant: AutoLayout
+    Properties:
+      Fill: =varTheme.surface
+      Height: =64
+      Width: =Parent.Width
+      FillPortions: =0
+      BorderStyle: =BorderStyle.None
+      LayoutDirection: =LayoutDirection.Horizontal
+      LayoutAlignItems: =LayoutAlignItems.Center
+      PaddingLeft: =16
+      PaddingRight: =8
+      DropShadow: =DropShadow.Regular
+    Children:
+      - txtNavTitle:
+          Control: ModernText
+          Properties:
+            Text: ="[SCREEN_TITLE]"
+            Size: =18
+            FontWeight: =FontWeight.Semibold
+            Color: =varTheme.textPrimary
+            FillPortions: =1       # fills space between left edge and actions — prevents title wrapping
+            AutoHeight: =false
+            Height: =32
+            Overflow: =Overflow.Hidden   # truncates long titles instead of wrapping
+      - conNavActions:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(0,0,0,0)
+            FillPortions: =0
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutAlignItems: =LayoutAlignItems.Center
+          Children:
+            - btnNavDarkMode:
+                Control: Button
+                Properties:
+                  Layout: ='ButtonCanvas.Layout'.IconOnly
+                  Icon: =If(varDarkMode, "WeatherSunny", "Moon")
+                  IconStyle: ='ButtonCanvas.IconStyle'.Outline
+                  Appearance: ='ButtonCanvas.Appearance'.Transparent
+                  FontColor: =varTheme.textSecondary
+                  Height: =44
+                  Width: =44
+                  OnSelect: =ToggleTheme()
+```
+
+### Bottom Nav Bar
+
+Write the exact YAML for the bottom nav bar, including every button in its fixed order. Copy from ComponentLibrary's Bottom Nav Bar pattern — use `IconAbove` layout, `SpaceEvenly`, `Height: =64`, `FontSize: =12`, `BorderStyle: None`. Mark which `FontColor` is active vs inactive — screen builders change only this.
+
+```yaml
+# BOTTOM NAV BAR — copy verbatim to every screen; change only FontColor for active item
+- conBottomNav:
+    Control: GroupContainer
+    Variant: AutoLayout
+    Properties:
+      Fill: =varTheme.surface
+      Height: =64
+      Width: =Parent.Width
+      FillPortions: =0
+      BorderStyle: =BorderStyle.None
+      LayoutDirection: =LayoutDirection.Horizontal
+      LayoutAlignItems: =LayoutAlignItems.Center
+      LayoutJustifyContent: =LayoutJustifyContent.SpaceEvenly
+      PaddingLeft: =8
+      PaddingRight: =8
+      DropShadow: =DropShadow.Regular
+    Children:
+      - btn[Tab1]:   # active on [ScreenName] — FontColor: =varTheme.accent; inactive — FontColor: =varTheme.textSecondary
+          Control: Button
+          Properties:
+            Text: ="[label]"
+            Icon: ="[ValidFluentIconName]"   # must be from confirmed icon list in TechnicalGuide
+            Layout: ='ButtonCanvas.Layout'.IconAbove
+            IconStyle: ='ButtonCanvas.IconStyle'.Filled   # active tab; use Outline for inactive
+            Appearance: ='ButtonCanvas.Appearance'.Transparent
+            FontColor: =varTheme.accent     # active; use =varTheme.textSecondary for inactive
+            FontSize: =12
+            Height: =52
+            FillPortions: =1
+            OnSelect: =Navigate([Screen], ScreenTransition.[type])
+      # [repeat for each tab in fixed order — same structure, only FontColor/IconStyle/OnSelect differ]
+```
+
+### Form Screen Shell
+
+If the app has any Add/Edit/Detail screens, embed the Form Screen Shell from ComponentLibrary here. Screen builders building form screens copy this verbatim and insert their form fields inside `conScrollContent`. This ensures the scrollable content area and fixed Cancel/Save footer are consistent and don't get cut off.
+
+### Screen Shell (conRoot)
+
+Every screen — main and form — must start with this root container. Screen builders must wrap all screen content inside this exact structure.
+
+```yaml
+# SCREEN ROOT — every screen starts with this; never change Width, Height, LayoutAlignItems, or LayoutGap
+- conRoot:
+    Control: GroupContainer
+    Variant: AutoLayout
+    Properties:
+      Height: =Parent.Height
+      Width: =Parent.Width
+      LayoutDirection: =LayoutDirection.Vertical
+      LayoutAlignItems: =LayoutAlignItems.Stretch
+      LayoutGap: =0
+    Children:
+      # Nav bar (Top Nav Bar or Back Nav Bar from this document)
+      # Content area (FillPortions: =1)
+      # Bottom nav bar or footer (FillPortions: =0, explicit Height)
+```
+
 ## Per-Screen Specifications
 
 ### [Screen Name]
@@ -199,9 +420,23 @@ Use this structure:
 - **Purpose:** [description]
 - **Layout:** [VerticalAutoLayout / ManualLayout, root container details]
 - **Key Controls:** [list with purpose of each]
+- **Shared Components:** [list which shared components from the Shared Component YAML section appear on this screen, and what screen-specific values to substitute — e.g., "Top Nav Bar: title = 'Dashboard'; Bottom Nav Bar: Home tab is active"]
 - **Data Binding:** [variable names, data source references, collection names]
 - **Navigation:** [which screen(s) this navigates to, trigger conditions]
 - **State:** [any local variables set in OnVisible]
+- **Theme usage:** All Fill/FontColor properties reference `varTheme` fields; include the nav bar dark-mode toggle (top-right) on every screen.
+
+### Settings
+- **File:** Settings.pa.yaml
+- **Purpose:** User preference panel — exposes the dark/light mode toggle in a dedicated full-screen view.
+- **Layout:** VerticalAutoLayout, single-column, centered content
+- **Key Controls:**
+  - `Toggle` (or `ModernSwitch`) labeled "Dark Mode" — `Default: =varDarkMode`, `OnChange: Set(varDarkMode, Self.Value); Set(varTheme, If(varDarkMode, {...dark...}, {...light...}))`
+  - `ModernText` headline "Settings"
+  - Back `Button` or nav bar to return to the previous screen
+- **Data Binding:** `varDarkMode` (Boolean), `varTheme` (Record)
+- **Navigation:** Back button navigates to Dashboard (or `Back()`)
+- **State:** No OnVisible state; `varDarkMode` and `varTheme` are already set at App level.
 
 ### [Screen Name]
 [repeat for each screen]
@@ -243,3 +478,7 @@ App file written: [working directory]/App.pa.yaml
   Screen builders must be able to write correct YAML from the plan document alone.
 - **Embed exact RGBA values** in the aesthetic direction — not prose color descriptions.
   Consistent visual design across parallel builders depends on exact values.
+- **Embed exact YAML for all shared components** in the Shared Component YAML section — not prose descriptions. Any component that appears on more than one screen (nav bars, bottom bars, toolbars) must be written as complete, copy-pasteable YAML. Parallel builders given only a prose description will independently produce different heights, padding values, and button orderings.
+- **Use ComponentLibrary.md patterns** for every component it covers. Copy the YAML from the library into the plan's Shared Component YAML section, substituting the placeholder values. Do not rewrite components the library already provides.
+- **Always include a Settings screen** with the dark/light mode `Toggle`. Every app plan must include a `Settings.pa.yaml` screen, a `varDarkMode` Boolean variable, and a `varTheme` Record variable initialised in `App.OnStart` as described in the Named Variables section. Every other screen must reference `varTheme` for all Fill and FontColor values, and must include the nav bar dark-mode toggle in its top-right corner.
+- **Embed exact RGBA values for both palettes** (dark and light) in `varTheme` — never hardcode colors directly in screen YAML. All color values flow exclusively through `varTheme` fields so toggling the mode instantly re-themes the entire app.
