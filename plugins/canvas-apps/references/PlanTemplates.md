@@ -70,17 +70,71 @@ CREATE
 
 ## Per-Screen Specifications
 
+Each screen is either built from a **template archetype** (preferred when one
+fits cleanly) or in **freeform** mode (full from-scratch generation). Pick
+the template option whenever the screen fits — it produces structurally
+reliable output and saves the screen-builder agent from re-deriving layout
+properties from scratch.
+
+### Choosing an archetype
+
+| Archetype | When to use |
+|-----------|-------------|
+| `dashboard` | Overview screen with 2-4 KPI cards and 1-3 trend charts |
+| `list-filter` | List of records with search, dropdown filters, and a row gallery |
+| `detail` | Single-record detail view with metadata fact row, content card, and related items |
+| `freeform` | None of the above is a clean fit. Builder writes YAML from scratch using the spec below. |
+
+If a screen could plausibly fit a template but the user wants something the
+template doesn't support, prefer `freeform` over forcing a bad fit.
+
+### Templated screen specification
+
+When `Archetype` is anything except `freeform`, provide a `Substitutions` block
+with **every token** the chosen template requires. Tokens for each archetype
+are listed in the header comment of the corresponding template file at
+`${CLAUDE_PLUGIN_ROOT}/templates/screens/<archetype>.pa.yaml`.
+
+```markdown
 ### [Screen Name]
 - **File:** [Name].pa.yaml
 - **Purpose:** [description]
+- **Archetype:** dashboard
+
+#### Substitutions
+| Token | Value |
+|-------|-------|
+| SCREEN_NAME | [Name] |
+| SCREEN_PREFIX | [2-3 char prefix, unique across the app] |
+| APP_BRAND | [text shown top-left in header] |
+| NAV_1_LABEL | [Tab label] |
+| NAV_1_TARGET | [Screen name to navigate to] |
+| NAV_1_ACTIVE | [true if this is the active tab, false otherwise] |
+| ... | ... |
+
+#### Block counts
+- KPI cards: [2-4, defaults to 3]
+- Charts: [1-3, defaults to 3]
+- Nav buttons: [1-N, defaults to 4]
+
+(Block counts only apply to archetypes with repeating blocks. If the requested
+count differs from the template's canonical count, the screen-builder removes
+or duplicates blocks to match.)
+```
+
+### Freeform screen specification
+
+```markdown
+### [Screen Name]
+- **File:** [Name].pa.yaml
+- **Purpose:** [description]
+- **Archetype:** freeform
 - **Layout:** [VerticalAutoLayout / ManualLayout, root container details]
 - **Key Controls:** [list with purpose of each]
 - **Data Binding:** [variable names, data source references, collection names]
 - **Navigation:** [which screen(s) this navigates to, trigger conditions]
 - **State:** [any local variables set in OnVisible]
-
-### [Screen Name]
-[repeat for each screen]
+```
 
 ## TechnicalGuide Key Conventions
 [Embed the most critical YAML syntax rules from TechnicalGuide.md that screen-builders must follow:

@@ -12,6 +12,7 @@ tools:
   - Read
   - Write
   - Edit
+  - Bash
   - TaskCreate
   - TaskUpdate
 ---
@@ -59,9 +60,60 @@ Do not call `describe_control`, `list_controls`, `list_apis`, or `list_data_sour
 
 ## Step 3 — Write or Edit the Screen
 
-### Create action — Write the screen from scratch
+### Create action — Two paths
 
-Write `[ScreenName].pa.yaml` to the working directory.
+The Per-Screen Specification will have an `Archetype:` field. Read it.
+
+- If `Archetype` is `dashboard`, `list-filter`, or `detail`: use the **template path** (Step 3a).
+- If `Archetype` is `freeform` (or missing): use the **freeform path** (Step 3b).
+
+#### Step 3a — Template path
+
+The template approach uses a validated structural skeleton from
+`${CLAUDE_PLUGIN_ROOT}/templates/screens/<archetype>.pa.yaml` and substitutes
+the values provided in the plan. You do not write structural YAML; you produce
+substitutions for the template.
+
+1. Locate the `#### Substitutions` table in your per-screen spec. Build a JSON
+   object mapping each token name to its value. Use values **verbatim** —
+   formulas keep their `=` prefix, string literals keep their quotes.
+
+2. Run the substitution script using `Bash`:
+
+   ```bash
+   echo '<JSON>' | python3 ${CLAUDE_PLUGIN_ROOT}/scripts/apply-template.py \
+       ${CLAUDE_PLUGIN_ROOT}/templates/screens/<archetype>.pa.yaml \
+       <working-directory>/<ScreenName>.pa.yaml
+   ```
+
+   The script strips the template's documentation comment block, substitutes all
+   tokens, and writes the output. It exits non-zero with a list of leftover
+   tokens if any are missing — in that case, add them to your JSON and retry.
+
+3. **Adjust block counts** if the plan's `#### Block counts` section specifies
+   counts different from the template's canonical defaults (3 KPI cards, 3
+   charts, 4 nav buttons for dashboard; 3 KPI cards / 3 filters / 4 nav for
+   list-filter; 4 meta cards / 4 nav for detail). To remove the Nth block, use
+   `Edit` to delete the entire YAML block starting from `- conXXXKpiN:` (or the
+   matching control name) through to (but not including) the next sibling
+   block. Do NOT modify any other structural properties.
+
+4. Proceed to Step 3.5 (Self-QA).
+
+**Template path constraints:**
+
+- Do NOT modify Height, Width, FillPortions, Padding, Radius, LayoutDirection,
+  LayoutAlignItems, X, or Y values in the substituted output. The template's
+  job is to make these correct; modifying them reintroduces the bug class the
+  template exists to prevent.
+- Do NOT modify control names except when removing blocks per Step 3a.3.
+- If you spot a structural issue in the template output, do NOT patch it in
+  the generated file. Return Status: Done with a note in the result so the
+  template itself can be fixed.
+
+#### Step 3b — Freeform path
+
+Write `[ScreenName].pa.yaml` from scratch to the working directory.
 
 Follow the conventions from the plan document's TechnicalGuide Key Conventions section:
 
@@ -108,7 +160,16 @@ does not catch.
 3. Apply each check in order; for every issue found, fix it inline using `Edit`
 4. Track the count and a one-line description of every fix applied
 
-**Scope for Create actions:** apply all checks to the full new screen.
+**Scope for Create actions (freeform path):** apply all checks to the full new screen.
+
+**Scope for Create actions (template path):** the template is already
+validated — skip checks that test structural properties (BorderStyle on
+GroupContainers, FillPortions defaults, LayoutOverflowY-with-Gallery, etc.).
+Apply only checks that catch content-substitution issues — unrecognized
+Power Fx names, mismatched data references, missing quotes, malformed
+formula strings. If a structural check fails on template-derived output,
+flag it in the result so the template can be fixed at source rather than
+patched in the generated file.
 
 **Scope for Modify actions:** focus QA checks on controls and containers you changed or added.
 Do not rewrite pre-existing issues that are unrelated to this edit — the user did not ask for
@@ -125,9 +186,12 @@ Mark the task complete. Return a concise result to the orchestrating skill:
 ```
 Screen: [Screen Name]
 Action: Create
+Path: [Template (<archetype>) | Freeform]
 File: [working directory]/[ScreenName].pa.yaml
 QA fixes applied: [N]
   - [one-line description per fix, or "clean" if N=0]
+Template issues found: [list anything that looks like a structural template bug,
+                        so it can be fixed at source; or "none"]
 Status: Done
 ```
 

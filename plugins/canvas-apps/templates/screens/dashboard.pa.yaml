@@ -1,0 +1,938 @@
+## ============================================================================
+## DASHBOARD TEMPLATE
+## ============================================================================
+##
+## Structural skeleton for a dashboard screen. Derived from a battle-tested
+## reference implementation (Product Pilot App, PlatformOverviewScreen).
+##
+## Use this template when the user wants:
+##   - A landing/overview screen with at-a-glance metrics
+##   - 2-4 KPI cards in a horizontal row
+##   - 1-3 trend/comparison charts below the KPI row
+##   - Top-of-screen navigation across major sections of the app
+##
+## The screen builder agent should:
+##   1. Substitute all __TOKEN__ placeholders with values from the plan document.
+##   2. Replace nav button repetition to match the app's actual top-level sections.
+##   3. Duplicate or remove KPI cards to match the requested number (2-4).
+##   4. Duplicate or remove charts to match the requested number (1-3).
+##   5. NEVER modify structural properties (FillPortions, LayoutDirection,
+##      LayoutAlignItems, Height, Width formulas, Padding values, Radius values).
+##      These are the part the model gets wrong; the template's job is to make
+##      them deterministic.
+##
+## Token conventions:
+##   __SCREEN_NAME__       Screen identifier (e.g. DashboardScreen)
+##   __SCREEN_PREFIX__     2-3 char prefix for control names (e.g. DSH)
+##   __APP_BRAND__         Brand text shown top-left in header
+##   __NAV_N_LABEL__       Label for nav button N
+##   __NAV_N_TARGET__      Navigate target for nav button N
+##   __NAV_N_ACTIVE__      true/false — controls FontColor (primary vs muted)
+##   __SCREEN_TITLE__      H1 below the header
+##   __BACK_TARGET__       Where the back button navigates (omit row if root screen)
+##   __ONVISIBLE_FORMULA__ Power Fx for data initialization (queries, ClearCollect, Set)
+##   __KPI_N_LABEL__       KPI card N label text (e.g. "Platform MAU")
+##   __KPI_N_VALUE__       Power Fx expression that renders the headline value
+##   __KPI_N_PROGRESS__    Power Fx ratio for the progress bar fill (0.0–1.0)
+##   __KPI_N_TARGET_TEXT__ Power Fx for the "of X target" sub-label
+##   __KPI_N_PROJ_TEXT__   Power Fx for the projection/trend sub-label
+##   __KPI_N_PROJ_COLOR__  Power Fx returning a color (clrSuccess/clrDanger/clrWarning)
+##   __KPI_N_DETAIL__      Navigate target for the card's Details button
+##   __CHART_N_TITLE__     Chart N title
+##   __CHART_N_ITEMS__     Power Fx collection reference for chart data
+##   __CHART_N_Y_MIN__     Y-axis minimum (number)
+##   __CHART_N_Y_MAX__     Y-axis maximum (number)
+##   __TABLE_VISIBLE__     true to show the data table section, false to hide
+##                         (e.g. when the dashboard has no related list data)
+##   __TABLE_HEADER__      Uppercase section header above the table
+##                         (e.g. "RECENT ACTIVITY", "TOP CUSTOMERS")
+##   __TABLE_ITEMS__       Power Fx collection reference for the gallery
+##   __TABLE_COL1_TITLE__  Column 1 header text (e.g. "NAME")
+##   __TABLE_COL1_VALUE__  Power Fx for row column 1 (e.g. ThisItem.Title)
+##   __TABLE_COL2_TITLE__  Column 2 header text
+##   __TABLE_COL2_VALUE__  Power Fx for row column 2
+##   __TABLE_COL3_TITLE__  Column 3 header text
+##   __TABLE_COL3_VALUE__  Power Fx for row column 3
+##   __TABLE_STATUS_TITLE__ Status column header
+##   __TABLE_STATUS_VALUE__ Power Fx for the row's status text
+##   __TABLE_STATUS_COLOR__ Power Fx returning a color (clrSuccess/Warning/Danger)
+##   __TABLE_DETAIL_TARGET__ Screen to navigate to from the row's Details button
+##   __TABLE_DETAIL_SET_VAR__ Power Fx to set the selected-item variable on click
+##                         (e.g. 'Set(varSelectedRecord, ThisItem)')
+##
+## ============================================================================
+
+Screens:
+  __SCREEN_NAME__:
+    Properties:
+      Fill: =clrBackground
+      OnVisible: |-
+        =__ONVISIBLE_FORMULA__
+    Children:
+      ## ------------------------------------------------------------------
+      ## Root container — vertical AutoLayout filling the screen
+      ## ------------------------------------------------------------------
+      - con__SCREEN_PREFIX__Screen:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =clrBackground
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+
+            ## ------------------------------------------------------------
+            ## TOP NAV HEADER — 48px tall, horizontal layout
+            ## ------------------------------------------------------------
+            ## Duplicate or remove nav buttons to match the app's top-level
+            ## sections. The first button (brand text) stays. Active button
+            ## uses FontColor: =clrTextPrimary; inactive uses =clrTextMuted.
+            - con__SCREEN_PREFIX__Header:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =clrSurface
+                  FillPortions: =0
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                Children:
+                  - lbl__SCREEN_PREFIX__Brand:
+                      Control: ModernText
+                      Properties:
+                        Color: =clrTextPrimary
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        Height: =27
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =16
+                        Size: =12
+                        Text: ="__APP_BRAND__"
+                        Wrap: =false
+                  - btn__SCREEN_PREFIX__Nav1:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(__NAV_1_ACTIVE__, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(__NAV_1_ACTIVE__, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('__NAV_1_TARGET__')
+                        Text: ="__NAV_1_LABEL__"
+                        Width: =80
+                  - btn__SCREEN_PREFIX__Nav2:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(__NAV_2_ACTIVE__, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(__NAV_2_ACTIVE__, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('__NAV_2_TARGET__')
+                        Text: ="__NAV_2_LABEL__"
+                        Width: =80
+                  - btn__SCREEN_PREFIX__Nav3:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(__NAV_3_ACTIVE__, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(__NAV_3_ACTIVE__, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('__NAV_3_TARGET__')
+                        Text: ="__NAV_3_LABEL__"
+                        Width: =80
+                  - btn__SCREEN_PREFIX__Nav4:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(__NAV_4_ACTIVE__, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(__NAV_4_ACTIVE__, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('__NAV_4_TARGET__')
+                        Text: ="__NAV_4_LABEL__"
+                        Width: =80
+
+            ## ------------------------------------------------------------
+            ## CONTENT — scrollable, vertical, padded
+            ## ------------------------------------------------------------
+            - con__SCREEN_PREFIX__Content:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =4
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =12
+                Children:
+
+                  ## ------------------------------------------------------
+                  ## TITLE ROW — H1 with optional back button
+                  ## ------------------------------------------------------
+                  ## On root screens omit the back button; keep the title.
+                  - con__SCREEN_PREFIX__Title:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =30
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - lbl__SCREEN_PREFIX__Title:
+                            Control: ModernText
+                            Properties:
+                              Color: =clrTextPrimary
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              Height: =30
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =14
+                              Text: ="__SCREEN_TITLE__"
+                              Wrap: =false
+
+                  ## ------------------------------------------------------
+                  ## KPI ROW — horizontal row of 3 KPI cards (140px tall)
+                  ## ------------------------------------------------------
+                  ## Each KPI card is ManualLayout with:
+                  ##   - 4px colored accent bar on the left
+                  ##   - vertical content panel offset by X=4
+                  ##   - "Details →" button overlaid at top-right
+                  ## To use 2 or 4 cards: remove or duplicate a card block.
+                  - con__SCREEN_PREFIX__KpiRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =140
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+
+                        ## KPI Card 1 -----------------------------------------
+                        - con__SCREEN_PREFIX__Kpi1:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - bar__SCREEN_PREFIX__Kpi1Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - pan__SCREEN_PREFIX__Kpi1:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lbl__SCREEN_PREFIX__Kpi1Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="__KPI_1_LABEL__"
+                                          Wrap: =false
+                                    - lbl__SCREEN_PREFIX__Kpi1Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =__KPI_1_VALUE__
+                                          Wrap: =false
+                                    - con__SCREEN_PREFIX__Kpi1Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rect__SCREEN_PREFIX__Kpi1Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(__KPI_1_PROGRESS__ >= 0.8, clrSuccess, If(__KPI_1_PROGRESS__ >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(__KPI_1_PROGRESS__ * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lbl__SCREEN_PREFIX__Kpi1Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =__KPI_1_TARGET_TEXT__
+                                          Wrap: =false
+                                    - lbl__SCREEN_PREFIX__Kpi1Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =__KPI_1_PROJ_COLOR__
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =__KPI_1_PROJ_TEXT__
+                                          Wrap: =false
+                              - btn__SCREEN_PREFIX__Kpi1Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('__KPI_1_DETAIL__')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                        ## KPI Card 2 -----------------------------------------
+                        - con__SCREEN_PREFIX__Kpi2:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - bar__SCREEN_PREFIX__Kpi2Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - pan__SCREEN_PREFIX__Kpi2:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lbl__SCREEN_PREFIX__Kpi2Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="__KPI_2_LABEL__"
+                                          Wrap: =false
+                                    - lbl__SCREEN_PREFIX__Kpi2Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =__KPI_2_VALUE__
+                                          Wrap: =false
+                                    - con__SCREEN_PREFIX__Kpi2Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rect__SCREEN_PREFIX__Kpi2Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(__KPI_2_PROGRESS__ >= 0.8, clrSuccess, If(__KPI_2_PROGRESS__ >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(__KPI_2_PROGRESS__ * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lbl__SCREEN_PREFIX__Kpi2Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =__KPI_2_TARGET_TEXT__
+                                          Wrap: =false
+                                    - lbl__SCREEN_PREFIX__Kpi2Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =__KPI_2_PROJ_COLOR__
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =__KPI_2_PROJ_TEXT__
+                                          Wrap: =false
+                              - btn__SCREEN_PREFIX__Kpi2Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('__KPI_2_DETAIL__')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                        ## KPI Card 3 -----------------------------------------
+                        - con__SCREEN_PREFIX__Kpi3:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - bar__SCREEN_PREFIX__Kpi3Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - pan__SCREEN_PREFIX__Kpi3:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lbl__SCREEN_PREFIX__Kpi3Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="__KPI_3_LABEL__"
+                                          Wrap: =false
+                                    - lbl__SCREEN_PREFIX__Kpi3Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =__KPI_3_VALUE__
+                                          Wrap: =false
+                                    - con__SCREEN_PREFIX__Kpi3Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rect__SCREEN_PREFIX__Kpi3Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(__KPI_3_PROGRESS__ >= 0.8, clrSuccess, If(__KPI_3_PROGRESS__ >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(__KPI_3_PROGRESS__ * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lbl__SCREEN_PREFIX__Kpi3Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =__KPI_3_TARGET_TEXT__
+                                          Wrap: =false
+                                    - lbl__SCREEN_PREFIX__Kpi3Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =__KPI_3_PROJ_COLOR__
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =__KPI_3_PROJ_TEXT__
+                                          Wrap: =false
+                              - btn__SCREEN_PREFIX__Kpi3Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('__KPI_3_DETAIL__')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                  ## ------------------------------------------------------
+                  ## CHART ROW — horizontal row of trend charts
+                  ## ------------------------------------------------------
+                  ## Each chart wraps in a ManualLayout container with the
+                  ## title rendered above and the LineChart positioned at
+                  ## X=0, Y=18 (required for data to render).
+                  - con__SCREEN_PREFIX__ChartRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =240
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+
+                        ## Chart 1 -------------------------------------------
+                        - con__SCREEN_PREFIX__Chart1:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =Color.Transparent
+                              Height: =240
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lbl__SCREEN_PREFIX__Chart1Title:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextSecondary
+                                    Height: =23
+                                    Size: =9
+                                    Text: ="__CHART_1_TITLE__"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                                    X: =0
+                                    Y: =0
+                              - chrt__SCREEN_PREFIX__Chart1:
+                                  Control: LineChart
+                                  Properties:
+                                    Color: =RGBA(140, 165, 195, 1)
+                                    Height: =Parent.Height - 40
+                                    ItemColorSet: =Table({Value:RGBA(80,200,255,1)},{Value:RGBA(255,140,50,0.6)})
+                                    Items: |-
+                                      =__CHART_1_ITEMS__
+                                    NumberOfSeries: =2
+                                    PaddingLeft: =8
+                                    Size: =8
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =18
+                                    YAxisMin: |-
+                                      =__CHART_1_Y_MIN__
+                                    YAxisMax: |-
+                                      =__CHART_1_Y_MAX__
+
+                        ## Chart 2 -------------------------------------------
+                        - con__SCREEN_PREFIX__Chart2:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =Color.Transparent
+                              Height: =240
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lbl__SCREEN_PREFIX__Chart2Title:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextSecondary
+                                    Height: =23
+                                    Size: =9
+                                    Text: ="__CHART_2_TITLE__"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                                    X: =0
+                                    Y: =0
+                              - chrt__SCREEN_PREFIX__Chart2:
+                                  Control: LineChart
+                                  Properties:
+                                    Color: =RGBA(140, 165, 195, 1)
+                                    Height: =Parent.Height - 40
+                                    ItemColorSet: =Table({Value:RGBA(80,200,255,1)},{Value:RGBA(255,140,50,0.6)})
+                                    Items: |-
+                                      =__CHART_2_ITEMS__
+                                    NumberOfSeries: =2
+                                    PaddingLeft: =8
+                                    Size: =8
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =18
+                                    YAxisMin: |-
+                                      =__CHART_2_Y_MIN__
+                                    YAxisMax: |-
+                                      =__CHART_2_Y_MAX__
+
+                        ## Chart 3 -------------------------------------------
+                        - con__SCREEN_PREFIX__Chart3:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =Color.Transparent
+                              Height: =240
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lbl__SCREEN_PREFIX__Chart3Title:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextSecondary
+                                    Height: =23
+                                    Size: =9
+                                    Text: ="__CHART_3_TITLE__"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                                    X: =0
+                                    Y: =0
+                              - chrt__SCREEN_PREFIX__Chart3:
+                                  Control: LineChart
+                                  Properties:
+                                    Color: =RGBA(140, 165, 195, 1)
+                                    Height: =Parent.Height - 40
+                                    ItemColorSet: =Table({Value:RGBA(80,200,255,1)},{Value:RGBA(255,140,50,0.6)})
+                                    Items: |-
+                                      =__CHART_3_ITEMS__
+                                    NumberOfSeries: =2
+                                    PaddingLeft: =8
+                                    Size: =8
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =18
+                                    YAxisMin: |-
+                                      =__CHART_3_Y_MIN__
+                                    YAxisMax: |-
+                                      =__CHART_3_Y_MAX__
+
+                  ## ------------------------------------------------------
+                  ## DATA TABLE SECTION — recent items / activity / records
+                  ## ------------------------------------------------------
+                  ## Fills the remaining vertical space below the chart row.
+                  ## Section header above a scrollable Gallery of rows.
+                  ## Each row has 3 text columns + a status column + Details button.
+                  ## Set Visible to =false (substitute __TABLE_VISIBLE__) to hide
+                  ## the entire section when the dashboard has no related data.
+                  - con__SCREEN_PREFIX__TableSection:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Visible: |-
+                          =__TABLE_VISIBLE__
+                      Children:
+                        - lbl__SCREEN_PREFIX__TableHeader:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =false
+                              Color: =clrTextMuted
+                              FontWeight: =FontWeight.Semibold
+                              Height: =23
+                              Size: =9
+                              Text: ="__TABLE_HEADER__"
+                              Wrap: =false
+                        - con__SCREEN_PREFIX__TableColHdrs:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =23
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingLeft: =12
+                              PaddingRight: =100
+                            Children:
+                              - lbl__SCREEN_PREFIX__HdrCol1:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =4
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="__TABLE_COL1_TITLE__"
+                                    Wrap: =false
+                              - lbl__SCREEN_PREFIX__HdrCol2:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =3
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="__TABLE_COL2_TITLE__"
+                                    Wrap: =false
+                              - lbl__SCREEN_PREFIX__HdrCol3:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =3
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="__TABLE_COL3_TITLE__"
+                                    Wrap: =false
+                              - lbl__SCREEN_PREFIX__HdrStatus:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =2
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="__TABLE_STATUS_TITLE__"
+                                    Wrap: =false
+                        - gal__SCREEN_PREFIX__Table:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              Fill: =Color.Transparent
+                              Height: =Max(CountRows(Self.AllItems), 1) * (Self.TemplateHeight + Self.TemplatePadding * 2) + 8
+                              Items: |-
+                                =__TABLE_ITEMS__
+                              TemplatePadding: =2
+                              TemplateSize: =44
+                              Width: =Parent.Width
+                            Children:
+                              - con__SCREEN_PREFIX__TableRow:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    BorderColor: =clrBorderSubtle
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =clrSurface
+                                    Height: =40
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Width: =Parent.TemplateWidth
+                                    Y: =2
+                                  Children:
+                                    - lbl__SCREEN_PREFIX__RowCol1:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =__TABLE_COL1_VALUE__
+                                          Width: =(Parent.Width - 104) * 4 / 12
+                                          Wrap: =false
+                                          X: =12
+                                          Y: =7
+                                    - lbl__SCREEN_PREFIX__RowCol2:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrAccent
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =__TABLE_COL2_VALUE__
+                                          Width: =(Parent.Width - 104) * 3 / 12
+                                          Wrap: =false
+                                          X: =12 + (Parent.Width - 104) * 4 / 12
+                                          Y: =7
+                                    - lbl__SCREEN_PREFIX__RowCol3:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =__TABLE_COL3_VALUE__
+                                          Width: =(Parent.Width - 104) * 3 / 12
+                                          Wrap: =false
+                                          X: =12 + (Parent.Width - 104) * 7 / 12
+                                          Y: =7
+                                    - lbl__SCREEN_PREFIX__RowStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: |-
+                                            =__TABLE_STATUS_COLOR__
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =__TABLE_STATUS_VALUE__
+                                          Width: =(Parent.Width - 104) * 2 / 12
+                                          Wrap: =false
+                                          X: =12 + (Parent.Width - 104) * 10 / 12
+                                          Y: =7
+                                    - btn__SCREEN_PREFIX__RowDetail:
+                                        Control: Button
+                                        Properties:
+                                          Appearance: ='ButtonCanvas.Appearance'.Primary
+                                          BasePaletteColor: =clrAccent
+                                          BorderRadius: =6
+                                          FontSize: =9
+                                          Height: =26
+                                          OnSelect: |-
+                                            =__TABLE_DETAIL_SET_VAR__;
+                                            Navigate('__TABLE_DETAIL_TARGET__')
+                                          Text: ="Details →"
+                                          Width: =80
+                                          X: =Parent.Width - 92
+                                          Y: =7
