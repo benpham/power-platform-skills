@@ -1,0 +1,79 @@
+App:
+  Properties:
+    StartScreen: =Directory
+    # ------------------------------------------------------------------
+    # OnStart seeds all mock data (no connected data sources) and
+    # initializes global theme + navigation state.
+    # gblDark    : runtime dark/light theme flag, flipped by header Toggle
+    # colEmployees : ~8 employee records (Skills stored as a Table of
+    #                {Skill: Text} so each can render as its own Badge chip)
+    # colActivity  : recent-activity feed rows linked by EmployeeId
+    # gblSelectedEmployee : record set on gallery select in Directory,
+    #                       read on Profile
+    # ------------------------------------------------------------------
+    OnStart: |-
+      =Set(gblDark, true);
+      ClearCollect(
+        colEmployees,
+        {
+          Id: 1, Name: "Ava Thornton", Title: "Principal Engineer", Department: "Engineering",
+          Email: "ava.thornton@contoso.com", Phone: "+1 (206) 555-0142", Location: "Seattle, WA",
+          Initials: "AT", Skills: Table({Skill: "Distributed Systems"}, {Skill: "Rust"}, {Skill: "Kubernetes"}, {Skill: "Mentoring"})
+        },
+        {
+          Id: 2, Name: "Marcus Lee", Title: "Product Designer", Department: "Design",
+          Email: "marcus.lee@contoso.com", Phone: "+1 (415) 555-0119", Location: "San Francisco, CA",
+          Initials: "ML", Skills: Table({Skill: "Figma"}, {Skill: "Design Systems"}, {Skill: "Prototyping"})
+        },
+        {
+          Id: 3, Name: "Priya Nair", Title: "Engineering Manager", Department: "Engineering",
+          Email: "priya.nair@contoso.com", Phone: "+1 (512) 555-0188", Location: "Austin, TX",
+          Initials: "PN", Skills: Table({Skill: "People Leadership"}, {Skill: "Roadmapping"}, {Skill: "Go"})
+        },
+        {
+          Id: 4, Name: "Diego Ramirez", Title: "Data Scientist", Department: "Data & AI",
+          Email: "diego.ramirez@contoso.com", Phone: "+1 (646) 555-0173", Location: "New York, NY",
+          Initials: "DR", Skills: Table({Skill: "Python"}, {Skill: "ML Ops"}, {Skill: "Forecasting"}, {Skill: "SQL"})
+        },
+        {
+          Id: 5, Name: "Hana Suzuki", Title: "Frontend Engineer", Department: "Engineering",
+          Email: "hana.suzuki@contoso.com", Phone: "+1 (650) 555-0156", Location: "Mountain View, CA",
+          Initials: "HS", Skills: Table({Skill: "TypeScript"}, {Skill: "React"}, {Skill: "Accessibility"})
+        },
+        {
+          Id: 6, Name: "Olu Adebayo", Title: "Account Executive", Department: "Sales",
+          Email: "olu.adebayo@contoso.com", Phone: "+44 20 7946 0321", Location: "London, UK",
+          Initials: "OA", Skills: Table({Skill: "Enterprise Sales"}, {Skill: "Negotiation"}, {Skill: "Forecasting"})
+        },
+        {
+          Id: 7, Name: "Elena Petrova", Title: "People Operations Lead", Department: "People",
+          Email: "elena.petrova@contoso.com", Phone: "+49 30 555 02210", Location: "Berlin, DE",
+          Initials: "EP", Skills: Table({Skill: "Onboarding"}, {Skill: "Compensation"}, {Skill: "Culture"})
+        },
+        {
+          Id: 8, Name: "Sam Carter", Title: "DevOps Engineer", Department: "Engineering",
+          Email: "sam.carter@contoso.com", Phone: "+1 (303) 555-0198", Location: "Denver, CO",
+          Initials: "SC", Skills: Table({Skill: "Terraform"}, {Skill: "Azure"}, {Skill: "CI/CD"}, {Skill: "Observability"})
+        }
+      );
+      ClearCollect(
+        colActivity,
+        {Id: 1, EmployeeId: 1, Action: "Shipped release", Detail: "Rolled out v4.2 of the routing service", When: DateAdd(Now(), -2, TimeUnit.Hours)},
+        {Id: 2, EmployeeId: 1, Action: "Reviewed PR", Detail: "Approved 6 pull requests in core repo", When: DateAdd(Now(), -1, TimeUnit.Days)},
+        {Id: 3, EmployeeId: 1, Action: "Posted update", Detail: "Published Q3 architecture RFC", When: DateAdd(Now(), -3, TimeUnit.Days)},
+        {Id: 4, EmployeeId: 2, Action: "Updated design", Detail: "Refined the onboarding flow mockups", When: DateAdd(Now(), -5, TimeUnit.Hours)},
+        {Id: 5, EmployeeId: 2, Action: "Ran workshop", Detail: "Facilitated design-system sync", When: DateAdd(Now(), -2, TimeUnit.Days)},
+        {Id: 6, EmployeeId: 3, Action: "1:1 cycle", Detail: "Completed weekly 1:1s with the team", When: DateAdd(Now(), -6, TimeUnit.Hours)},
+        {Id: 7, EmployeeId: 3, Action: "Planning", Detail: "Locked the next sprint scope", When: DateAdd(Now(), -1, TimeUnit.Days)},
+        {Id: 8, EmployeeId: 4, Action: "Trained model", Detail: "Retrained churn model, +3% AUC", When: DateAdd(Now(), -4, TimeUnit.Hours)},
+        {Id: 9, EmployeeId: 4, Action: "Dashboard", Detail: "Shipped exec forecasting dashboard", When: DateAdd(Now(), -3, TimeUnit.Days)},
+        {Id: 10, EmployeeId: 5, Action: "Fixed a11y bug", Detail: "Resolved focus-trap issue in modal", When: DateAdd(Now(), -7, TimeUnit.Hours)},
+        {Id: 11, EmployeeId: 5, Action: "Merged feature", Detail: "Landed the new profile cards", When: DateAdd(Now(), -2, TimeUnit.Days)},
+        {Id: 12, EmployeeId: 6, Action: "Closed deal", Detail: "Signed Northwind expansion", When: DateAdd(Now(), -8, TimeUnit.Hours)},
+        {Id: 13, EmployeeId: 6, Action: "Demo", Detail: "Ran platform demo for Fabrikam", When: DateAdd(Now(), -4, TimeUnit.Days)},
+        {Id: 14, EmployeeId: 7, Action: "Onboarded hires", Detail: "Welcomed 4 new engineers", When: DateAdd(Now(), -1, TimeUnit.Days)},
+        {Id: 15, EmployeeId: 7, Action: "Policy update", Detail: "Refreshed remote-work guidelines", When: DateAdd(Now(), -5, TimeUnit.Days)},
+        {Id: 16, EmployeeId: 8, Action: "Deployed", Detail: "Migrated cluster to new region", When: DateAdd(Now(), -3, TimeUnit.Hours)},
+        {Id: 17, EmployeeId: 8, Action: "Alerting", Detail: "Tuned SLO alert thresholds", When: DateAdd(Now(), -2, TimeUnit.Days)}
+      );
+      Set(gblSelectedEmployee, First(colEmployees))

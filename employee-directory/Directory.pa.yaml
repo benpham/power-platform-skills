@@ -1,0 +1,280 @@
+Screens:
+  Directory:
+    Properties:
+      Fill: =If(gblDark, RGBA(13,14,20,1), RGBA(248,248,250,1))
+    Children:
+      - conDirRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Fill: =If(gblDark, RGBA(13,14,20,1), RGBA(248,248,250,1))
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =24
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingTop: =40
+            PaddingBottom: =40
+            PaddingLeft: =48
+            PaddingRight: =48
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+          Children:
+            - conDirHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutGap: =16
+                  Height: =56
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - lblDirTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Employee Directory"
+                        Size: =30
+                        FontWeight: =FontWeight.Bold
+                        Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                        AutoHeight: =true
+                        Wrap: =false
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Center
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - conDirHeaderRight:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.End
+                        LayoutGap: =16
+                        Width: =520
+                        Height: =44
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                      Children:
+                        - txtDirSearch:
+                            Control: ModernTextInput
+                            Properties:
+                              Type: =TextInputType.Search
+                              TriggerOutput: =TriggerOutput.Keypress
+                              Placeholder: ="Search name, title, department…"
+                              Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                              Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                              BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                              BorderThickness: =1
+                              Width: =340
+                              Height: =40
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                        - tglDirTheme:
+                            Control: Toggle
+                            Properties:
+                              Checked: =gblDark
+                              OnCheck: =Set(gblDark, true)
+                              OnUncheck: =Set(gblDark, false)
+                              Label: ="Dark mode"
+                              LabelPosition: ='Toggle.LabelPosition'.Before
+                              FontColor: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Width: =150
+                              Height: =40
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+            - conDirStats:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =12
+                  Height: =36
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - bdgDirTotal:
+                      Control: Badge
+                      Properties:
+                        Content: =CountRows(colEmployees) & " people"
+                        Appearance: ='BadgeCanvas.Appearance'.Tint
+                        Shape: ='BadgeCanvas.Shape'.Rounded
+                        BasePaletteColor: =RGBA(124,77,255,1)
+                        Width: =130
+                        Height: =32
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                  - bdgDirDepts:
+                      Control: Badge
+                      Properties:
+                        Content: =CountRows(Distinct(colEmployees, Department)) & " departments"
+                        Appearance: ='BadgeCanvas.Appearance'.Tint
+                        Shape: ='BadgeCanvas.Shape'.Rounded
+                        BasePaletteColor: =RGBA(0,224,158,1)
+                        Width: =170
+                        Height: =32
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+                  - bdgDirShown:
+                      Control: Badge
+                      Properties:
+                        Content: =CountRows(galDirEmployees.AllItems) & " shown"
+                        Appearance: ='BadgeCanvas.Appearance'.Tint
+                        Shape: ='BadgeCanvas.Shape'.Rounded
+                        BasePaletteColor: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                        Width: =120
+                        Height: =32
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Center
+            - galDirEmployees:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  Items: |-
+                    =Filter(
+                      colEmployees,
+                      IsBlank(txtDirSearch.Text)
+                      || !IsBlank(Find(Lower(txtDirSearch.Text), Lower(Name)))
+                      || !IsBlank(Find(Lower(txtDirSearch.Text), Lower(Title)))
+                      || !IsBlank(Find(Lower(txtDirSearch.Text), Lower(Department)))
+                    )
+                  TemplateSize: =136
+                  TemplatePadding: =0
+                  OnSelect: =Set(gblSelectedEmployee, ThisItem); Navigate(Profile, ScreenTransition.Fade)
+                  Height: =CountRows(Self.AllItems) * Self.TemplateHeight
+                  FillPortions: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                Children:
+                  - conDirCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                        DropShadow: =DropShadow.Light
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                        BorderThickness: =1
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =16
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =20
+                        PaddingRight: =20
+                        X: =0
+                        Y: =6
+                        Width: =Parent.TemplateWidth
+                        Height: =124
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                      Children:
+                        - avtDirCard:
+                            Control: Avatar
+                            Properties:
+                              Name: =ThisItem.Name
+                              Shape: ='Avatar.Shape'.Circular
+                              Appearance: ='Avatar.Appearance'.Colorful
+                              Width: =56
+                              Height: =56
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                        - conDirCardText:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutAlignItems: =LayoutAlignItems.Start
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutGap: =4
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                            Children:
+                              - lblDirCardName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Name
+                                    Size: =18
+                                    FontWeight: =FontWeight.Bold
+                                    Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                                    AutoHeight: =true
+                                    Wrap: =false
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                              - lblDirCardTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Title
+                                    Size: =14
+                                    FontWeight: =FontWeight.Normal
+                                    Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                                    AutoHeight: =true
+                                    Wrap: =false
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                              - bdgDirCardDept:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =ThisItem.Department
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    BasePaletteColor: =RGBA(124,77,255,1)
+                                    Width: =160
+                                    Height: =26
+                                    FillPortions: =0
+                                    AlignInContainer: =AlignInContainer.Start
+                        - galDirSkills:
+                            Control: Gallery
+                            Variant: Horizontal
+                            Properties:
+                              Items: =ThisItem.Skills
+                              TemplateSize: =128
+                              TemplatePadding: =0
+                              Width: =500
+                              Height: =64
+                              FillPortions: =0
+                              AlignInContainer: =AlignInContainer.Center
+                            Children:
+                              - bdgDirSkill:
+                                  Control: Badge
+                                  Properties:
+                                    Content: =ThisItem.Skill
+                                    Appearance: ='BadgeCanvas.Appearance'.Tint
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    BasePaletteColor: =RGBA(0,224,158,1)
+                                    X: =0
+                                    Y: =18
+                                    Width: =120
+                                    Height: =28

@@ -1,0 +1,497 @@
+Screens:
+  Profile:
+    Properties:
+      Fill: =If(gblDark, RGBA(13,14,20,1), RGBA(248,248,250,1))
+      OnVisible: =true
+    Children:
+      - conProRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =If(gblDark, RGBA(13,14,20,1), RGBA(248,248,250,1))
+            Height: =Parent.Height
+            Width: =Parent.Width
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutGap: =24
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+            PaddingTop: =32
+            PaddingBottom: =32
+            PaddingLeft: =48
+            PaddingRight: =48
+          Children:
+
+            ## ------------------------------------------------------------
+            ## HEADER ROW — back button (left) + theme toggle (right)
+            ## ------------------------------------------------------------
+            - conProHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =0
+                  Height: =48
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - btnProBack:
+                      Control: Button
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =120
+                        Height: =40
+                        Text: ="← Back"
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =RGBA(124,77,255,1)
+                        FontColor: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                        FontWeight: =FontWeight.Semibold
+                        OnSelect: =Navigate(Directory, ScreenTransition.Fade)
+                  - tglProTheme:
+                      Control: Toggle
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =160
+                        Height: =40
+                        Label: ="Dark mode"
+                        LabelPosition: ='Toggle.LabelPosition'.Before
+                        FontColor: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                        Checked: =gblDark
+                        OnCheck: =Set(gblDark, true)
+                        OnUncheck: =Set(gblDark, false)
+
+            ## ------------------------------------------------------------
+            ## IDENTITY CARD — large avatar + name/title/department
+            ## ------------------------------------------------------------
+            - conProIdentity:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                  FillPortions: =0
+                  Height: =160
+                  AlignInContainer: =AlignInContainer.Stretch
+                  BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.Regular
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =24
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  PaddingTop: =24
+                  PaddingBottom: =24
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  RadiusTopLeft: =16
+                  RadiusTopRight: =16
+                  RadiusBottomLeft: =16
+                  RadiusBottomRight: =16
+                Children:
+                  - avtProMain:
+                      Control: Avatar
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        FillPortions: =0
+                        Width: =96
+                        Height: =96
+                        Name: =gblSelectedEmployee.Name
+                        Shape: ='Avatar.Shape'.Circular
+                        Appearance: ='Avatar.Appearance'.Brand
+                  - conProIdentityText:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(0,0,0,0)
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Start
+                        LayoutGap: =6
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                      Children:
+                        - lblProName:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =42
+                              AutoHeight: =false
+                              Text: =Coalesce(gblSelectedEmployee.Name, "—")
+                              Size: =30
+                              FontWeight: =FontWeight.Bold
+                              Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblProTitle:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =24
+                              AutoHeight: =false
+                              Text: =Coalesce(gblSelectedEmployee.Title, "—")
+                              Size: =16
+                              FontWeight: =FontWeight.Normal
+                              Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - bdgProDept:
+                            Control: Badge
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              FillPortions: =0
+                              Width: =160
+                              Height: =28
+                              Content: =Coalesce(gblSelectedEmployee.Department, "—")
+                              Appearance: ='BadgeCanvas.Appearance'.Tint
+                              Shape: ='BadgeCanvas.Shape'.Rounded
+                              BasePaletteColor: =RGBA(124,77,255,1)
+
+            ## ------------------------------------------------------------
+            ## CONTACT ROW — email / phone / location fact cards
+            ## ------------------------------------------------------------
+            - conProContact:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =0
+                  Height: =84
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - conProContactEmail:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - lblProEmailCap:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =16
+                              AutoHeight: =false
+                              Text: ="EMAIL"
+                              Size: =11
+                              FontWeight: =FontWeight.Semibold
+                              Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblProEmailVal:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =22
+                              AutoHeight: =false
+                              Text: =Coalesce(gblSelectedEmployee.Email, "—")
+                              Size: =15
+                              FontWeight: =FontWeight.Normal
+                              Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conProContactPhone:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - lblProPhoneCap:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =16
+                              AutoHeight: =false
+                              Text: ="PHONE"
+                              Size: =11
+                              FontWeight: =FontWeight.Semibold
+                              Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblProPhoneVal:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =22
+                              AutoHeight: =false
+                              Text: =Coalesce(gblSelectedEmployee.Phone, "—")
+                              Size: =15
+                              FontWeight: =FontWeight.Normal
+                              Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                  - conProContactLoc:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =4
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        PaddingTop: =16
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - lblProLocCap:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =16
+                              AutoHeight: =false
+                              Text: ="LOCATION"
+                              Size: =11
+                              FontWeight: =FontWeight.Semibold
+                              Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblProLocVal:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Height: =22
+                              AutoHeight: =false
+                              Text: =Coalesce(gblSelectedEmployee.Location, "—")
+                              Size: =15
+                              FontWeight: =FontWeight.Normal
+                              Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                              Wrap: =false
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+
+            ## ------------------------------------------------------------
+            ## SKILLS SECTION — header + horizontal-wrap badge chips
+            ## ------------------------------------------------------------
+            - lblProSkillsHeader:
+                Control: ModernText
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =20
+                  AutoHeight: =false
+                  Text: ="SKILLS"
+                  Size: =13
+                  FontWeight: =FontWeight.Semibold
+                  Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+            - galProSkills:
+                Control: Gallery
+                Variant: Horizontal
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =44
+                  Fill: =RGBA(0,0,0,0)
+                  Items: =gblSelectedEmployee.Skills
+                  TemplateSize: =140
+                  TemplatePadding: =6
+                Children:
+                  - bdgProSkill:
+                      Control: Badge
+                      Properties:
+                        Content: =ThisItem.Skill
+                        Appearance: ='BadgeCanvas.Appearance'.Tint
+                        Shape: ='BadgeCanvas.Shape'.Rounded
+                        BasePaletteColor: =RGBA(0,224,158,1)
+                        Width: =Parent.TemplateWidth - 8
+                        Height: =32
+                        X: =4
+                        Y: =6
+
+            ## ------------------------------------------------------------
+            ## RECENT ACTIVITY SECTION — header + activity feed gallery
+            ## ------------------------------------------------------------
+            - lblProActivityHeader:
+                Control: ModernText
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =20
+                  AutoHeight: =false
+                  Text: ="RECENT ACTIVITY"
+                  Size: =13
+                  FontWeight: =FontWeight.Semibold
+                  Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                  Wrap: =false
+                  PaddingTop: =0
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+            - galProActivity:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Fill: =RGBA(0,0,0,0)
+                  Items: =Sort(Filter(colActivity, EmployeeId = gblSelectedEmployee.Id), When, SortOrder.Descending)
+                  TemplateSize: =84
+                  TemplatePadding: =6
+                  Height: =CountRows(Self.AllItems) * Self.TemplateHeight
+                Children:
+                  - conProActRow:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        Fill: =If(gblDark, RGBA(24,25,34,1), RGBA(255,255,255,1))
+                        BorderColor: =If(gblDark, RGBA(255,255,255,0.06), RGBA(15,16,24,0.08))
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        Width: =Parent.TemplateWidth
+                        Height: =Parent.TemplateHeight - 12
+                        Y: =6
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                      Children:
+                        - recProActAccent:
+                            Control: Rectangle
+                            Properties:
+                              Fill: =RGBA(124,77,255,1)
+                              Width: =4
+                              Height: =Parent.Height
+                              X: =0
+                              Y: =0
+                        - lblProActAction:
+                            Control: ModernText
+                            Properties:
+                              Text: =ThisItem.Action
+                              Size: =16
+                              FontWeight: =FontWeight.Bold
+                              Color: =If(gblDark, RGBA(245,245,250,1), RGBA(15,16,24,1))
+                              Wrap: =false
+                              AutoHeight: =false
+                              X: =20
+                              Y: =12
+                              Width: =Parent.Width - 200
+                              Height: =24
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblProActDetail:
+                            Control: ModernText
+                            Properties:
+                              Text: =ThisItem.Detail
+                              Size: =14
+                              FontWeight: =FontWeight.Normal
+                              Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Wrap: =false
+                              AutoHeight: =false
+                              X: =20
+                              Y: =38
+                              Width: =Parent.Width - 200
+                              Height: =22
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                        - lblProActWhen:
+                            Control: ModernText
+                            Properties:
+                              Text: =Text(ThisItem.When, "mmm d, hh:mm")
+                              Size: =12
+                              FontWeight: =FontWeight.Normal
+                              Color: =If(gblDark, RGBA(150,152,170,1), RGBA(110,112,128,1))
+                              Align: =Align.Right
+                              Wrap: =false
+                              AutoHeight: =false
+                              X: =Parent.Width - 176
+                              Y: =12
+                              Width: =160
+                              Height: =22
+                              PaddingTop: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
