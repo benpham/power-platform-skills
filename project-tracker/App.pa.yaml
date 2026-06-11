@@ -1,0 +1,194 @@
+App:
+  Properties:
+    StartScreen: =Dashboard
+    Formulas: |-
+      =// ============================================================
+      // THEME TOKENS — referenced by all templates and screens
+      // Bold & High-Contrast dark dashboard palette
+      // ============================================================
+      clrBackground = RGBA(15, 18, 28, 1);
+      clrSurface = RGBA(28, 32, 44, 1);
+      clrSurfaceElevated = RGBA(40, 45, 60, 1);
+      clrBorderSubtle = RGBA(60, 68, 88, 1);
+      clrTextPrimary = RGBA(245, 245, 250, 1);
+      clrTextSecondary = RGBA(200, 208, 225, 1);
+      clrTextMuted = RGBA(160, 170, 190, 1);
+      clrAccent = RGBA(255, 90, 90, 1);
+      clrNavActive = RGBA(255, 90, 90, 1);
+      clrSuccess = RGBA(80, 220, 130, 1);
+      clrWarning = RGBA(255, 180, 40, 1);
+      clrDanger = RGBA(255, 80, 80, 1);
+      clrInfo = RGBA(80, 200, 240, 1);
+
+      // Status color helper — maps project status to theme color
+      StatusColor(status: Text): Color =
+        Switch(
+          status,
+          "OnTrack", clrSuccess,
+          "AtRisk", clrWarning,
+          "Blocked", clrDanger,
+          "Done", clrInfo,
+          clrTextMuted
+        );
+
+      // Status theme color (Badge enum) helper
+      StatusThemeColor(status: Text): Text =
+        Switch(
+          status,
+          "OnTrack", "Success",
+          "AtRisk", "Warning",
+          "Blocked", "Danger",
+          "Done", "Informative",
+          "Subtle"
+        );
+    OnStart: |-
+      =// ============================================================
+      // MOCK DATA — colProjects + colTasks
+      // ============================================================
+      ClearCollect(
+        colProjects,
+        {
+          id: 1,
+          name: "Atlas Platform Migration",
+          description: "Migrate the legacy Atlas data platform to the new cloud-native architecture. Includes rewrite of ETL pipelines, schema redesign, and parallel-run validation across all enterprise consumers.",
+          status: "OnTrack",
+          progress: 72,
+          ownerName: "Maya Chen",
+          ownerInitials: "MC",
+          teamCount: 8,
+          startDate: Date(2026, 1, 15),
+          endDate: Date(2026, 8, 30),
+          isOverdue: false
+        },
+        {
+          id: 2,
+          name: "Beacon Mobile Relaunch",
+          description: "Complete redesign of the Beacon consumer mobile app with new IA, refreshed brand, and rebuilt onboarding flow. Target launch aligned to Q3 marketing push.",
+          status: "AtRisk",
+          progress: 45,
+          ownerName: "Jordan Reyes",
+          ownerInitials: "JR",
+          teamCount: 6,
+          startDate: Date(2026, 2, 1),
+          endDate: Date(2026, 7, 15),
+          isOverdue: false
+        },
+        {
+          id: 3,
+          name: "Compliance Audit 2026",
+          description: "Annual SOC 2 Type II audit preparation. Coordinates evidence collection across infrastructure, security, and engineering teams.",
+          status: "Blocked",
+          progress: 28,
+          ownerName: "Priya Natarajan",
+          ownerInitials: "PN",
+          teamCount: 4,
+          startDate: Date(2026, 3, 1),
+          endDate: Date(2026, 6, 1),
+          isOverdue: true
+        },
+        {
+          id: 4,
+          name: "Delta Analytics Rollout",
+          description: "Deploy the Delta self-serve analytics layer to all internal business units. Includes training, governance, and rollout coordination.",
+          status: "OnTrack",
+          progress: 60,
+          ownerName: "Ahmed Salim",
+          ownerInitials: "AS",
+          teamCount: 5,
+          startDate: Date(2026, 1, 1),
+          endDate: Date(2026, 9, 30),
+          isOverdue: false
+        },
+        {
+          id: 5,
+          name: "Echo Identity Rebrand",
+          description: "Refresh the Echo product line identity — logo, palette, motion, and customer-facing collateral. Coordinates with marketing and legal review.",
+          status: "Done",
+          progress: 100,
+          ownerName: "Sofia Marquez",
+          ownerInitials: "SM",
+          teamCount: 3,
+          startDate: Date(2025, 11, 1),
+          endDate: Date(2026, 5, 31),
+          isOverdue: false
+        },
+        {
+          id: 6,
+          name: "Falcon Security Hardening",
+          description: "Multi-quarter program to harden the Falcon infrastructure against modern threat models. Penetration testing, zero-trust rollout, and audit response.",
+          status: "AtRisk",
+          progress: 38,
+          ownerName: "Liam O'Brien",
+          ownerInitials: "LO",
+          teamCount: 7,
+          startDate: Date(2026, 2, 15),
+          endDate: Date(2026, 10, 31),
+          isOverdue: false
+        },
+        {
+          id: 7,
+          name: "Gamma Onboarding Redesign",
+          description: "Rebuild the customer onboarding flow with a new account-provisioning model. Tracked against activation rate north-star metric.",
+          status: "OnTrack",
+          progress: 55,
+          ownerName: "Naomi Park",
+          ownerInitials: "NP",
+          teamCount: 5,
+          startDate: Date(2026, 3, 1),
+          endDate: Date(2026, 8, 15),
+          isOverdue: false
+        },
+        {
+          id: 8,
+          name: "Helios Data Warehouse",
+          description: "Consolidate the three legacy warehouses into a single Helios platform. Includes schema unification and historical backfill.",
+          status: "Blocked",
+          progress: 15,
+          ownerName: "David Okafor",
+          ownerInitials: "DO",
+          teamCount: 6,
+          startDate: Date(2026, 4, 1),
+          endDate: Date(2026, 5, 30),
+          isOverdue: true
+        }
+      );
+
+      ClearCollect(
+        colTasks,
+        { id: 101, projectId: 1, title: "Stand up new cloud accounts", isComplete: true, dueDate: Date(2026, 2, 15), assignee: "Maya Chen" },
+        { id: 102, projectId: 1, title: "Rewrite ingestion pipeline", isComplete: true, dueDate: Date(2026, 3, 30), assignee: "Maya Chen" },
+        { id: 103, projectId: 1, title: "Schema redesign for analytics", isComplete: true, dueDate: Date(2026, 4, 30), assignee: "Ahmed Salim" },
+        { id: 104, projectId: 1, title: "Parallel-run validation", isComplete: false, dueDate: Date(2026, 6, 30), assignee: "Maya Chen" },
+        { id: 105, projectId: 1, title: "Consumer migration sign-off", isComplete: false, dueDate: Date(2026, 8, 15), assignee: "Maya Chen" },
+        { id: 201, projectId: 2, title: "Brand exploration", isComplete: true, dueDate: Date(2026, 3, 1), assignee: "Jordan Reyes" },
+        { id: 202, projectId: 2, title: "New IA & nav model", isComplete: true, dueDate: Date(2026, 4, 15), assignee: "Jordan Reyes" },
+        { id: 203, projectId: 2, title: "Rebuild onboarding flow", isComplete: false, dueDate: Date(2026, 6, 1), assignee: "Naomi Park" },
+        { id: 204, projectId: 2, title: "Performance pass", isComplete: false, dueDate: Date(2026, 6, 20), assignee: "Jordan Reyes" },
+        { id: 205, projectId: 2, title: "Launch coordination", isComplete: false, dueDate: Date(2026, 7, 10), assignee: "Jordan Reyes" },
+        { id: 301, projectId: 3, title: "Evidence collection — infra", isComplete: true, dueDate: Date(2026, 4, 1), assignee: "Priya Natarajan" },
+        { id: 302, projectId: 3, title: "Evidence collection — security", isComplete: false, dueDate: Date(2026, 5, 15), assignee: "Liam O'Brien" },
+        { id: 303, projectId: 3, title: "Auditor walkthrough", isComplete: false, dueDate: Date(2026, 5, 30), assignee: "Priya Natarajan" },
+        { id: 304, projectId: 3, title: "Remediation tracking", isComplete: false, dueDate: Date(2026, 6, 1), assignee: "Priya Natarajan" },
+        { id: 401, projectId: 4, title: "Pilot BU rollout", isComplete: true, dueDate: Date(2026, 3, 15), assignee: "Ahmed Salim" },
+        { id: 402, projectId: 4, title: "Training curriculum", isComplete: true, dueDate: Date(2026, 4, 30), assignee: "Naomi Park" },
+        { id: 403, projectId: 4, title: "Governance model", isComplete: false, dueDate: Date(2026, 6, 30), assignee: "Ahmed Salim" },
+        { id: 404, projectId: 4, title: "Wave 2 rollout", isComplete: false, dueDate: Date(2026, 8, 30), assignee: "Ahmed Salim" },
+        { id: 501, projectId: 5, title: "Logo direction", isComplete: true, dueDate: Date(2026, 1, 15), assignee: "Sofia Marquez" },
+        { id: 502, projectId: 5, title: "Palette + motion", isComplete: true, dueDate: Date(2026, 2, 28), assignee: "Sofia Marquez" },
+        { id: 503, projectId: 5, title: "Legal review", isComplete: true, dueDate: Date(2026, 4, 15), assignee: "Sofia Marquez" },
+        { id: 504, projectId: 5, title: "Customer rollout", isComplete: true, dueDate: Date(2026, 5, 31), assignee: "Sofia Marquez" },
+        { id: 601, projectId: 6, title: "Threat modeling", isComplete: true, dueDate: Date(2026, 3, 30), assignee: "Liam O'Brien" },
+        { id: 602, projectId: 6, title: "Pen test (Wave 1)", isComplete: false, dueDate: Date(2026, 6, 15), assignee: "Liam O'Brien" },
+        { id: 603, projectId: 6, title: "Zero-trust rollout", isComplete: false, dueDate: Date(2026, 8, 31), assignee: "Liam O'Brien" },
+        { id: 604, projectId: 6, title: "Audit response", isComplete: false, dueDate: Date(2026, 10, 15), assignee: "Liam O'Brien" },
+        { id: 701, projectId: 7, title: "Activation funnel analysis", isComplete: true, dueDate: Date(2026, 3, 30), assignee: "Naomi Park" },
+        { id: 702, projectId: 7, title: "New provisioning model", isComplete: true, dueDate: Date(2026, 5, 1), assignee: "Naomi Park" },
+        { id: 703, projectId: 7, title: "A/B test plan", isComplete: false, dueDate: Date(2026, 6, 30), assignee: "Naomi Park" },
+        { id: 704, projectId: 7, title: "Rollout to all signups", isComplete: false, dueDate: Date(2026, 8, 15), assignee: "Naomi Park" },
+        { id: 801, projectId: 8, title: "Schema unification", isComplete: false, dueDate: Date(2026, 4, 30), assignee: "David Okafor" },
+        { id: 802, projectId: 8, title: "Historical backfill", isComplete: false, dueDate: Date(2026, 5, 30), assignee: "David Okafor" }
+      );
+
+      // Default selected project so detail screen renders if visited directly
+      Set(varSelectedProjectId, 1);
+      Set(varStatusFilter, "All")

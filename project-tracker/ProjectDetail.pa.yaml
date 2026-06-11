@@ -1,0 +1,786 @@
+Screens:
+  ProjectDetail:
+    Properties:
+      Fill: =clrBackground
+      OnVisible: =If(IsBlank(varSelectedProjectId), Set(varSelectedProjectId, 1))
+    Children:
+      - conPDTScreen:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =clrBackground
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutMinHeight: =0
+            LayoutMinWidth: =0
+            Width: =Parent.Width
+          Children:
+            ## ------------------------------------------------------------
+            ## TOP NAV HEADER
+            ## ------------------------------------------------------------
+            - conPDTHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =clrSurface
+                  FillPortions: =0
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                Children:
+                  - lblPDTBrand:
+                      Control: ModernText
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        AutoHeight: =false
+                        Color: =clrTextPrimary
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        Height: =27
+                        PaddingBottom: =0
+                        PaddingLeft: =16
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="PROJECT TRACKER"
+                        Wrap: =false
+                  - btnPDTNav1:
+                      Control: Button
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FillPortions: =0
+                        FontColor: =If(false, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(false, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.Fade)
+                        Text: ="Dashboard"
+                        Width: =80
+                  - btnPDTNav2:
+                      Control: Button
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FillPortions: =0
+                        FontColor: =If(false, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(false, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate(Projects, ScreenTransition.Fade)
+                        Text: ="Projects"
+                        Width: =80
+                  - btnPDTNav3:
+                      Control: Button
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FillPortions: =0
+                        FontColor: =If(true, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(true, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate(ProjectDetail, ScreenTransition.Fade)
+                        Text: ="Detail"
+                        Width: =80
+                  - btnPDTNav4:
+                      Control: Button
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FillPortions: =0
+                        FontColor: =If(false, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(false, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate(Dashboard, ScreenTransition.Fade)
+                        Text: ="About"
+                        Width: =80
+
+            ## ------------------------------------------------------------
+            ## CONTENT — scrollable vertical AutoLayout
+            ## ------------------------------------------------------------
+            - conPDTContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  Fill: =clrBackground
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =12
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =16
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =16
+                Children:
+
+                  ## ------------------------------------------------------
+                  ## BACK + H1 ROW
+                  ## ------------------------------------------------------
+                  - conPDTTitleRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =36
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                      Children:
+                        - btnPDTBack:
+                            Control: Button
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              Appearance: ='ButtonCanvas.Appearance'.Transparent
+                              BasePaletteColor: =clrAccent
+                              FillPortions: =0
+                              FontColor: =clrTextSecondary
+                              FontSize: =10
+                              Height: =32
+                              OnSelect: =Navigate(Projects, ScreenTransition.Fade)
+                              Text: ="← Back"
+                              Width: =80
+                        - lblPDTH1:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =false
+                              Color: =clrTextPrimary
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              Height: =36
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =18
+                              Text: ="Project Detail"
+                              Wrap: =false
+
+                  ## ------------------------------------------------------
+                  ## HERO CARD
+                  ## ------------------------------------------------------
+                  - conPDTHeroCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =clrBorderSubtle
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =clrSurface
+                        FillPortions: =0
+                        Height: =260
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+
+                        ## ROW 1 — Title + Status badge
+                        - conPDTHeroTitleRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - lblPDTProjectName:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    AutoHeight: =false
+                                    Color: =clrTextPrimary
+                                    FillPortions: =1
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =40
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =28
+                                    Text: =LookUp(colProjects, id = varSelectedProjectId).name
+                                    Wrap: =false
+                              - bdgPDTStatus:
+                                  Control: Badge
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: ='BadgeCanvas.Appearance'.Filled
+                                    Content: =Upper(LookUp(colProjects, id = varSelectedProjectId).status)
+                                    FillPortions: =0
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =28
+                                    Shape: ='BadgeCanvas.Shape'.Rounded
+                                    ThemeColor: |-
+                                      =Switch(
+                                        LookUp(colProjects, id = varSelectedProjectId).status,
+                                        "OnTrack", 'BadgeCanvas.ThemeColor'.Success,
+                                        "AtRisk", 'BadgeCanvas.ThemeColor'.Warning,
+                                        "Blocked", 'BadgeCanvas.ThemeColor'.Danger,
+                                        "Done", 'BadgeCanvas.ThemeColor'.Informative,
+                                        'BadgeCanvas.ThemeColor'.Subtle
+                                      )
+                                    Width: =110
+
+                        ## ROW 2 — 4 metadata cells (Owner, Team, Start, End)
+                        - conPDTMetaRow:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =64
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =12
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+
+                              ## Owner cell
+                              - conPDTMetaOwner:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Fill: =Color.Transparent
+                                    FillPortions: =1
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - avtPDTOwner:
+                                        Control: Avatar
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Appearance: ='Avatar.Appearance'.Neutral
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =40
+                                          Name: =LookUp(colProjects, id = varSelectedProjectId).ownerName
+                                          Shape: ='Avatar.Shape'.Circular
+                                          Width: =40
+                                    - conPDTOwnerText:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Fill: =Color.Transparent
+                                          FillPortions: =1
+                                          LayoutDirection: =LayoutDirection.Vertical
+                                          LayoutGap: =2
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                        Children:
+                                          - lblPDTOwnerLabel:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                AutoHeight: =false
+                                                Color: =clrTextMuted
+                                                FillPortions: =0
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =9
+                                                Text: ="OWNER"
+                                                Wrap: =false
+                                          - lblPDTOwnerName:
+                                              Control: ModernText
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                AutoHeight: =false
+                                                Color: =clrTextPrimary
+                                                FillPortions: =0
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =22
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Size: =13
+                                                Text: =LookUp(colProjects, id = varSelectedProjectId).ownerName
+                                                Wrap: =false
+
+                              ## Team size cell
+                              - conPDTMetaTeam:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Fill: =Color.Transparent
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblPDTTeamLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =16
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =9
+                                          Text: ="TEAM SIZE"
+                                          Wrap: =false
+                                    - lblPDTTeamValue:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextPrimary
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: =Text(LookUp(colProjects, id = varSelectedProjectId).teamCount) & " members"
+                                          Wrap: =false
+
+                              ## Start date cell
+                              - conPDTMetaStart:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Fill: =Color.Transparent
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblPDTStartLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =16
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =9
+                                          Text: ="START DATE"
+                                          Wrap: =false
+                                    - lblPDTStartValue:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextPrimary
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: =Text(LookUp(colProjects, id = varSelectedProjectId).startDate, "mmm d, yyyy")
+                                          Wrap: =false
+
+                              ## End date cell
+                              - conPDTMetaEnd:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Fill: =Color.Transparent
+                                    FillPortions: =1
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblPDTEndLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =16
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =9
+                                          Text: ="END DATE"
+                                          Wrap: =false
+                                    - lblPDTEndValue:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =If(LookUp(colProjects, id = varSelectedProjectId).isOverdue, clrDanger, clrTextPrimary)
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =22
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =13
+                                          Text: =Text(LookUp(colProjects, id = varSelectedProjectId).endDate, "mmm d, yyyy")
+                                          Wrap: =false
+
+                        ## ROW 3 — Divider
+                        - rectPDTDivider:
+                            Control: Rectangle
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              FillPortions: =0
+                              Fill: =clrBorderSubtle
+                              Height: =1
+
+                        ## ROW 4 — Progress section
+                        - conPDTProgressSection:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =56
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - conPDTProgressLabelRow:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Fill: =Color.Transparent
+                                    FillPortions: =0
+                                    Height: =20
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =8
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblPDTProgressLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          FillPortions: =1
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =10
+                                          Text: ="PROGRESS"
+                                          Wrap: =false
+                                    - lblPDTProgressValue:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          AutoHeight: =false
+                                          Color: =clrTextPrimary
+                                          FillPortions: =0
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =20
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: =Text(LookUp(colProjects, id = varSelectedProjectId).progress) & "%"
+                                          Width: =60
+                                          Wrap: =false
+                              - prgPDTProgressBar:
+                                  Control: Progress
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    FillPortions: =0
+                                    Height: =8
+                                    Max: =1
+                                    ProgressColor: |-
+                                      =Switch(
+                                        LookUp(colProjects, id = varSelectedProjectId).status,
+                                        "OnTrack", 'Progress.ProgressColor'.Success,
+                                        "AtRisk", 'Progress.ProgressColor'.Warning,
+                                        "Blocked", 'Progress.ProgressColor'.Error,
+                                        "Done", 'Progress.ProgressColor'.Brand,
+                                        'Progress.ProgressColor'.Brand
+                                      )
+                                    Shape: ='Progress.Shape'.Rounded
+                                    Thickness: ='Progress.Thickness'.Large
+                                    Value: =LookUp(colProjects, id = varSelectedProjectId).progress / 100
+
+                  ## ------------------------------------------------------
+                  ## DESCRIPTION CARD
+                  ## ------------------------------------------------------
+                  - conPDTDescCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =clrBorderSubtle
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =clrSurface
+                        FillPortions: =0
+                        Height: =140
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+                        - lblPDTDescLabel:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =false
+                              Color: =clrTextMuted
+                              FillPortions: =0
+                              FontWeight: =FontWeight.Semibold
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="DESCRIPTION"
+                              Wrap: =false
+                        - lblPDTDescBody:
+                            Control: ModernText
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =clrTextPrimary
+                              FillPortions: =1
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =LookUp(colProjects, id = varSelectedProjectId).description
+
+                  ## ------------------------------------------------------
+                  ## TASKS CARD
+                  ## ------------------------------------------------------
+                  - conPDTTasksCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =clrBorderSubtle
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =clrSurface
+                        FillPortions: =0
+                        Height: =400
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =12
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =24
+                        PaddingLeft: =24
+                        PaddingRight: =24
+                        PaddingTop: =24
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+                        - conPDTTasksHeader:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =28
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - lblPDTTasksTitle:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    AutoHeight: =false
+                                    Color: =clrTextPrimary
+                                    FillPortions: =1
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =28
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =16
+                                    Text: ="TASKS & MILESTONES"
+                                    Wrap: =false
+                              - lblPDTTasksCount:
+                                  Control: ModernText
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =0
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =28
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: |-
+                                      =CountRows(Filter(colTasks, projectId = varSelectedProjectId And isComplete)) & " of " & CountRows(Filter(colTasks, projectId = varSelectedProjectId)) & " complete"
+                                    Width: =160
+                                    Wrap: =false
+                        - galPDTTasks:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderStyle: =BorderStyle.None
+                              Fill: =Color.Transparent
+                              FillPortions: =1
+                              Items: =Filter(colTasks, projectId = varSelectedProjectId)
+                              TemplatePadding: =4
+                              TemplateSize: =56
+                            Children:
+                              - conPDTTaskRow:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    BorderColor: =clrBorderSubtle
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =clrBackground
+                                    Height: =52
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =8
+                                    RadiusBottomRight: =8
+                                    RadiusTopLeft: =8
+                                    RadiusTopRight: =8
+                                    Width: =Parent.TemplateWidth
+                                    Y: =2
+                                  Children:
+                                    - chkPDTTaskDone:
+                                        Control: CheckBox
+                                        Properties:
+                                          BasePaletteColor: =clrAccent
+                                          CheckboxSize: =18
+                                          Checked: =ThisItem.isComplete
+                                          Height: =24
+                                          Label: =""
+                                          OnCheck: '=Patch(colTasks, ThisItem, {isComplete: true})'
+                                          OnUncheck: '=Patch(colTasks, ThisItem, {isComplete: false})'
+                                          Width: =32
+                                          X: =12
+                                          Y: =14
+                                    - lblPDTTaskTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =If(ThisItem.isComplete, clrTextMuted, clrTextPrimary)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =28
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =14
+                                          Text: =ThisItem.title
+                                          Width: =Parent.Width - 280
+                                          Wrap: =false
+                                          X: =52
+                                          Y: =12
+                                    - lblPDTTaskDate:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          FontWeight: =FontWeight.Normal
+                                          Height: =24
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: =Text(ThisItem.dueDate, "mmm d")
+                                          Width: =100
+                                          Wrap: =false
+                                          X: =Parent.Width - 180
+                                          Y: =14
+                                    - avtPDTTaskAssignee:
+                                        Control: Avatar
+                                        Properties:
+                                          Appearance: ='Avatar.Appearance'.Neutral
+                                          Height: =28
+                                          Name: =ThisItem.assignee
+                                          Shape: ='Avatar.Shape'.Circular
+                                          Width: =28
+                                          X: =Parent.Width - 44
+                                          Y: =12

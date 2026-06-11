@@ -1,0 +1,958 @@
+Screens:
+  Dashboard:
+    Properties:
+      Fill: =clrBackground
+      OnVisible: |-
+        =Set(varStatusFilter, "All")
+    Children:
+      ## ------------------------------------------------------------------
+      ## Root container — vertical AutoLayout filling the screen
+      ## ------------------------------------------------------------------
+      - conDSHScreen:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Fill: =clrBackground
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+
+            ## ------------------------------------------------------------
+            ## TOP NAV HEADER — 48px tall, horizontal layout
+            ## ------------------------------------------------------------
+            ## Duplicate or remove nav buttons to match the app's top-level
+            ## sections. The first button (brand text) stays. Active button
+            ## uses FontColor: =clrTextPrimary; inactive uses =clrTextMuted.
+            - conDSHHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =clrSurface
+                  FillPortions: =0
+                  Height: =48
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                Children:
+                  - lblDSHBrand:
+                      Control: ModernText
+                      Properties:
+                        Color: =clrTextPrimary
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        Height: =27
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingLeft: =16
+                        Size: =12
+                        Text: ="PROJECT TRACKER"
+                        Wrap: =false
+                  - btnDSHNav1:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(true, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(true, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('Dashboard')
+                        Text: ="Dashboard"
+                        Width: =80
+                  - btnDSHNav2:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(false, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(false, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('Projects')
+                        Text: ="Projects"
+                        Width: =80
+                  - btnDSHNav3:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(false, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(false, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('ProjectDetail')
+                        Text: ="Detail"
+                        Width: =80
+                  - btnDSHNav4:
+                      Control: Button
+                      Properties:
+                        Appearance: ='ButtonCanvas.Appearance'.Transparent
+                        BasePaletteColor: =clrAccent
+                        FontColor: =If(false, clrTextPrimary, clrTextMuted)
+                        FontSize: =9
+                        FontWeight: =If(false, FontWeight.Semibold, FontWeight.Normal)
+                        Height: =36
+                        OnSelect: =Navigate('Dashboard')
+                        Text: ="About"
+                        Width: =80
+
+            ## ------------------------------------------------------------
+            ## CONTENT — scrollable, vertical, padded
+            ## ------------------------------------------------------------
+            - conDSHContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =1
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =8
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =4
+                  PaddingLeft: =24
+                  PaddingRight: =24
+                  PaddingTop: =12
+                Children:
+
+                  ## ------------------------------------------------------
+                  ## TITLE ROW — H1 with optional back button
+                  ## ------------------------------------------------------
+                  ## On root screens omit the back button; keep the title.
+                  - conDSHTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =30
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - lblDSHTitle:
+                            Control: ModernText
+                            Properties:
+                              Color: =clrTextPrimary
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              Height: =30
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =14
+                              Text: ="Portfolio Dashboard"
+                              Wrap: =false
+
+                  ## ------------------------------------------------------
+                  ## KPI ROW — horizontal row of 3 KPI cards (140px tall)
+                  ## ------------------------------------------------------
+                  ## Each KPI card is ManualLayout with:
+                  ##   - 4px colored accent bar on the left
+                  ##   - vertical content panel offset by X=4
+                  ##   - "Details →" button overlaid at top-right
+                  ## To use 2 or 4 cards: remove or duplicate a card block.
+                  - conDSHKpiRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =140
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =12
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+
+                        ## KPI Card 1 -----------------------------------------
+                        - conDSHKpi1:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - barDSHKpi1Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - panDSHKpi1:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lblDSHKpi1Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="Total Projects"
+                                          Wrap: =false
+                                    - lblDSHKpi1Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =Text(CountRows(colProjects))
+                                          Wrap: =false
+                                    - conDSHKpi1Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rectDSHKpi1Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(CountRows(colProjects) / 10 >= 0.8, clrSuccess, If(CountRows(colProjects) / 10 >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(CountRows(colProjects) / 10 * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lblDSHKpi1Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            ="of 10 active portfolio cap"
+                                          Wrap: =false
+                                    - lblDSHKpi1Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =clrTextMuted
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =Text(CountRows(Filter(colProjects, status <> "Done"))) & " in flight"
+                                          Wrap: =false
+                              - btnDSHKpi1Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('Projects')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                        ## KPI Card 2 -----------------------------------------
+                        - conDSHKpi2:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - barDSHKpi2Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - panDSHKpi2:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lblDSHKpi2Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="On Track"
+                                          Wrap: =false
+                                    - lblDSHKpi2Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =Text(CountRows(Filter(colProjects, status = "OnTrack")))
+                                          Wrap: =false
+                                    - conDSHKpi2Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rectDSHKpi2Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(CountRows(Filter(colProjects, status = "OnTrack")) / CountRows(colProjects) >= 0.8, clrSuccess, If(CountRows(Filter(colProjects, status = "OnTrack")) / CountRows(colProjects) >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(CountRows(Filter(colProjects, status = "OnTrack")) / CountRows(colProjects) * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lblDSHKpi2Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            ="of " & Text(CountRows(colProjects)) & " projects"
+                                          Wrap: =false
+                                    - lblDSHKpi2Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =clrSuccess
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            =Text(Round(CountRows(Filter(colProjects, status = "OnTrack")) / CountRows(colProjects) * 100, 0)) & "% healthy"
+                                          Wrap: =false
+                              - btnDSHKpi2Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('Projects')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                        ## KPI Card 3 -----------------------------------------
+                        - conDSHKpi3:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - barDSHKpi3Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - panDSHKpi3:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lblDSHKpi3Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="At Risk"
+                                          Wrap: =false
+                                    - lblDSHKpi3Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =Text(CountRows(Filter(colProjects, status = "AtRisk")))
+                                          Wrap: =false
+                                    - conDSHKpi3Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rectDSHKpi3Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(CountRows(Filter(colProjects, status = "AtRisk")) / CountRows(colProjects) >= 0.8, clrSuccess, If(CountRows(Filter(colProjects, status = "AtRisk")) / CountRows(colProjects) >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(CountRows(Filter(colProjects, status = "AtRisk")) / CountRows(colProjects) * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lblDSHKpi3Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            ="needs attention"
+                                          Wrap: =false
+                                    - lblDSHKpi3Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =clrWarning
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            ="review weekly"
+                                          Wrap: =false
+                              - btnDSHKpi3Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('Projects')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                        ## KPI Card 4 -----------------------------------------
+                        - conDSHKpi4:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =clrSurface
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                            Children:
+                              - barDSHKpi4Accent:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    Fill: =clrAccent
+                                    Height: =Parent.Height
+                                    LayoutMinWidth: =0
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =0
+                                    Width: =4
+                                    X: =0
+                                    Y: =0
+                              - panDSHKpi4:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    Fill: =clrSurface
+                                    Height: =Parent.Height
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutGap: =2
+                                    PaddingBottom: =4
+                                    PaddingLeft: =12
+                                    PaddingRight: =12
+                                    PaddingTop: =8
+                                    Width: =Parent.Width - 4
+                                    X: =4
+                                    Y: =0
+                                  Children:
+                                    - lblDSHKpi4Label:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="Blocked / Overdue"
+                                          Wrap: =false
+                                    - lblDSHKpi4Value:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =41
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =22
+                                          Text: |-
+                                            =Text(CountRows(Filter(colProjects, status = "Blocked" Or isOverdue)))
+                                          Wrap: =false
+                                    - conDSHKpi4Progress:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          Fill: =clrSurfaceElevated
+                                          FillPortions: =0
+                                          Height: =5
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =5
+                                          LayoutMinWidth: =16
+                                        Children:
+                                          - rectDSHKpi4Fill:
+                                              Control: Rectangle
+                                              Properties:
+                                                Fill: =If(CountRows(Filter(colProjects, status = "Blocked" Or isOverdue)) / CountRows(colProjects) >= 0.8, clrSuccess, If(CountRows(Filter(colProjects, status = "Blocked" Or isOverdue)) / CountRows(colProjects) >= 0.6, clrWarning, clrDanger))
+                                                Height: =5
+                                                Width: =Min(IfError(Round(CountRows(Filter(colProjects, status = "Blocked" Or isOverdue)) / CountRows(colProjects) * Parent.Width, 0), Parent.Width), Parent.Width)
+                                    - lblDSHKpi4Target:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =clrTextSecondary
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            ="blocked or past due"
+                                          Wrap: =false
+                                    - lblDSHKpi4Proj:
+                                        Control: ModernText
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: |-
+                                            =clrDanger
+                                          Height: =24
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =10
+                                          Text: |-
+                                            ="escalate now"
+                                          Wrap: =false
+                              - btnDSHKpi4Detail:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Primary
+                                    BasePaletteColor: =clrAccent
+                                    FontSize: =9
+                                    Height: =28
+                                    OnSelect: =Navigate('Projects')
+                                    Text: ="Details →"
+                                    Width: =80
+                                    X: =Parent.Width - 92
+                                    Y: =12
+
+                  ## ------------------------------------------------------
+                  ## CHART ROW — horizontal row of trend charts
+                  ## ------------------------------------------------------
+                  ## Each chart wraps in a ManualLayout container with the
+                  ## title rendered above and the LineChart positioned at
+                  ## X=0, Y=18 (required for data to render).
+                  - conDSHChartRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                        Height: =240
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+
+                        ## Chart 1 -------------------------------------------
+                        - conDSHChart1:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =Color.Transparent
+                              Height: =240
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lblDSHChart1Title:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextSecondary
+                                    Height: =23
+                                    Size: =9
+                                    Text: ="Average Progress by Status"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                                    X: =0
+                                    Y: =0
+                              - chrtDSHChart1:
+                                  Control: LineChart
+                                  Properties:
+                                    Color: =RGBA(140, 165, 195, 1)
+                                    Height: =Parent.Height - 40
+                                    ItemColorSet: =Table({Value:RGBA(80,200,255,1)},{Value:RGBA(255,140,50,0.6)})
+                                    Items: |-
+                                      =Table({Label: "OnTrack", Value: Average(Filter(colProjects, status = "OnTrack"), progress)}, {Label: "AtRisk", Value: Average(Filter(colProjects, status = "AtRisk"), progress)}, {Label: "Blocked", Value: Average(Filter(colProjects, status = "Blocked"), progress)}, {Label: "Done", Value: Average(Filter(colProjects, status = "Done"), progress)})
+                                    NumberOfSeries: =2
+                                    PaddingLeft: =8
+                                    Size: =8
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =18
+                                    YAxisMin: |-
+                                      =0
+                                    YAxisMax: |-
+                                      =100
+
+                        ## Chart 2 -------------------------------------------
+                        - conDSHChart2:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              FillPortions: =1
+                              Fill: =Color.Transparent
+                              Height: =240
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - lblDSHChart2Title:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextSecondary
+                                    Height: =23
+                                    Size: =9
+                                    Text: ="Projects by Status (count)"
+                                    Width: =Parent.Width
+                                    Wrap: =false
+                                    X: =0
+                                    Y: =0
+                              - chrtDSHChart2:
+                                  Control: LineChart
+                                  Properties:
+                                    Color: =RGBA(140, 165, 195, 1)
+                                    Height: =Parent.Height - 40
+                                    ItemColorSet: =Table({Value:RGBA(80,200,255,1)},{Value:RGBA(255,140,50,0.6)})
+                                    Items: |-
+                                      =Table({Label: "OnTrack", Value: CountRows(Filter(colProjects, status = "OnTrack"))}, {Label: "AtRisk", Value: CountRows(Filter(colProjects, status = "AtRisk"))}, {Label: "Blocked", Value: CountRows(Filter(colProjects, status = "Blocked"))}, {Label: "Done", Value: CountRows(Filter(colProjects, status = "Done"))})
+                                    NumberOfSeries: =2
+                                    PaddingLeft: =8
+                                    Size: =8
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =18
+                                    YAxisMin: |-
+                                      =0
+                                    YAxisMax: |-
+                                      =10
+
+                  ## ------------------------------------------------------
+                  ## DATA TABLE SECTION — recent items / activity / records
+                  ## ------------------------------------------------------
+                  ## Fills the remaining vertical space below the chart row.
+                  ## Section header above a scrollable Gallery of rows.
+                  ## Each row has 3 text columns + a status column + Details button.
+                  ## Set Visible to =false (substitute true) to hide
+                  ## the entire section when the dashboard has no related data.
+                  - conDSHTableSection:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =Color.Transparent
+                        FillPortions: =0
+                        Height: =CountRows(FirstN(Sort(colProjects, endDate, SortOrder.Ascending), 3)) * 48 + 70
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Visible: |-
+                          =true
+                      Children:
+                        - lblDSHTableHeader:
+                            Control: ModernText
+                            Properties:
+                              AutoHeight: =false
+                              Color: =clrTextMuted
+                              FontWeight: =FontWeight.Semibold
+                              Height: =23
+                              Size: =9
+                              Text: ="RECENTLY UPDATED PROJECTS"
+                              Wrap: =false
+                        - conDSHTableColHdrs:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Fill: =Color.Transparent
+                              FillPortions: =0
+                              Height: =23
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              PaddingLeft: =12
+                              PaddingRight: =100
+                            Children:
+                              - lblDSHHdrCol1:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =4
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="PROJECT"
+                                    Wrap: =false
+                              - lblDSHHdrCol2:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =3
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="OWNER"
+                                    Wrap: =false
+                              - lblDSHHdrCol3:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =3
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="PROGRESS"
+                                    Wrap: =false
+                              - lblDSHHdrStatus:
+                                  Control: ModernText
+                                  Properties:
+                                    AutoHeight: =false
+                                    Color: =clrTextMuted
+                                    FillPortions: =2
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =23
+                                    Size: =8
+                                    Text: ="STATUS"
+                                    Wrap: =false
+                        - galDSHTable:
+                            Control: Gallery
+                            Variant: Vertical
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderStyle: =BorderStyle.None
+                              Fill: =Color.Transparent
+                              FillPortions: =1
+                              Items: |-
+                                =FirstN(Sort(colProjects, endDate, SortOrder.Ascending), 3)
+                              ShowScrollbar: =false
+                              TemplatePadding: =2
+                              TemplateSize: =44
+                            Children:
+                              - conDSHTableRow:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    BorderColor: =clrBorderSubtle
+                                    BorderThickness: =1
+                                    DropShadow: =DropShadow.None
+                                    Fill: =clrSurface
+                                    Height: =40
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Width: =Parent.TemplateWidth
+                                    Y: =2
+                                  Children:
+                                    - lblDSHRowCol1:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrTextPrimary
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =ThisItem.name
+                                          Width: =(Parent.Width - 104) * 4 / 12
+                                          Wrap: =false
+                                          X: =12
+                                          Y: =7
+                                    - lblDSHRowCol2:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrAccent
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =ThisItem.ownerName
+                                          Width: =(Parent.Width - 104) * 3 / 12
+                                          Wrap: =false
+                                          X: =12 + (Parent.Width - 104) * 4 / 12
+                                          Y: =7
+                                    - lblDSHRowCol3:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: =clrTextMuted
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =Text(ThisItem.progress) & "%"
+                                          Width: =(Parent.Width - 104) * 3 / 12
+                                          Wrap: =false
+                                          X: =12 + (Parent.Width - 104) * 7 / 12
+                                          Y: =7
+                                    - lblDSHRowStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          AutoHeight: =false
+                                          Color: |-
+                                            =StatusColor(ThisItem.status)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          Size: =11
+                                          Text: |-
+                                            =ThisItem.status
+                                          Width: =(Parent.Width - 104) * 2 / 12
+                                          Wrap: =false
+                                          X: =12 + (Parent.Width - 104) * 10 / 12
+                                          Y: =7
+                                    - btnDSHRowDetail:
+                                        Control: Button
+                                        Properties:
+                                          Appearance: ='ButtonCanvas.Appearance'.Primary
+                                          BasePaletteColor: =clrAccent
+                                          BorderRadius: =6
+                                          FontSize: =9
+                                          Height: =26
+                                          OnSelect: |-
+                                            =Set(varSelectedProjectId, ThisItem.id);
+                                            Navigate('ProjectDetail')
+                                          Text: ="Details →"
+                                          Width: =80
+                                          X: =Parent.Width - 92
+                                          Y: =7
