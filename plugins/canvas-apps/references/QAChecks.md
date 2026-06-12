@@ -249,3 +249,91 @@ against the parent's available space.
 **Detect:** For every `Control:` property, flag any value that contains an `@` character (e.g. `Control: Text@2.0.0`).
 
 **Fix:** Strip the `@…` suffix, keeping only the bare control name (`Control: Text`).
+
+---
+
+## Check 11 — LARGE-TEXT-HEIGHT (ModernText/Label needs explicit Height)
+
+**Problem:** `ModernText` and `Label` without an explicit `Height` render at a
+default height that is too small for any font `Size` above ~14. The text then
+overflows the control's box, producing a visible vertical scrollbar inside the
+label — particularly noticeable on screen titles (`Size: =28`), section
+headers (`Size: =20+`), and KPI values (`Size: =22+`).
+
+The Power Apps height-for-text formula is:
+
+```
+Height = PaddingTop + PaddingBottom + ceil(FontSize × 1.4)
+```
+
+With the default 5+5 padding (or 0+0 if Check 7 has been applied), the
+minimum heights for common sizes are:
+
+| Size | Height (5+5 pad) | Height (0+0 pad) |
+|------|------------------|------------------|
+| 16   | 28               | 23               |
+| 18   | 36               | 26               |
+| 20   | 38               | 28               |
+| 22   | 41               | 31               |
+| 28   | 50               | 40               |
+| 32   | 55               | 45               |
+
+**Detect:** For every control with `Control: ModernText` or `Control: Label`,
+flag if BOTH:
+- `Size` is set to a value `>= 16` (or omitted, since the default is small but
+  many designs still under-size at default), AND
+- `Height` is NOT explicitly set, AND
+- `AutoHeight: =true` is NOT set (AutoHeight is acceptable for wrapping body
+  text but should be avoided for headers — see TechnicalGuide for the trade-off).
+
+**Fix:** Add an explicit `Height` matching the formula above. Use the 5+5
+padding column unless Check 7 (`TEXT-PADDING`) has zeroed the padding, in
+which case use the 0+0 column. Also add `AutoHeight: =false` so the engine
+honors the Height:
+
+```yaml
+AutoHeight: =false
+Height: =50      # for Size: =28
+```
+
+**Exception:** Multiline wrapping body text (`Wrap: =true`) that genuinely
+needs to grow may keep `AutoHeight: =true` instead. Single-line headers,
+titles, and KPI values should always use explicit `Height`.
+
+---
+
+## Check 12 — LABELED-CONTROL-WIDTH (Toggle/CheckBox with a Label needs Width)
+
+**Problem:** `Toggle` and `CheckBox` controls with a non-empty `Label` render
+the label adjacent to the toggle/box visual (position controlled by
+`LabelPosition`). Without an explicit `Width`, the control's intrinsic width
+is just the toggle/box visual (~40px) and the label text gets truncated with
+an ellipsis ("Dark mod…").
+
+This is especially visible on header toggles ("Dark mode", "Notifications"),
+settings rows, and any inline checkbox with descriptive text.
+
+**Detect:** For every control with `Control: Toggle` or `Control: CheckBox`,
+flag if BOTH:
+- `Label` is set to a non-empty string (e.g. `Label: ="Dark mode"`,
+  not `Label: =""`), AND
+- `Width` is NOT explicitly set.
+
+**Fix:** Add an explicit `Width` large enough for the label text plus the
+toggle/box visual. As a rule of thumb:
+
+- Short labels (≤ 8 chars, e.g. "Active"): `Width: =120`
+- Medium labels (≤ 16 chars, e.g. "Dark mode", "Notifications"): `Width: =180`
+- Long labels: `Width: =240`+ (or wrap the label into a separate `ModernText`
+  beside the control and set `Label: =""` on the toggle/checkbox).
+
+```yaml
+Width: =180
+```
+
+If the control is inside a horizontal AutoLayout parent and has `FillPortions: =0`,
+the explicit `Width` will be honored. If it has `FillPortions: >0`, Check 9
+will flag the conflict — pick one approach.
+
+**Exception:** A `Toggle` or `CheckBox` with `Label: =""` (no label) does not
+need a Width — the default visual size is fine.

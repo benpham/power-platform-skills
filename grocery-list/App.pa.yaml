@@ -1,0 +1,14 @@
+App:
+  Properties:
+    StartScreen: =List
+    OnStart: |-
+      =Set(gblDark, false);
+      ClearCollect(
+          colGroceries,
+          { Id: 1, Name: "Milk",   Done: false, Description: "" },
+          { Id: 2, Name: "Eggs",   Done: false, Description: "" },
+          { Id: 3, Name: "Bread",  Done: false, Description: "" },
+          { Id: 4, Name: "Apples", Done: false, Description: "" }
+      );
+      Clear(colPhotos);
+      Set(gblSelectedItem, Blank())

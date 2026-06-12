@@ -1,0 +1,192 @@
+Screens:
+  List:
+    Properties:
+      Fill: =If(gblDark, RGBA(40,43,30,1), RGBA(255,255,255,1))
+    Children:
+      - grpListRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =Parent.Height
+            Fill: =If(gblDark, RGBA(40,43,30,1), RGBA(255,255,255,1))
+            PaddingTop: =24
+            PaddingBottom: =24
+            PaddingLeft: =24
+            PaddingRight: =24
+            LayoutGap: =16
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+          Children:
+            - grpListHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =12
+                  FillPortions: =0
+                  Height: =56
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                  AlignInContainer: =AlignInContainer.Stretch
+                Children:
+                  - lblTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Grocery List"
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
+                        Color: =If(gblDark, RGBA(245,245,238,1), RGBA(28,32,28,1))
+                        Wrap: =false
+                        AutoHeight: =false
+                        Height: =50
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Center
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - tglDark:
+                      Control: Toggle
+                      Properties:
+                        Checked: =gblDark
+                        Label: ="Dark mode"
+                        LabelPosition: ='Toggle.LabelPosition'.Before
+                        OnCheck: =Set(gblDark, true)
+                        OnUncheck: =Set(gblDark, false)
+                        FontColor: =If(gblDark, RGBA(178,182,160,1), RGBA(120,128,120,1))
+                        BasePaletteColor: =If(gblDark, RGBA(255,150,54,1), RGBA(56,142,60,1))
+                        Height: =44
+                        Width: =180
+                        FillPortions: =0
+            - grpAddRow:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0,0,0,0)
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  FillPortions: =0
+                  Height: =48
+                Children:
+                  - txtNewItem:
+                      Control: ModernTextInput
+                      Properties:
+                        Placeholder: ="Add an item…"
+                        Type: =TextInputType.SingleLine
+                        Appearance: =Appearance.Outline
+                        Color: =If(gblDark, RGBA(245,245,238,1), RGBA(28,32,28,1))
+                        Fill: =If(gblDark, RGBA(54,58,40,1), RGBA(247,249,245,1))
+                        FillPortions: =1
+                        Height: =48
+                  - btnAdd:
+                      Control: Button
+                      Properties:
+                        Text: ="Add"
+                        Appearance: ='ButtonCanvas.Appearance'.Primary
+                        BasePaletteColor: =If(gblDark, RGBA(255,150,54,1), RGBA(56,142,60,1))
+                        Height: =48
+                        Width: =120
+                        FillPortions: =0
+                        OnSelect: |-
+                          =If(Trim(txtNewItem.Text) = "", false,
+                              Collect(colGroceries,
+                                  { Id: If(IsEmpty(colGroceries), 1, Max(colGroceries, Id) + 1),
+                                    Name: Trim(txtNewItem.Text), Done: false, Description: "" });
+                              Reset(txtNewItem))
+            - galItems:
+                Control: Gallery
+                Variant: Vertical
+                Properties:
+                  Items: =Filter(colGroceries, Done = false)
+                  FillPortions: =1
+                  Width: =Parent.Width
+                  TemplateSize: =72
+                  TemplatePadding: =8
+                  ShowScrollbar: =true
+                  Fill: =RGBA(0,0,0,0)
+                Children:
+                  - grpRow:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        X: =0
+                        Y: =0
+                        Width: =Parent.TemplateWidth
+                        Height: =Parent.TemplateHeight
+                        Fill: =If(gblDark, RGBA(54,58,40,1), RGBA(247,249,245,1))
+                        DropShadow: =DropShadow.Light
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        PaddingTop: =8
+                        PaddingBottom: =8
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutGap: =12
+                        LayoutMinWidth: =0
+                        LayoutMinHeight: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        FillPortions: =0
+                      Children:
+                        - chkDone:
+                            Control: CheckBox
+                            Properties:
+                              Checked: =false
+                              Label: =""
+                              BasePaletteColor: =If(gblDark, RGBA(255,150,54,1), RGBA(56,142,60,1))
+                              OnCheck: '=Patch(colGroceries, ThisItem, { Done: true })'
+                              FillPortions: =0
+                              Width: =48
+                              Height: =48
+                              AlignInContainer: =AlignInContainer.Center
+                        - grpNameArea:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              Fill: =RGBA(0,0,0,0)
+                              FillPortions: =1
+                              AlignInContainer: =AlignInContainer.Stretch
+                              LayoutMinWidth: =0
+                              LayoutMinHeight: =0
+                            Children:
+                              - lblItemName:
+                                  Control: ModernText
+                                  Properties:
+                                    Text: =ThisItem.Name
+                                    Size: =18
+                                    FontWeight: =FontWeight.Semibold
+                                    Color: =If(gblDark, RGBA(245,245,238,1), RGBA(28,32,28,1))
+                                    Wrap: =false
+                                    X: =0
+                                    Y: =0
+                                    Width: =Parent.Width
+                                    Height: =Parent.Height
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    PaddingTop: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                              - btnRowTap:
+                                  Control: Button
+                                  Properties:
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    Text: =""
+                                    X: =0
+                                    Y: =0
+                                    Width: =Parent.Width
+                                    Height: =Parent.Height
+                                    OnSelect: |-
+                                      =Set(gblSelectedItem, ThisItem);
+                                      Navigate(ItemDetail)

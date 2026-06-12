@@ -1,0 +1,196 @@
+Screens:
+  ItemDetail:
+    Properties:
+      Fill: =If(gblDark, RGBA(40,43,30,1), RGBA(255,255,255,1))
+    Children:
+      - grpRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Width: =Parent.Width
+            Height: =Parent.Height
+            X: =0
+            Y: =0
+            Fill: =If(gblDark, RGBA(40,43,30,1), RGBA(255,255,255,1))
+            PaddingTop: =24
+            PaddingBottom: =24
+            PaddingLeft: =24
+            PaddingRight: =24
+            LayoutGap: =16
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutMinWidth: =0
+            LayoutMinHeight: =0
+          Children:
+            - grpHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutGap: =12
+                  Fill: =RGBA(0,0,0,0)
+                  FillPortions: =0
+                  Height: =48
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - btnBack:
+                      Control: Button
+                      Properties:
+                        Text: ="‹ Back"
+                        Appearance: ='ButtonCanvas.Appearance'.Subtle
+                        FontColor: =If(gblDark, RGBA(255,150,54,1), RGBA(56,142,60,1))
+                        FillPortions: =0
+                        Width: =120
+                        Height: =48
+                        AlignInContainer: =AlignInContainer.Center
+                        OnSelect: |-
+                          =Patch(colGroceries, LookUp(colGroceries, Id = gblSelectedItem.Id), { Description: txtDescription.Text });
+                          Navigate(List)
+                  - lblDetailTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: =gblSelectedItem.Name
+                        Size: =28
+                        FontWeight: =FontWeight.Bold
+                        Color: =If(gblDark, RGBA(245,245,238,1), RGBA(28,32,28,1))
+                        AutoHeight: =true
+                        Wrap: =false
+                        FillPortions: =1
+                        AlignInContainer: =AlignInContainer.Center
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+            - grpDescCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =8
+                  Fill: =If(gblDark, RGBA(54,58,40,1), RGBA(247,249,245,1))
+                  DropShadow: =DropShadow.Light
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  FillPortions: =0
+                  Height: =216
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - lblDescHeader:
+                      Control: ModernText
+                      Properties:
+                        Text: ="DESCRIPTION"
+                        Size: =13
+                        FontWeight: =FontWeight.Semibold
+                        Color: =If(gblDark, RGBA(178,182,160,1), RGBA(120,128,120,1))
+                        Wrap: =false
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - txtDescription:
+                      Control: ModernTextInput
+                      Properties:
+                        Type: =TextInputType.Multiline
+                        Default: =gblSelectedItem.Description
+                        Placeholder: ="Add notes…"
+                        Appearance: =Appearance.Outline
+                        Color: =If(gblDark, RGBA(245,245,238,1), RGBA(28,32,28,1))
+                        Fill: =If(gblDark, RGBA(40,43,30,1), RGBA(255,255,255,1))
+                        Height: =160
+                        Width: =Parent.Width - 32
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        OnChange: '=Patch(colGroceries, LookUp(colGroceries, Id = gblSelectedItem.Id), { Description: Self.Text })'
+            - grpPhotosCard:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =12
+                  Fill: =If(gblDark, RGBA(54,58,40,1), RGBA(247,249,245,1))
+                  DropShadow: =DropShadow.Light
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  PaddingTop: =16
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  FillPortions: =0
+                  Height: =301
+                  AlignInContainer: =AlignInContainer.Stretch
+                  LayoutMinWidth: =0
+                  LayoutMinHeight: =0
+                Children:
+                  - lblPhotosHeader:
+                      Control: ModernText
+                      Properties:
+                        Text: ="PHOTOS"
+                        Size: =13
+                        FontWeight: =FontWeight.Semibold
+                        Color: =If(gblDark, RGBA(178,182,160,1), RGBA(120,128,120,1))
+                        Wrap: =false
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Stretch
+                        PaddingTop: =0
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                  - addPhoto:
+                      Control: AddMedia
+                      Properties:
+                        Text: ="Add picture"
+                        UseMobileCamera: =true
+                        Fill: =If(gblDark, RGBA(255,150,54,1), RGBA(56,142,60,1))
+                        Color: =RGBA(255,255,255,1)
+                        Height: =48
+                        Width: =180
+                        FillPortions: =0
+                        AlignInContainer: =AlignInContainer.Start
+                        OnChange: |-
+                          =If(!IsBlank(addPhoto.Media),
+                              Collect(colPhotos,
+                                  { Id: If(IsEmpty(colPhotos), 1, Max(colPhotos, Id) + 1),
+                                    ItemId: gblSelectedItem.Id, Image: addPhoto.Media }))
+                  - galPhotos:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =Filter(colPhotos, ItemId = gblSelectedItem.Id)
+                        TemplateSize: =160
+                        TemplatePadding: =8
+                        Height: =180
+                        Width: =Parent.Width - 32
+                        FillPortions: =0
+                        Fill: =RGBA(0,0,0,0)
+                        ShowScrollbar: =true
+                        AlignInContainer: =AlignInContainer.Stretch
+                      Children:
+                        - imgPhoto:
+                            Control: Image
+                            Properties:
+                              Image: =ThisItem.Image
+                              ImagePosition: =ImagePosition.Fit
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              Width: =160
+                              Height: =160
